@@ -439,7 +439,44 @@ body.back-office input,body.back-office textarea,body.back-office select{backgro
 body.back-office h1{color:#E7C88F}
 body.back-office h2,body.back-office #connStatus,body.back-office #timerHead,body.back-office .step{color:#C9A86A}
 body.back-office .label,body.back-office small,body.back-office .who,body.back-office .off-tag,body.back-office label{color:#B4A68F}
-</style></head>
+</style>
+<style>
+/* Back Office dashboard — professional, less busy, smaller scale. Neutral dark slate for everybody; Match My Backdrop stays optional. */
+:root,body[data-skin]{--bg:#0F1319;--panel:#161C24;--panel2:#1C232E;--line:rgba(148,163,184,.16);--text:#E8EDF3;--muted:#94A3B8;--accent:#8C3A3A;--gold:#C2A15C}
+body{background:#0F1319;color:#E8EDF3;font-size:12.5px;font-weight:400}
+body:not(.backdrop-mode)::before{background:rgba(10,13,18,.30)}
+#app{max-width:1160px;margin:0 auto;width:100%}
+header,.card{background:rgba(22,28,36,.94)!important;border:1px solid rgba(148,163,184,.16);border-radius:10px;box-shadow:none}
+header{border-radius:0 0 10px 10px;padding:6px 12px;min-height:42px;gap:10px}
+h1{font-size:15px;letter-spacing:.04em;color:#E8EDF3}
+h2{font-size:11px;letter-spacing:.14em;color:#C2A15C}
+#connStatus,#timerHead,.step{color:#C2A15C;font-size:12px}
+.label,small,.who,.off-tag,label{color:#94A3B8}
+.card{padding:10px;margin-bottom:8px}
+button{padding:5px 10px;font-size:12px;border-radius:8px;background:rgba(28,35,46,.92);border-color:rgba(148,163,184,.18);color:#E8EDF3}
+button:hover{background:#232C39;border-color:rgba(194,161,92,.45)}
+#send,button.primary,#tabs button.on{background:#8C3A3A;border-color:#8C3A3A;color:#FFF6E8}
+button.gold{background:transparent;border-color:rgba(194,161,92,.45);color:#C2A15C}
+input,textarea,select{background:#11161E;border-color:rgba(148,163,184,.22);color:#E8EDF3;padding:7px 9px;font-size:12.5px;border-radius:8px}
+input::placeholder,textarea::placeholder{color:#7C8DA6}
+.qitem,.msg{background:rgba(28,35,46,.88);border-color:rgba(148,163,184,.14);color:#E8EDF3;border-radius:8px}
+.msg{padding:7px 10px}
+.msg.me{background:#26303E;border-left:3px solid #C2A15C;color:#E8EDF3}
+.big{font-size:17px}
+body.show-mode main{grid-template-columns:252px minmax(0,1fr);gap:10px;padding:10px}
+body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{font-size:11px;color:#C2A15C}
+#avenueBar button,#audienceBar button{padding:5px 4px;font-size:12px}
+#avenueHint,#audienceHint{display:none}
+#cardChat>.who{display:none}
+#aiBadge{border-color:rgba(148,163,184,.25);color:#94A3B8;font-size:11px}
+#aiBadge.on{color:#8FCB9B}
+body:not(.show-mode) #tabs{background:rgba(22,28,36,.97)!important;border-left-color:rgba(148,163,184,.2)}
+body:not(.show-mode) main{background:rgba(15,19,25,.92)!important;border-left-color:rgba(148,163,184,.2)}
+.guide-box,#whisperPanel{background:rgba(22,28,36,.98)!important;color:#E8EDF3}
+#drawerScrim{background:rgba(5,8,12,.45)}
+@media(max-width:800px){body.show-mode main{grid-template-columns:1fr}}
+</style>
+</head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
