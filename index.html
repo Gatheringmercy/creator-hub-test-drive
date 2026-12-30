@@ -190,6 +190,21 @@ body:not(.show-mode) main{position:fixed;top:0;right:0;height:100vh;width:min(58
 body:not(.show-mode) main>section{overflow:visible}
 @keyframes drawerIn{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}
 @media(max-width:1100px){header{padding-right:10px}#modeBar{position:static;padding:6px 8px 0}body.show-mode main{grid-template-columns:1fr}}
+/* STRICT DECLUTTER: front = top bar + left queue/timer + center chat. No right column. */
+body.show-mode header .label,body.show-mode #connStatus,body.show-mode #guideBtn,body.show-mode #brbBtn,body.show-mode #showBar,body.show-mode #copyrightBar,body.show-mode #tabs{display:none!important}
+body.show-mode header{padding:6px 150px 6px 10px;min-height:36px}
+body.show-mode #headerActions{display:flex;margin-left:auto}
+body.show-mode #backdropBtn{white-space:nowrap}
+body.show-mode main{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto auto;gap:7px;padding:7px;flex:1;min-height:0}
+body.show-mode main>section{display:contents}
+body.show-mode #cardSongQueue{grid-column:1;grid-row:1;margin:0}
+body.show-mode #cardTimer{grid-column:1;grid-row:2;margin:0}
+body.show-mode #cardChat{grid-column:2;grid-row:1/span 2;margin:0;display:flex;flex-direction:column;min-height:0}
+body.show-mode #chat{flex:1;height:auto;min-height:100px}
+body.show-mode #roles,body.show-mode #cardChat>small,body.show-mode #clearCrew{display:none!important}
+body.show-mode #songList{max-height:26vh;overflow:auto}
+body.show-mode .timer{font-size:26px}
+@media(max-width:800px){body.show-mode main{grid-template-columns:1fr;grid-template-rows:auto auto auto}body.show-mode #cardSongQueue{grid-column:1;grid-row:1}body.show-mode #cardTimer{grid-column:1;grid-row:2}body.show-mode #cardChat{grid-column:1;grid-row:3}body.show-mode header{padding-right:10px}}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -618,7 +633,7 @@ function paintCrewMutes(){
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
-crewHistory.forEach(m=>addMsg(m.who,m.text)); // restore shared room on reopen
+crewHistory.filter(m=>!/muted|unmuted|could not reach|failed to fetch/i.test(m.text)).forEach(m=>addMsg(m.who,m.text)); // restore, no mute/error notices
 $('clearCrew').onclick=()=>{crewHistory=[];LS.set('hub.crewHistory',crewHistory);$('chat').innerHTML=''};
 let crewBusy=false;
 async function sendCrew(text){
@@ -956,6 +971,6 @@ $('saveLicense').onclick=()=>{const v=$('licenseKey').value.trim();
  if(v)localStorage.setItem('hub.licenseKey',v.toUpperCase());$('licenseKey').value='';paintLicense()};
 $('clearLicense').onclick=()=>{localStorage.removeItem('hub.licenseKey');paintLicense()};
 paintLicense();
-addMsg('AI Crew','Welcome to Outlaw Gospels Live — Founding Host Free Test-Drive. Dock your AIs in Settings, then talk here — every docked, unmuted AI sees this same Crew Room and all answer. Add songs, open the backdrop.');
+if(!crewHistory.length)addMsg('AI Crew','Welcome. Dock your AIs in Settings, then talk here.');
 </script>
 </body></html>
