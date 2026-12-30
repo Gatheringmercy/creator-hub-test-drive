@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0a10;--panel:#17121d;--panel2:#211929;--line:#3a2b45;--text:#f3ecf7;--muted:#b7a6c4;--accent:#c81e3a;--gold:#d4af37}
 body[data-skin=daylight]{--bg:#f7f3ee;--panel:#fff;--panel2:#f0e9df;--line:#ddd2c2;--text:#221a14;--muted:#6d5f52;--accent:#b3122e}
@@ -91,6 +92,43 @@ body.show-mode .timer{font-size:34px}
 #crewMutes button.undocked{opacity:.45}
 #copyrightBar{padding:6px 14px;font-size:11px;color:var(--muted);text-align:center}
 @media(max-width:1100px){body.show-mode main{grid-template-columns:1fr}#settingsBtn{flex:1!important}}
+/* Sleek professional broadcast console */
+:root{--bg:#0B0C10;--panel:#14171F;--panel2:#1C202B;--line:rgba(255,255,255,.08);--text:#E8E6E1;--muted:#9A958C;--accent:#7A121C;--gold:#C5A059}
+body{font-family:Inter,"DM Sans",system-ui,sans-serif;font-size:13px;background:#0B0C10}
+header{display:flex;align-items:center;gap:14px;padding:6px 12px;background:#14171F;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:nowrap;overflow:hidden}
+h1{font-family:Cinzel,serif;font-size:17px;font-weight:600;letter-spacing:.06em;white-space:nowrap;color:#E8E6E1}
+.label{font-size:11px;margin:0;color:#9A958C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#headerActions{margin:0!important;flex:0 0 auto}
+main{grid-template-columns:240px minmax(0,1fr) 260px;gap:8px;padding:8px}
+body.show-mode main{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}
+.card{background:#14171F;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:8px;margin-bottom:8px;box-shadow:none}
+.qitem,.msg,.guide-box details{background:#1C202B;border:1px solid rgba(255,255,255,.08);border-radius:6px}
+h2{font-size:11px;letter-spacing:.12em;color:#C5A059;margin-bottom:6px}
+button{font-family:inherit;font-size:12px;padding:6px 8px;border-radius:5px;background:#1C202B;border:1px solid rgba(255,255,255,.08);color:#E8E6E1}
+button:hover{border-color:rgba(197,160,89,.55)}
+button.primary,#tabs button.on{background:#7A121C;border-color:#7A121C;color:#fff}
+button.gold{background:transparent;border-color:#C5A059;color:#C5A059}
+button.on{outline:1px solid #C5A059}
+input,textarea,select{font-family:inherit;font-size:12px;padding:6px 8px;border-radius:5px;background:#0B0C10;border:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+#tabs,#modeBar,#showBar{gap:6px;padding:6px 8px 0}
+#tabs button{min-width:110px;font-size:12px;padding:6px}
+#showBar button{font-size:14px;padding:9px 8px;border-radius:6px}
+#modeBar button{font-size:12px;padding:7px 12px}
+#settingsBtn{flex-basis:150px!important}
+.timer{font-size:30px;font-weight:600}.big{font-size:20px}
+#chat{height:190px;gap:6px}.msg{padding:7px 9px;font-size:13px}
+.msg.me{background:#7A121C}
+.pad{min-height:40px;font-size:11px}.theme{height:42px;border-radius:6px}
+.meter{height:10px;border-radius:5px}.meter>div{background:#C5A059}
+#alert .burst{background:#14171F;border:1px solid #C5A059;border-radius:8px;padding:22px 30px;font-size:26px;box-shadow:none}
+#backdrop{background:#0B0C10}
+.bd-box{background:#14171F;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px}
+.bd-box h3{color:#C5A059;font-size:12px}.bd-name{font-size:32px}.bd-timer{font-size:44px}
+.guide-box,#thanksMenu .box{background:#14171F;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px}
+#whisperPanel{background:#14171F;border-left:1px solid rgba(255,255,255,.08);padding:10px}
+.person-btns button,#crewMutes button{font-size:11px;padding:4px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#1C202B;border-radius:4px}
+@media(max-width:1100px){main{grid-template-columns:1fr}header{flex-wrap:wrap}.label{white-space:normal}}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
