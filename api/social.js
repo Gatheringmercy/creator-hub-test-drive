@@ -10,7 +10,7 @@ function hostOk(req) {
   // Test-drive: host actions work without hunting a token. Before selling,
   // set REQUIRE_HOST_TOKEN=1 in Vercel to enforce HOST_ADMIN_TOKEN.
   const token = req.headers['x-host-token'];
-  if (process.env.REQUIRE_HOST_TOKEN === '1') return Boolean(process.env.HOST_ADMIN_TOKEN && token === process.env.HOST_ADMIN_TOKEN);
+  if (process.env.REQUIRE_HOST_TOKEN === '1') return !!process.env.HOST_ADMIN_TOKEN && token === process.env.HOST_ADMIN_TOKEN; // fail closed
   return true; // empty or stale token never blocks the host in test-drive
 }
 async function audit(session, action, name, detail) {

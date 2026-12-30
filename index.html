@@ -85,13 +85,18 @@ body.show-mode .timer{font-size:34px}
 #modeBar{display:flex;gap:8px;padding:8px 14px 0}
 #modeBar button{font-size:16px;font-weight:800;padding:10px 16px}
 #modeBar #showBtn{flex:1}
+#crewMutes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#crewMutes button{flex:1;min-width:110px;font-size:12px;padding:6px 4px}
+#crewMutes button.muted{opacity:.55;text-decoration:line-through}
+#crewMutes button.undocked{opacity:.45}
+#copyrightBar{padding:6px 14px;font-size:11px;color:var(--muted);text-align:center}
 @media(max-width:1100px){body.show-mode main{grid-template-columns:1fr}#settingsBtn{flex:1!important}}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
 <header><h1>🎙️ Outlaw Gospels Live</h1>
-<div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b></div>
+<div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b> · © Outlaw Gospels / Mercy — single-host license, no resale or redistribution.</div>
 <div class="row" id="headerActions" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
 <div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="settingsBtn">⚙️ Settings</button></div>
 <div id="showBar"><button class="primary" id="showPlayNext">▶ Play Next</button><button id="showSkip">⏭️ Skip</button><button class="gold" id="showBrb">BRB / Pause Show</button></div>
@@ -161,15 +166,23 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <button id="savePay" style="width:100%">Save Payment Settings</button>
 <small>Money goes directly to the host. Hub never holds funds. Hub alerts show on the Backdrop overlay — not inside TikTok's native gift UI. Stripe Instant Payout ~1% / ~30 min; Square Instant Transfer 1.95%.</small>
 <p><small><b>About / License:</b> Outlaw Gospels Live, Founding Host Edition $99.99 planned. Buy once, yours forever + all future software updates free. No monthly subscription, no free trial. Single-host license, no resale/redistribution. © Outlaw Gospels / Mercy. Buyers use their own AI keys and payment account. Payment link is held until Mercy approves the exact live version.</small></p></div>
+
+<div class="card" data-tabs="settings"><h2>License</h2>
+<label>Founding Host license key</label>
+<input id="licenseKey" placeholder="OG-XXXX-XXXX-XXXX (paid builds only)" autocomplete="off">
+<div class="row"><button class="primary" id="saveLicense">Save License Key</button><button id="clearLicense">Remove</button></div>
+<small id="licenseStatus"></small>
+<p><small>Free Test-Drive: no license key needed yet, and this box does not lock anything. Before selling, paid builds verify a per-buyer license key on the server (one buyer, one hub, revocable if resold/shared) and paid backdrop/sound packs unlock from hosted, license-checked files — raw paid assets are never shipped in this page or the public repo. Premium previews stay watermarked PREVIEW until licensed.</small></p></div>
 </section>
 
 <section>
-<div class="card" id="cardChat" data-tabs="show control jury audio drops settings"><h2>AI Crew Chat</h2>
+<div class="card" id="cardChat" data-tabs="show control jury audio drops settings"><h2>AI Crew Room — Shared</h2>
 <div class="row" id="roles"></div>
-<label>Talk to</label><select id="aiTarget"><option value="gemini" selected>Gemini</option><option value="deepseek">DeepSeek</option><option value="local">Local Model</option><option value="generic">Generic Dock</option></select>
+<small>One shared room: every docked AI sees the same labeled history and <b>all of them answer</b> — that is just how it works, no relay button. Tap an AI below to mute/unmute it.</small>
+<div id="crewMutes"></div>
 <div id="chat"></div>
-<textarea id="input" rows="2" placeholder="Message your AI crew…"></textarea>
-<div class="row"><button class="primary" id="send">Send</button><button class="gold" id="askAll">ASK ALL</button></div></div>
+<textarea id="input" rows="2" placeholder="Message your whole AI crew…"></textarea>
+<div class="row"><button class="primary" id="send">Send to Crew</button><button id="clearCrew">Clear Room History</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
 <div class="who">Now Playing — never interrupted</div><div class="big" id="nowPlaying">—</div>
@@ -232,14 +245,14 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <label style="margin-top:10px;display:block">Custom backdrop / logo upload (stays on this device)</label>
 <input type="file" id="customBackdrop" accept="image/*">
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
-<div class="theme wm" style="background:linear-gradient(135deg,#4a0e1c,#d4af37)">Premium Pack Preview</div></div>
+<div class="theme wm" style="background:linear-gradient(135deg,#4a0e1c,#d4af37)">Premium Pack Preview — © Outlaw Gospels / Mercy</div></div>
 
 <div class="card" data-tabs="drops"><h2>Radio Soundboard</h2>
 <div class="row"><button id="muteAll">Mute All</button><button id="testSfx">Test</button></div>
 <div id="pads" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
 <label style="margin-top:10px;display:block">Custom sound upload (short MP3/WAV/OGG, your rights)</label>
 <input type="file" id="customSound" accept="audio/*"><div id="customPads" class="row"></div>
-<p><small>Original generated sounds only. No copyrighted clips, no gunshots. Paid Extra Sound Packs $9–$19 planned. OBS: enable “Control audio via OBS” on the Browser Source.</small></p></div>
+<p><small>Original generated sounds only. No copyrighted clips, no gunshots. Paid Extra Sound Packs $9–$19 planned (watermarked previews only; raw paid files are license-gated and never in this page). OBS: enable “Control audio via OBS” on the Browser Source.</small></p></div>
 
 <div class="card" data-tabs="audio control"><h2>Live Backdrop</h2><p>For OBS / TikTok Live Studio Browser Source.</p>
 <button class="primary" id="backdropBtn2" style="width:100%">Open Live Backdrop</button>
@@ -249,7 +262,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <small>Queues, Outlaw Jury votes, Top 5 and Backdrop poll the live API every 1.5 seconds. Paid tiers create a pending checkout tied to the submission; the webhook confirms payment and auto-bumps. Local fallback remains if offline. Founding Host payment link held until Mercy approves.</small>
 <label style="margin-top:8px;display:block">Host token (only for Play Next / Played / Skip; stays on this device)</label><input id="hostToken" type="password" placeholder="Optional host token"></div>
 </section>
-</main></div>
+</main><div id="copyrightBar">© Outlaw Gospels Live — Outlaw Gospels / Mercy. Single-host license. No resale, redistribution, or copying. Paid packs are watermarked previews until licensed.</div></div>
 
 <aside id="whisperPanel" aria-label="Host side-chat">
 <div class="row"><h2 style="flex:3" id="whisperTitle">Whisper</h2><button id="whisperClose">Close</button></div>
@@ -289,7 +302,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <li>Download the tiny local proxy: <a href="local-hub-proxy.ps1" download>Windows PowerShell</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>LOCAL-OLLAMA.md steps</a></li>
 <li>Windows: <code>powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1</code><button class="copy" data-copy="powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1">Copy</button> &nbsp;or&nbsp; <code>python local-hub-proxy.py</code><button class="copy" data-copy="python local-hub-proxy.py">Copy</button></li>
 <li>Open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> in your browser — that is the same Hub, running locally.</li>
-<li>Local Dock URL <code>http://localhost:8787/ollama</code><button class="copy" data-copy="http://localhost:8787/ollama">Copy</button> Model <code>llama3.2</code>, Save once, Talk to = Local Model.</li></ol>
+<li>Local Dock URL <code>http://localhost:8787/ollama</code><button class="copy" data-copy="http://localhost:8787/ollama">Copy</button> Model <code>llama3.2</code>, Save once — Local then answers in the shared Crew Room with the rest.</li></ol>
 <p>Works only on the same computer running Ollama. Keys saved on the https Hub do not carry to localhost — paste each key once there too.</p></details>
 <details><summary>4) LM STUDIO — Alternative Local AI</summary><ol>
 <li>Download from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> and install</li>
@@ -304,12 +317,14 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
-<li>One buyer, one hub.</li></ul></details>
+<li>One buyer, one hub.</li>
+<li>Crew Room: every docked, unmuted AI sees the same shared history and all answer. Mute any one AI from the Crew Room toggles.</li>
+<li>© Outlaw Gospels / Mercy. Single-host license — no resale, redistribution, or copying. Paid packs preview watermarked; licensed files unlock per buyer.</li></ul></details>
 </div></div>
 
 <div id="backdrop">
 <h1 style="font-size:42px" id="bdShow">Midnight Outlaw Gospels</h1>
-<div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet.</div>
+<div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet. © Outlaw Gospels / Mercy.</div>
 <div id="bdBrb" style="display:none;text-align:center;padding:8vh 0"><div style="font-size:64px;font-weight:900">Be Right Back</div><div style="font-size:28px" id="bdBrbShow"></div><div>Queue, Bandit Boost, Take the Throne and Outlaw Jury keep running.</div></div>
 <div class="bd-grid" id="bdGrid">
 <div class="bd-box"><h3>Now Playing</h3><div class="bd-name" id="bdNow">—</div></div>
@@ -379,6 +394,7 @@ function dockStatus(){
  $('dsKey').placeholder=d?'DeepSeek key saved — paste a new one only to replace it':'Paste your DeepSeek API key once';
  paintLocalNotice();
  $('genKey').placeholder=gk?'Generic key saved — paste a new one only to replace it':'API Key (paste once)';
+ if(window.__paintCrew)window.__paintCrew();
 }
 function localHttpsBlocked(url){return location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(url||'')}
 function paintLocalNotice(){const el=$('localHttpsNotice');if(!el)return;
@@ -414,7 +430,7 @@ $('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips')
 $('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone').value,tips:$('priceTips').value,link:$('payLink').value.trim()};LS.set('hub2.pay',pay);renderQR();addMsg('AI Crew','Payment settings saved. Money goes directly to you.')};
 function renderQR(){const url=pay.link||location.href;$('qrBox').innerHTML='<small>Viewer submit / pay QR (your link):</small><br><img alt="QR code" width="140" height="140" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(url)+'">'}
 renderQR();
-// chat / roles / ASK ALL
+// shared Crew Room: all docked, unmuted AIs see same labeled history and all answer
 let role='Show Runner';
 const ROLES=['Show Runner','Producer / Song Ideas','Sales / Store','Manager'];
 $('roles').innerHTML=ROLES.map(r=>'<button data-role="'+r+'">'+r+'</button>').join('');
@@ -423,8 +439,8 @@ document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{role=b.data
 function addMsg(who,text){const d=document.createElement('div');d.className='msg '+(who==='You'?'me':'');
  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
 const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+' Be helpful, brief, and practical. User says: ';
-async function callAI(which,text){
- const prompt=rolePrompt()+text;
+async function callAI(which,text,transcript){
+ const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
  if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)return 'Gemini: no key saved yet. Paste your Gemini API key above and click Save Key.';
   let lastErr='';
   for(const model of ['gemini-3.8-flash','gemini-flash-latest','gemini-2.5-flash']){
@@ -464,12 +480,40 @@ async function callAI(which,text){
  return j.choices?.[0]?.message?.content||('Generic error: '+(j.error?.message||r.status));
 }
 const NAMES={gemini:'Gemini',deepseek:'DeepSeek',local:'Local Model',generic:'Generic Dock'};
-async function sendOne(which,text){const wait=addMsg(NAMES[which],'Thinking…');
- try{const reply=await callAI(which,text);wait.remove();addMsg(NAMES[which]+' · '+role,reply||'No reply returned. Try again.')}
- catch(e){wait.remove();addMsg(NAMES[which],'Could not reach it: '+e.message)}}
-$('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);await sendOne($('aiTarget').value,t)};
-$('askAll').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);
- for(const w of ['gemini','deepseek','local','generic'])await sendOne(w,t)};
+const CREW_ORDER=['gemini','deepseek','local','generic'];
+let crewHistory=LS.get('hub.crewHistory',[]); // shared, labeled: [{who,text}]
+let crewMuted=LS.get('hub.crewMuted',{});
+function isDocked(w){
+ if(w==='gemini')return !!(localStorage.getItem('hub.geminiKey')||'').trim();
+ if(w==='deepseek')return !!(localStorage.getItem('hub.deepseekKey')||'').trim();
+ if(w==='local')return !!(localStorage.getItem('hub.localUrl')||'').trim();
+ return !!((localStorage.getItem('hub.genBase')||'').trim()&&(localStorage.getItem('hub.genModel')||'').trim());}
+function paintCrewMutes(){
+ $('crewMutes').innerHTML=CREW_ORDER.map(w=>{
+  const docked=isDocked(w),muted=!!crewMuted[w];
+  const label=(muted?'🔇 ':'🔊 ')+NAMES[w]+(docked?'':' (not docked)')+(muted?' — muted':'');
+  return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
+ document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
+  const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();
+  addMsg('AI Crew',NAMES[w]+(crewMuted[w]?' muted — it will not answer until you unmute it.':' unmuted — it answers with the crew again.'));});}
+window.__paintCrew=paintCrewMutes;paintCrewMutes();
+function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory',crewHistory)}
+function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
+crewHistory.forEach(m=>addMsg(m.who,m.text)); // restore shared room on reopen
+$('clearCrew').onclick=()=>{crewHistory=[];LS.set('hub.crewHistory',crewHistory);$('chat').innerHTML='';addMsg('AI Crew','Crew Room history cleared on this device.')};
+let crewBusy=false;
+async function sendCrew(text){
+ if(crewBusy)return;crewBusy=true;
+ addMsg('You',text);crewRecord('You (Host)',text);
+ const targets=CREW_ORDER.filter(w=>isDocked(w)&&!crewMuted[w]);
+ if(!targets.length){addMsg('AI Crew','No AI can answer yet: dock at least one AI in Settings / Docks (paste its key once) and make sure it is not muted above.');crewBusy=false;return}
+ for(const w of targets){ // each sees the same history, including replies just given
+  const wait=addMsg(NAMES[w],'Thinking…');
+  try{const reply=await callAI(w,text,crewTranscript());wait.remove();
+   const label=NAMES[w]+' · '+role;addMsg(label,reply||'No reply returned. Try again.');crewRecord(label,reply||'No reply returned.')}
+  catch(e){wait.remove();addMsg(NAMES[w],'Could not reach it: '+e.message);crewRecord(NAMES[w],'Could not be reached: '+e.message)}}
+ crewBusy=false;}
+$('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';await sendCrew(t)};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
 // Clean Show Screen default; everything else behind one Settings button (tabs secondary).
 function setTab(t){const show=t==='show';
@@ -589,7 +633,8 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
  const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
 $('juryVerdict').onclick=async()=>{addMsg('AI Crew','Jury verdict coming…');
- try{addMsg('AI Crew Verdict',await callAI($('aiTarget').value,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
+ try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('AI Crew','Dock an AI first (Settings / Docks) for a Jury verdict.');return}
+  addMsg('AI Crew Verdict',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
  catch(e){addMsg('AI Crew','Verdict unavailable: '+e.message)}};
 renderJury();
 // backdrop vault 12 themes
@@ -782,6 +827,15 @@ async function pollLive(){try{const d=await api('/api/queue');
  }catch(e){}
  renderSongs();renderQ();renderTop();renderJury();renderSocial()}
 pollLive();setInterval(()=>{if(!document.hidden)pollLive()},1500);
-addMsg('AI Crew','Welcome to Outlaw Gospels Live — Founding Host Free Test-Drive. Dock your AIs, add songs, open the backdrop.');
+// License gate placeholder: test-drive never locks; paid builds verify server-side.
+function paintLicense(){const k=(localStorage.getItem('hub.licenseKey')||'').trim();
+ $('licenseStatus').textContent=k?('License key saved on this device ('+maskKey(k)+'). Server verification switches on for paid Founding Host builds.')
+  :'Free Test-Drive — no license key needed yet. Paid builds will verify your per-buyer key here.';}
+$('saveLicense').onclick=()=>{const v=$('licenseKey').value.trim();
+ if(v&&!/^OG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(v)){$('licenseStatus').textContent='That does not look like a license key (OG-XXXX-XXXX-XXXX). Nothing saved.';return}
+ if(v)localStorage.setItem('hub.licenseKey',v.toUpperCase());$('licenseKey').value='';paintLicense()};
+$('clearLicense').onclick=()=>{localStorage.removeItem('hub.licenseKey');paintLicense()};
+paintLicense();
+addMsg('AI Crew','Welcome to Outlaw Gospels Live — Founding Host Free Test-Drive. Dock your AIs in Settings, then talk here — every docked, unmuted AI sees this same Crew Room and all answer. Add songs, open the backdrop.');
 </script>
 </body></html>

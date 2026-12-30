@@ -35,3 +35,9 @@ RLS: public read queue/votes/top5, public insert votes, payments service-role on
 - Block/mute closes side-chat, removes active queue entries, blocks submit/vote/checkout/whisper with "You have been blocked from this show.", hides them from queue/Top 5/Backdrop.
 - New tables in `supabase/schema.sql` (idempotent): side_chats, side_chat_messages, blocked_viewers, thanks_events, audit_log + sessions.side_chat_mode. **Re-run schema.sql once in Supabase SQL Editor** to enable live social; until then API returns schema_needed and Hub uses local fallback.
 - Host social actions are token-optional in test-drive for ease; set `REQUIRE_HOST_TOKEN=1` in Vercel before selling to enforce `HOST_ADMIN_TOKEN`.
+
+## 2026-12-30 shared Crew Room + IP protection
+- Crew Room is the default and only chat mode: every docked, unmuted AI (Gemini / DeepSeek / Local / Generic) sees the same labeled shared history (persisted on device, last 60) and all answer each host message in turn, each seeing replies just given. Host mutes/unmutes any one AI from Crew Room toggles (persisted). No Talk-to / ASK ALL option.
+- IP: `LICENSE` + `IP-PROTECTION.md`, copyright in header/footer/backdrop/guide, license-key gate placeholder in Settings (test-drive never locks; server-side per-buyer verification required before selling), paid packs watermarked PREVIEW only, no raw paid assets in repo/frontend.
+- Host-token enforcement before selling: `REQUIRE_HOST_TOKEN=1` + strong `HOST_ADMIN_TOKEN`; queue PATCH and social host actions fail closed (503 if token env missing, 401 if wrong/absent).
+- Honest limit: browser-shipped code can be copied; protection = copyright/license/branding + server secrets + license-gated paid assets + private delivery before sale. See IP-PROTECTION.md.

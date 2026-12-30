@@ -51,7 +51,9 @@ module.exports = async (req, res) => {
       return json(res, 201, { ok: true, entry: rows[0], submission_code, next: tier === 'free' ? 'queued' : 'pay via /api/checkout; webhook confirms and auto-bumps' });
     }
     if (req.method === 'PATCH') { // host only
-      if (process.env.REQUIRE_HOST_TOKEN === '1' && (!process.env.HOST_ADMIN_TOKEN || req.headers['x-host-token'] !== process.env.HOST_ADMIN_TOKEN)) return json(res, 401, { ok: false, error: 'HOST_TOKEN_REQUIRED' });
+      if (process.env.REQUIRE_HOST_TOKEN === '1') { // enforcement on before selling: fail closed
+        if (!process.env.HOST_ADMIN_TOKEN) return json(res, 503, { ok: false, error: 'HOST_TOKEN_NOT_CONFIGURED' });
+        if (req.headers['x-host-token'] !== process.env.HOST_ADMIN_TOKEN) return json(res, 401, { ok: false, error: 'HOST_TOKEN_REQUIRED' }); }
       let b = req.body || {}; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
       const rows = await sb(`song_queue?id=eq.${encodeURIComponent(b.id)}`, { method: 'PATCH', body: JSON.stringify({ status: b.status, updated_at: new Date().toISOString() }) });
       return json(res, 200, { ok: true, entry: rows[0] });
