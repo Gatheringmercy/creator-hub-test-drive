@@ -7,6 +7,8 @@ module.exports = async (req, res) => {
   const b = req.body || {};
   const kind = ['tip', 'bandit_boost', 'throne', 'velvet_rose', 'gold_mic', 'outlaw_salute'].includes(b.kind) ? b.kind : 'tip';
   try {
+    try { const blk = await sb(`blocked_viewers?session_slug=eq.${encodeURIComponent(b.session || 'midnight-outlaw-gospels')}&name_key=eq.${encodeURIComponent(String(b.payer_name || '').trim().toLowerCase())}&select=id`);
+      if (blk.length) return json(res, 403, { ok: false, error: 'BLOCKED', message: 'You have been blocked from this show.' }); } catch (e) {}
     const rows = await sb('payments', { method: 'POST', body: JSON.stringify({
       session_slug: b.session || 'midnight-outlaw-gospels', song_queue_id: b.song_queue_id || null,
       payer_name: String(b.payer_name || '').slice(0, 80), kind, amount_cents: Number(b.amount_cents || 0),

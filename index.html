@@ -47,6 +47,27 @@ body:not(.lowfx) #alert.show .burst{animation:pop 1.6s ease}
 .meter{height:18px;background:var(--panel2);border-radius:9px;overflow:hidden}.meter>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0%}
 .wm{position:relative;overflow:hidden}.wm:after{content:"PREVIEW";position:absolute;inset:40% 0 auto;text-align:center;font-weight:900;letter-spacing:4px;color:rgba(255,255,255,.55);transform:rotate(-12deg)}
 label{font-size:12px;color:var(--muted)}
+/* Compact one-screen layout: no page scroll, columns scroll inside */
+html,body{height:100%}body:not(.backdrop-mode){overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh}
+header{padding:8px 14px}h1{font-size:20px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0}
+#tabs button{flex:1;min-width:130px;font-weight:700;padding:8px 6px}
+#tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{flex:1;min-height:0;padding:10px 14px}
+main>section{overflow-y:auto;min-height:0;padding-right:2px}
+.card{padding:10px;margin-bottom:10px}
+button{padding:7px 10px}input,textarea,select{padding:8px;margin-bottom:6px}
+#chat{height:210px}
+.person-btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.person-btns button{flex:1;min-width:64px;padding:5px 4px;font-size:12px}
+#whisperPanel{position:fixed;top:0;right:0;height:100vh;width:min(360px,92vw);background:var(--panel);border-left:2px solid var(--gold);z-index:70;display:none;flex-direction:column;padding:14px}
+#whisperPanel.open{display:flex}
+#whisperMsgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#thanksMenu{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:75;display:none;align-items:center;justify-content:center}
+#thanksMenu.open{display:flex}
+#thanksMenu .box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:18px;width:min(380px,92vw)}
+@media(max-width:1100px){body:not(.backdrop-mode){overflow:auto}#app{height:auto}main>section{overflow:visible}}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -54,9 +75,16 @@ label{font-size:12px;color:var(--muted)}
 <header><h1>🎙️ Outlaw Gospels Live</h1>
 <div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b></div>
 <div class="row" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
+<nav id="tabs">
+<button data-tab="control" class="on">Control Room / Queue</button>
+<button data-tab="jury">Outlaw Jury + Top 5</button>
+<button data-tab="audio">Audio + Encore + BRB</button>
+<button data-tab="drops">Drops + Soundboard</button>
+<button data-tab="settings">Settings / Docks / Guide</button>
+</nav>
 <main>
 <section>
-<div class="card"><h2>Dock Your AIs</h2><p><b>Paste each key once.</b> It saves on this device and stays saved when you close and reopen the Hub — you do not paste it every time.</p>
+<div class="card" data-tabs="settings"><h2>Dock Your AIs</h2><p><b>Paste each key once.</b> It saves on this device and stays saved when you close and reopen the Hub — you do not paste it every time.</p>
 <label><span class="dot" id="dotGemini"></span>Gemini API Key</label>
 <input id="key" type="password" placeholder="Paste your Gemini API key once" autocomplete="off">
 <small id="statusGemini"></small>
@@ -78,7 +106,7 @@ label{font-size:12px;color:var(--muted)}
 <div class="row"><button class="primary" id="saveGen">Save Generic Dock</button><button id="clearGen">Disconnect Generic</button></div>
 <small>Saved keys stay only in this browser on this device, even after you close the Hub. They are removed only if you click Disconnect. Never hardcoded, never on a server in this test-drive. One buyer, one hub.</small></div>
 
-<div class="card"><h2>Host Settings</h2>
+<div class="card" data-tabs="settings"><h2>Host Settings</h2>
 <label>Show name</label><input id="showName" value="Midnight Outlaw Gospels">
 <label>Show Mode</label><select id="showMode">
 <option value="music">Music &amp; Radio</option><option value="selling">Live Selling / Product Showcase</option>
@@ -90,9 +118,14 @@ label{font-size:12px;color:var(--muted)}
 <textarea id="houseRules" rows="3" disabled>No violent content. No racial, sexist, or derogatory talk toward women. Cussing kept natural/controlled. Be cool to everyone. No doxxing.</textarea>
 <div class="row"><button id="unlockRules">Unlock / Edit Rules</button><button id="saveSettings">Save Settings</button></div>
 <label style="margin-top:8px;display:block"><input type="checkbox" id="lowFx" style="width:auto"> Low FX / Reduce Motion</label>
-<label>Skins</label><div class="row" id="skins"></div></div>
+<label>Skins</label><div class="row" id="skins"></div>
+<label style="margin-top:8px;display:block">Side-Chat (Whisper) Mode</label>
+<select id="sideChatMode"><option value="host_only">Host initiates only (default)</option><option value="anyone">Anyone can request</option><option value="off">Off</option></select>
+<h2 style="margin-top:12px">Whisper Requests</h2><div id="whisperRequests"><small>No requests.</small></div>
+<h2 style="margin-top:12px">Blocked List</h2><div id="blockedList"><small>Nobody blocked or muted.</small></div>
+<h2 style="margin-top:12px">Report / Ban Audit Log</h2><div id="auditLog"><small>No actions yet.</small></div></div>
 
-<div class="card"><h2>Payment Portal (Host's Own)</h2>
+<div class="card" data-tabs="settings"><h2>Payment Portal (Host's Own)</h2>
 <label>Bandit Boost / Fast Track price $</label><input id="priceBoost" type="number" value="10">
 <label>Take the Throne / Crown Drop price $</label><input id="priceThrone" type="number" value="25">
 <label>Tip amounts $ (comma list)</label><input id="priceTips" value="1,3,5,10">
@@ -103,14 +136,14 @@ label{font-size:12px;color:var(--muted)}
 </section>
 
 <section>
-<div class="card"><h2>AI Crew Chat</h2>
+<div class="card" data-tabs="always"><h2>AI Crew Chat</h2>
 <div class="row" id="roles"></div>
 <label>Talk to</label><select id="aiTarget"><option value="gemini" selected>Gemini</option><option value="deepseek">DeepSeek</option><option value="local">Local Model</option><option value="generic">Generic Dock</option></select>
 <div id="chat"></div>
 <textarea id="input" rows="2" placeholder="Message your AI crew…"></textarea>
 <div class="row"><button class="primary" id="send">Send</button><button class="gold" id="askAll">ASK ALL</button></div></div>
 
-<div class="card"><h2 id="songQueueTitle">Song / Featured Queue</h2>
+<div class="card" data-tabs="control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
 <div class="who">Now Playing — never interrupted</div><div class="big" id="nowPlaying">—</div>
 <div class="who">Up Next (auto: Throne → Bandit Boost → Free FIFO)</div><div id="upNextSong">—</div>
 <div id="songList"></div>
@@ -123,7 +156,7 @@ label{font-size:12px;color:var(--muted)}
 <small id="liveSync">Connecting to live queue… Local fallback stays on if the API is unreachable.</small>
 <div id="qrBox" style="margin-top:8px"></div></div>
 
-<div class="card"><h2>Co-Host / On-Mic Queue</h2>
+<div class="card" data-tabs="control"><h2>Co-Host / On-Mic Queue</h2>
 <div class="who">In Chair</div><div class="big" id="inChair">—</div>
 <div class="who">Up Next</div><div id="upNext">—</div><ol id="queueList"></ol>
 <input id="guest" placeholder="Guest name">
@@ -131,7 +164,16 @@ label{font-size:12px;color:var(--muted)}
 <div class="row"><button id="addGuest">Add guest</button><button class="primary" id="nextGuest">Next / In Chair</button></div>
 <div class="row" style="margin-top:8px"><button id="skipGuest">Skip</button><button id="resetQueue">Reset</button></div></div>
 
-<div class="card"><h2>Audio Layers + Encore</h2>
+<div class="card" data-tabs="control"><h2>Viewer Tracking / Private Reply</h2>
+<small>Viewers: your submission code from when you queued. Host whispers show here — reply privately.</small>
+<input id="myName" placeholder="Your name">
+<input id="myCode" placeholder="Submission code e.g. OG-ABC123">
+<div class="row"><button id="myCheck">Check My Whisper</button><button id="myRequest">Request Whisper</button></div>
+<div id="myWhisper" style="margin-top:8px"><small>No private messages yet.</small></div>
+<textarea id="myReply" rows="2" placeholder="Reply privately to the host…"></textarea>
+<button class="primary" id="mySend" style="width:100%">Send Private Reply</button></div>
+
+<div class="card" data-tabs="audio"><h2>Audio Layers + Encore</h2>
 <label>Guest / Featured Song URL</label><input id="guestAudioUrl" placeholder="https://…mp3"><audio id="guestAudio" controls style="width:100%"></audio>
 <label>Guest volume</label><input type="range" id="volGuest" min="0" max="100" value="90">
 <label>Background Bed / Intermission URL</label><input id="bedAudioUrl" placeholder="Soft instrumental URL or your upload link"><audio id="bedAudio" controls loop style="width:100%"></audio>
@@ -142,44 +184,61 @@ label{font-size:12px;color:var(--muted)}
 </section>
 
 <section>
-<div class="card"><h2 id="juryTitle">The Outlaw Jury</h2>
+<div class="card" data-tabs="jury"><h2 id="juryTitle">The Outlaw Jury</h2>
 <div class="row"><button data-vote="10">👑 Crown It (10)</button><button data-vote="8">🔥 Fire (8)</button></div>
 <div class="row" style="margin-top:8px"><button data-vote="6">🎙️ Smooth (6)</button><button data-vote="0">⏭️ Next / Pass</button></div>
 <div class="meter" style="margin-top:10px"><div id="juryMeter"></div></div>
 <div id="juryText" class="big" style="font-size:20px;margin-top:8px">No votes yet</div>
 <button id="juryVerdict">AI Crew Verdict</button></div>
 
-<div class="card"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
+<div class="card" data-tabs="jury drops"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
 <input id="dropName" placeholder="Supporter name for drops">
 <div class="row"><button data-drop="Velvet Rose">🌹 Velvet Rose</button><button data-drop="Gold Mic">🎙️ Gold Mic</button></div>
 <div class="row" style="margin-top:8px"><button data-drop="Outlaw Salute">🤠 Outlaw Salute</button><button data-drop="Bandit Boost">⚡ Bandit Boost</button></div>
 <button class="gold" data-drop="Take the Throne" style="width:100%;margin-top:8px">👑 Take the Throne / Crown Drop</button></div>
 
-<div class="card"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
+<div class="card" data-tabs="control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
 
-<div class="card"><h2>Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<div class="card" data-tabs="audio settings"><h2>Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
 <label style="margin-top:10px;display:block">Custom backdrop / logo upload (stays on this device)</label>
 <input type="file" id="customBackdrop" accept="image/*">
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
 <div class="theme wm" style="background:linear-gradient(135deg,#4a0e1c,#d4af37)">Premium Pack Preview</div></div>
 
-<div class="card"><h2>Radio Soundboard</h2>
+<div class="card" data-tabs="drops"><h2>Radio Soundboard</h2>
 <div class="row"><button id="muteAll">Mute All</button><button id="testSfx">Test</button></div>
 <div id="pads" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
 <label style="margin-top:10px;display:block">Custom sound upload (short MP3/WAV/OGG, your rights)</label>
 <input type="file" id="customSound" accept="audio/*"><div id="customPads" class="row"></div>
 <p><small>Original generated sounds only. No copyrighted clips, no gunshots. Paid Extra Sound Packs $9–$19 planned. OBS: enable “Control audio via OBS” on the Browser Source.</small></p></div>
 
-<div class="card"><h2>Live Backdrop</h2><p>For OBS / TikTok Live Studio Browser Source.</p>
+<div class="card" data-tabs="audio control"><h2>Live Backdrop</h2><p>For OBS / TikTok Live Studio Browser Source.</p>
 <button class="primary" id="backdropBtn2" style="width:100%">Open Live Backdrop</button>
 <small>Add ?backdrop=1 to this page address in your Browser Source.</small></div>
 
-<div class="card"><h2>Live Queue Sync</h2>
+<div class="card" data-tabs="settings"><h2>Live Queue Sync</h2>
 <small>Queues, Outlaw Jury votes, Top 5 and Backdrop poll the live API every 1.5 seconds. Paid tiers create a pending checkout tied to the submission; the webhook confirms payment and auto-bumps. Local fallback remains if offline. Founding Host payment link held until Mercy approves.</small>
 <label style="margin-top:8px;display:block">Host token (only for Play Next / Played / Skip; stays on this device)</label><input id="hostToken" type="password" placeholder="Optional host token"></div>
 </section>
 </main></div>
+
+<aside id="whisperPanel" aria-label="Host side-chat">
+<div class="row"><h2 style="flex:3" id="whisperTitle">Whisper</h2><button id="whisperClose">Close</button></div>
+<small>Private — host and this person only. Not on the Backdrop.</small>
+<div id="whisperMsgs"></div>
+<textarea id="whisperInput" rows="2" placeholder="You're next… / Payment confirmed, you're #1…"></textarea>
+<button class="primary" id="whisperSend" style="width:100%">Send Whisper</button>
+<div class="person-btns" id="whisperActions"></div>
+</aside>
+<div id="thanksMenu"><div class="box">
+<h2 id="thanksTitle">Send Thanks</h2>
+<div class="row"><button data-thanks="velvet_rose">🌹 Velvet Rose</button><button data-thanks="gold_mic">🎙️ Gold Mic</button></div>
+<div class="row" style="margin-top:8px"><button data-thanks="crown_salute">👑 Crown Salute</button></div>
+<input id="thanksNote" placeholder="Custom thank-you note (optional)" style="margin-top:10px">
+<div class="row"><button class="gold" data-thanks="custom">Send Custom Thanks</button><button id="thanksClose">Cancel</button></div>
+<small>Shows on the Backdrop, plays a chime, +1 Outlaw Top 5 point.</small>
+</div></div>
 
 <div id="guideModal" role="dialog" aria-label="How to Connect Your AIs"><div class="guide-box">
 <div class="row"><h1 style="flex:3">How to Connect Your AIs</h1><button id="guideClose">Close</button></div>
@@ -227,6 +286,7 @@ label{font-size:12px;color:var(--muted)}
 <div class="bd-box"><h3>The Outlaw Jury</h3><div class="bd-name" id="bdJury" style="font-size:30px">No votes yet</div></div>
 <div class="bd-box"><h3>The Outlaw Top 5</h3><div id="bdTop5" style="font-size:24px"></div></div>
 </div>
+<div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>AI Crew</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
 </div>
@@ -366,11 +426,25 @@ $('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('inpu
 $('askAll').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);
  for(const w of ['gemini','deepseek','local','generic'])await sendOne(w,t)};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
+// compact tabs: chat always visible, other cards by tab; no page scroll
+function setTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('[data-tabs]').forEach(c=>{c.style.display=(c.dataset.tabs==='always'||c.dataset.tabs.split(' ').includes(t))?'':'none'});
+ localStorage.setItem('hub.tab',t)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+setTab(localStorage.getItem('hub.tab')||'control');
+// person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
+const escA=s=>esc(s).replace(/"/g,'&quot;');
+function personBtns(name,code){if(!name)return '';
+ return '<div class="person-btns">'+
+ ['whisper|💬 Whisper','thanks|💛 Send Thanks','mute|🔇 Mute','block|🚫 Block','report_ban|⚠️ Report / Ban']
+ .map(x=>{const[a,l]=x.split('|');return '<button data-act="'+a+'" data-name="'+escA(name)+'" data-code="'+escA(code||'')+'">'+l+'</button>'}).join('')+'</div>'}
+let localBlocked=LS.get('hub2.blocked',[]);
+const isLocalBlocked=n=>localBlocked.some(x=>x.name.toLowerCase()===String(n||'').toLowerCase());
 // top5 points
 let points=LS.get('hub2.points',{});
 function addPoints(name,pts,action){if(!name)return;const p=points[name]||{pts:0,last:'',t:0};p.pts+=pts;p.last=action;p.t=Date.now();points[name]=p;LS.set('hub2.points',points);renderTop()}
 function topList(){return Object.entries(points).map(([n,p])=>({n,...p})).sort((a,b)=>b.pts-a.pts||b.t-a.t).slice(0,5)}
-function renderTop(){const t=(live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList();const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small></div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
+function renderTop(){const t=((live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList()).filter(x=>!isLocalBlocked(x.n));const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small>'+personBtns(x.n,'')+'</div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
  $('top5').innerHTML=html;$('bdTop5').innerHTML=t.map((x,i)=>'#'+(i+1)+' '+esc(x.n)+' · '+x.pts).join('<br>')||'—'}
 renderTop();
 // alerts + TTS + SFX hook (defined below, hoisted function)
@@ -394,13 +468,13 @@ function saveSongs(){LS.set('hub2.songs',songs);renderSongs()}
 function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,title:x.title,link:x.link_notes||'',tier:localTier(x.tier),code:x.submission_code}));
  $('nowPlaying').textContent=live.now?(live.now.artist_name+' — '+live.now.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.map(x=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+(x.code?' · Code '+esc(x.code):'')+'</small></div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+(x.code?' · Code '+esc(x.code):'')+'</small>'+personBtns(x.name,x.code)+'</div>').join('')||'<small>Queue empty.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.map((x,i)=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+'</small></div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+'</small>'+personBtns(x.name,'')+'</div>').join('')||'<small>Queue empty.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{songs.encore[+b.dataset.star].star=true;saveSongs()});
@@ -415,7 +489,8 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
    const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind:apiTier(tier),payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:d.entry.id,submission_code:d.submission_code})});
    showAlert('Code '+d.submission_code+' — finish checkout; webhook auto-bumps you.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener')}
   else showAlert('Queued live — code '+d.submission_code);
-  await pollLive();return}catch(e){showAlert('Live API unreachable — saved locally instead.',false)}
+  localStorage.setItem('hub2.myName',name);localStorage.setItem('hub2.myCode',d.submission_code);$('myName').value=name;$('myCode').value=d.submission_code;
+  await pollLive();return}catch(e){if(/BLOCKED/.test(e.message)){showAlert('You have been blocked from this show.',false);return}showAlert('Live API unreachable — saved locally instead.',false)}
  songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
  if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');playSfx('fanfare')}
  if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');playSfx('whoosh')}
@@ -435,10 +510,10 @@ function saveQ(){LS.set('hub2.cohost',q);renderQ()}
 function renderQ(){if(live.ok){const chair=live.cohost.find(x=>x.status==='on_mic'||x.role==='on_mic'),wait=live.cohost.filter(x=>x!==chair);
  $('inChair').textContent=chair?chair.name:'—';$('bdChair').textContent=$('inChair').textContent;
  $('upNext').textContent=wait[0]?.name||'—';
- $('queueList').innerHTML=wait.map(x=>'<li>'+esc(x.name)+' <small>('+esc(x.role)+')</small></li>').join('');return}
+ $('queueList').innerHTML=wait.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('');return}
  $('inChair').textContent=q.chair||'—';$('bdChair').textContent=q.chair||'—';
  $('upNext').textContent=q.list[0]?.name||'—';
- $('queueList').innerHTML=q.list.map(x=>'<li>'+esc(x.name)+' <small>('+esc(x.role)+')</small></li>').join('')}
+ $('queueList').innerHTML=q.list.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('')}
 $('addGuest').onclick=async()=>{const v=$('guest').value.trim();if(!v)return;
  const role={'Co-Host':'cohost','Guest':'guest','On Mic':'on_mic','Waiting':'waiting'}[$('guestRole').value]||'waiting';
  try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'cohost',name:v,role})});$('guest').value='';await pollLive();return}catch(e){}
@@ -551,11 +626,107 @@ window.addEventListener('storage',e=>{
  if(e.key==='hub2.settings'){settings=LS.get('hub2.settings',settings);applySettings()}
  if(e.key==='hub2.brb'){brb=LS.get('hub2.brb',false);renderBrb()}
  if(e.key==='hub.timer'){secs=+e.newValue||0;renderT()}});
+// ===== Host side-chat / whisper + block/mute + Send Thanks =====
+let social={mode:'host_only',blocked:[],chats:[],thanks:[],audit:[],mine:null,messages:[],schema_needed:false};
+let whisperWith=null,thanksFor=null,lastThanksKey=null;
+const hostHeaders=()=>{const t=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';return t?{'x-host-token':t}:{}};
+async function socialPost(body){return api('/api/social',{method:'POST',headers:hostHeaders(),body:JSON.stringify(body)})}
+function renderSocial(){
+ $('sideChatMode').value=social.mode||'host_only';
+ const req=(social.chats||[]).filter(c=>c.status==='requested');
+ $('whisperRequests').innerHTML=req.length?req.map(c=>'<div class="qitem"><b>'+esc(c.viewer_name)+'</b> wants to whisper<div class="person-btns"><button data-act="accept" data-name="'+escA(c.viewer_name)+'" data-code="'+escA(c.submission_code||'')+'">Accept</button><button data-act="decline" data-name="'+escA(c.viewer_name)+'" data-code="'+escA(c.submission_code||'')+'">Decline</button><button data-act="block" data-name="'+escA(c.viewer_name)+'" data-code="'+escA(c.submission_code||'')+'">Block</button></div></div>').join(''):'<small>No requests.</small>';
+ const allBlocked=[...(social.blocked||[]).map(x=>({name:x.viewer_name,blocked:x.blocked,muted:x.muted,code:x.submission_code||''})),
+  ...localBlocked.filter(x=>!(social.blocked||[]).some(y=>y.viewer_name.toLowerCase()===x.name.toLowerCase()))];
+ $('blockedList').innerHTML=allBlocked.length?allBlocked.map(x=>'<div class="qitem"><b>'+esc(x.name)+'</b> — '+(x.blocked?'Blocked':'Muted')+'<div class="person-btns"><button data-act="unblock" data-name="'+escA(x.name)+'" data-code="'+escA(x.code||'')+'">Unblock</button></div></div>').join(''):'<small>Nobody blocked or muted.</small>';
+ $('auditLog').innerHTML=(social.audit||[]).length?social.audit.slice(0,12).map(a=>'<div class="qitem"><small>'+esc(a.created_at||'')+'</small><br><b>'+esc(a.action)+'</b> '+esc(a.viewer_name||'')+' '+esc(a.detail||'')+'</div>').join(''):'<small>No actions yet.</small>';
+ // viewer private messages
+ if(social.blocked_me){$('myWhisper').innerHTML='<b>You have been blocked from this show.</b>'}
+ else if(social.messages&&social.messages.length){$('myWhisper').innerHTML=social.messages.map(m=>'<div class="msg '+(m.sender==='viewer'?'me':'')+'"><div class="who">'+(m.sender==='host'?'Host (private)':'You')+'</div>'+esc(m.body)+'</div>').join('')}
+ // host whisper panel messages
+ if(whisperWith&&social._panelMsgs){$('whisperMsgs').innerHTML=social._panelMsgs.map(m=>'<div class="msg '+(m.sender==='host'?'me':'')+'"><div class="who">'+(m.sender==='host'?'Host':'Viewer')+'</div>'+esc(m.body)+'</div>').join('');$('whisperMsgs').scrollTop=1e9}
+ // backdrop thanks (live or local cross-tab)
+ const lt=(social.thanks||[])[0]||LS.get('hub2.thanks',null);
+ if(lt){const label=lt.label||({velvet_rose:'🌹 Velvet Rose',gold_mic:'🎙️ Gold Mic',crown_salute:'👑 Crown Salute',custom:'💛 Thank you'}[lt.kind]||'💛 Thank you');
+  const text='Host thanked '+(lt.viewer_name||lt.name)+'! '+label+(lt.note?' — '+lt.note:'');
+  $('bdThanks').textContent=text;$('bdThanksBox').style.display='block';
+  const key=lt.id||lt.t;if(lastThanksKey&&key!==lastThanksKey&&document.body.classList.contains('backdrop-mode')&&!isLocalBlocked(lt.viewer_name||lt.name)){showAlert(text,false);playSfx('chime')}
+  lastThanksKey=key}
+}
+async function openWhisper(name,code){
+ whisperWith={name,code:code||''};$('whisperTitle').textContent='Whisper — '+name;
+ $('whisperActions').innerHTML=personBtns(name,code);
+ $('whisperPanel').classList.add('open');$('whisperMsgs').innerHTML='<small>Opening private chat…</small>';
+ try{const d=await socialPost({action:'host_open',name,submission_code:code||null});social._panelMsgs=d.messages||[]}
+ catch(e){social._panelMsgs=LS.get('hub2.whisper.'+name.toLowerCase(),[]);if(/SCHEMA/.test(e.message))addMsg('AI Crew','Live whisper tables not set up yet — run supabase/schema.sql once in Supabase. Local whisper shown.')}
+ renderSocial();$('whisperInput').focus();
+}
+$('whisperClose').onclick=()=>{$('whisperPanel').classList.remove('open');whisperWith=null};
+$('whisperSend').onclick=async()=>{if(!whisperWith)return;const body=$('whisperInput').value.trim();if(!body)return;$('whisperInput').value='';
+ try{const d=await socialPost({action:'host_send',name:whisperWith.name,submission_code:whisperWith.code||null,body});social._panelMsgs=d.messages||[]}
+ catch(e){const k='hub2.whisper.'+whisperWith.name.toLowerCase();const arr=LS.get(k,[]);arr.push({sender:'host',body});LS.set(k,arr);social._panelMsgs=arr}
+ renderSocial()};
+$('whisperInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('whisperSend').click()}});
+async function blockPerson(name,code,action){
+ if(!confirm((action==='mute'?'Mute ':'Block ')+name+'? They leave the queue and cannot submit or whisper.'))return;
+ localBlocked=localBlocked.filter(x=>x.name.toLowerCase()!==name.toLowerCase());
+ localBlocked.push({name,blocked:action!=='mute',muted:action==='mute',code:code||''});LS.set('hub2.blocked',localBlocked);
+ songs.list=songs.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.songs',songs);
+ q.list=q.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());if(q.chair.toLowerCase()===name.toLowerCase())q.chair='';LS.set('hub2.cohost',q);
+ if(whisperWith&&whisperWith.name===name)$('whisperClose').click();
+ try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){}
+ showAlert(name+(action==='mute'?' muted.':' blocked.'),false);await pollLive();
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const {act,name,code}=b.dataset;
+ if(act==='whisper')openWhisper(name,code);
+ else if(act==='thanks'){thanksFor={name,code};$('thanksTitle').textContent='Send Thanks to '+name;$('thanksMenu').classList.add('open')}
+ else if(act==='mute'||act==='block'||act==='report_ban')blockPerson(name,code,act);
+ else if(act==='accept')openWhisper(name,code);
+ else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){}await pollLive()}
+ else if(act==='unblock'){localBlocked=localBlocked.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.blocked',localBlocked);
+  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){}await pollLive()}
+});
+$('thanksClose').onclick=()=>$('thanksMenu').classList.remove('open');
+document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
+ if(!thanksFor)return;const kind=b.dataset.thanks,note=$('thanksNote').value.trim();
+ const label={velvet_rose:'🌹 Velvet Rose',gold_mic:'🎙️ Gold Mic',crown_salute:'👑 Crown Salute',custom:'💛 Thank you'}[kind];
+ $('thanksMenu').classList.remove('open');$('thanksNote').value='';
+ LS.set('hub2.thanks',{name:thanksFor.name,label,note,t:Date.now()});
+ try{await socialPost({action:'thanks',name:thanksFor.name,kind,note})}
+ catch(e){addPoints(thanksFor.name,1,'Host thanks — '+label)}
+ showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);playSfx('chime');await pollLive();
+});
+$('sideChatMode').onchange=async()=>{social.mode=$('sideChatMode').value;LS.set('hub2.sideChatMode',social.mode);
+ try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){}
+ addMsg('AI Crew','Side-chat mode: '+$('sideChatMode').selectedOptions[0].textContent)};
+// viewer tracking / reply
+$('myName').value=localStorage.getItem('hub2.myName')||'';$('myCode').value=localStorage.getItem('hub2.myCode')||'';
+$('myCheck').onclick=async()=>{localStorage.setItem('hub2.myName',$('myName').value.trim());localStorage.setItem('hub2.myCode',$('myCode').value.trim());await pollLive()};
+$('myRequest').onclick=async()=>{const name=$('myName').value.trim();if(!name)return;
+ try{await socialPost({action:'request',name,submission_code:$('myCode').value.trim()||null});$('myWhisper').innerHTML='<small>Request sent. Wait for the host to accept.</small>'}
+ catch(e){$('myWhisper').innerHTML='<small>'+esc(/HOST_INITIATES/.test(e.message)?'The host opens private chats. Watch for a whisper from the host.':/BLOCKED/.test(e.message)?'You have been blocked from this show.':/OFF/.test(e.message)?'Side-chat is off for this show.':'Could not request right now.')+'</small>'}};
+$('mySend').onclick=async()=>{const name=$('myName').value.trim(),body=$('myReply').value.trim();if(!name||!body)return;$('myReply').value='';
+ try{const d=await socialPost({action:'viewer_send',name,submission_code:$('myCode').value.trim()||null,body});social.messages=d.messages||[]}
+ catch(e){$('myWhisper').innerHTML='<small>'+esc(/BLOCKED/.test(e.message)?'You have been blocked from this show.':'No open private chat yet. The host opens it first.')+'</small>';return}
+ renderSocial()};
+window.addEventListener('storage',e=>{
+ if(e.key==='hub2.blocked'){localBlocked=LS.get('hub2.blocked',[]);renderSongs();renderQ();renderTop();renderSocial()}
+ if(e.key==='hub2.thanks')renderSocial()});
 async function pollLive(){try{const d=await api('/api/queue');
   live={ok:true,now:d.now_playing,up:d.up_next||[],cohost:d.cohost||[],top5:d.top5||[],votes:d.votes||[]};
+  if(d.thanks&&d.thanks.length)social.thanks=d.thanks;
+  if(d.side_chat_mode)social.mode=d.side_chat_mode;
   const el=$('liveSync');if(el)el.textContent='Live sync on — queues, Jury, Top 5 and Backdrop update every 1.5 seconds. Paid bump lands after webhook confirms.';
  }catch(e){live.ok=false;const el=$('liveSync');if(el)el.textContent='Live API unreachable — local fallback on. Nothing is lost on this device.'}
- renderSongs();renderQ();renderTop();renderJury()}
+ try{const q2=new URLSearchParams();const mn=$('myName').value.trim(),mc=$('myCode').value.trim();
+  if(mn)q2.set('name',mn);if(mc)q2.set('code',mc);
+  const sd=await api('/api/social'+(q2.toString()?'?'+q2.toString():''));
+  const panelMsgs=social._panelMsgs;social={...social,...sd,_panelMsgs:panelMsgs};
+  if(whisperWith){const chat=(sd.chats||[]).find(c=>c.viewer_name.toLowerCase()===whisperWith.name.toLowerCase());
+   if(chat){try{const wd=await api('/api/social?name='+encodeURIComponent(whisperWith.name)+(whisperWith.code?'&code='+encodeURIComponent(whisperWith.code):''));social._panelMsgs=wd.messages||social._panelMsgs}catch(e){}}}
+ }catch(e){}
+ renderSongs();renderQ();renderTop();renderJury();renderSocial()}
 pollLive();setInterval(()=>{if(!document.hidden)pollLive()},1500);
 addMsg('AI Crew','Welcome to Outlaw Gospels Live — Founding Host Free Test-Drive. Dock your AIs, add songs, open the backdrop.');
 </script>

@@ -132,3 +132,75 @@ exception when duplicate_object then null; end $$;
 do $$ begin
   alter publication supabase_realtime add table public.top5_leaderboard;
 exception when duplicate_object then null; end $$;
+
+-- ===== 2026-12-30: Host side-chat / whisper + block/mute + Send Thanks =====
+-- Idempotent: safe to re-run the whole file in Supabase SQL Editor.
+alter table public.sessions add column if not exists side_chat_mode text not null default 'host_only'
+  check (side_chat_mode in ('host_only','anyone','off'));
+
+create table if not exists public.side_chats (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  viewer_name text not null,
+  name_key text not null,
+  submission_code text,
+  status text not null default 'requested' check (status in ('requested','open','declined','closed','blocked')),
+  initiated_by text not null default 'host' check (initiated_by in ('host','viewer')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique(session_slug, name_key)
+);
+create table if not exists public.side_chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  chat_id uuid not null references public.side_chats(id) on delete cascade,
+  session_slug text not null default 'midnight-outlaw-gospels',
+  sender text not null check (sender in ('host','viewer')),
+  body text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists side_chat_messages_chat_idx on public.side_chat_messages(chat_id, created_at);
+create table if not exists public.blocked_viewers (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  viewer_name text not null,
+  name_key text not null,
+  submission_code text,
+  blocked boolean not null default true,
+  muted boolean not null default false,
+  reason text default '',
+  created_at timestamptz not null default now(),
+  unique(session_slug, name_key)
+);
+create table if not exists public.thanks_events (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  viewer_name text not null,
+  kind text not null default 'custom' check (kind in ('velvet_rose','gold_mic','crown_salute','custom')),
+  note text default '',
+  created_at timestamptz not null default now()
+);
+create table if not exists public.audit_log (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  action text not null,
+  viewer_name text default '',
+  detail text default '',
+  created_at timestamptz not null default now()
+);
+alter table public.side_chats enable row level security;
+alter table public.side_chat_messages enable row level security;
+alter table public.blocked_viewers enable row level security;
+alter table public.thanks_events enable row level security;
+alter table public.audit_log enable row level security;
+-- No anon policies on whisper/block/audit: all access via Vercel API (service_role).
+-- Thanks are public-read so the Backdrop can show "Host thanked Sarah!".
+do $$ begin
+  create policy "public read thanks" on public.thanks_events for select using (true);
+exception when duplicate_object then null; end $$;
+grant select on public.thanks_events to anon, authenticated;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+do $$ begin alter publication supabase_realtime add table public.side_chats; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.side_chat_messages; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.blocked_viewers; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.thanks_events; exception when duplicate_object then null; end $$;

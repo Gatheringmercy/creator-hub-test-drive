@@ -28,3 +28,10 @@ and bumps a queue entry. Do not claim automation in a sales demo before that tes
 ## Tables
 hosts, sessions, song_queue, cohost_queue, votes, payments, top5_leaderboard — see `supabase/schema.sql`.
 RLS: public read queue/votes/top5, public insert votes, payments service-role only. Realtime enabled on queue/votes/top5.
+
+## 2026-12-30 compact UI + whisper/block/thanks
+- Compact tabs (Control Room / Jury+Top 5 / Audio+Encore+BRB / Drops+Soundboard / Settings), chat always visible, no page scroll on laptop; Backdrop unchanged/clean plus Host Thanks box.
+- `GET/POST /api/social` — host side-chat whisper (host-initiates default / anyone-can-request / off), viewer tracking reply by submission code, Whisper/Mute/Block/Report-Ban per person, Blocked List + unblock, audit log, Send Thanks (Velvet Rose/Gold Mic/Crown Salute/custom, +1 Top 5, backdrop alert + chime).
+- Block/mute closes side-chat, removes active queue entries, blocks submit/vote/checkout/whisper with "You have been blocked from this show.", hides them from queue/Top 5/Backdrop.
+- New tables in `supabase/schema.sql` (idempotent): side_chats, side_chat_messages, blocked_viewers, thanks_events, audit_log + sessions.side_chat_mode. **Re-run schema.sql once in Supabase SQL Editor** to enable live social; until then API returns schema_needed and Hub uses local fallback.
+- Host social actions are token-optional in test-drive for ease; set `REQUIRE_HOST_TOKEN=1` in Vercel before selling to enforce `HOST_ADMIN_TOKEN`.
