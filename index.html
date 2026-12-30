@@ -401,6 +401,26 @@ body:not(.show-mode) main{background:rgba(243,237,227,.55)!important;backdrop-fi
 h1,h2,#connStatus,#timerHead,.step{color:var(--gold)}
 #send,button.primary,#tabs button.on{background:var(--accent);border-color:var(--accent)}
 button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
+</style><style>
+/* Back Office professional broadcast studio — warm dark, cream, muted brass */
+:root,body[data-skin]{--bg:#171310;--panel:#241C17;--panel2:#2E241D;--line:rgba(201,168,106,.22);--text:#F3EAD9;--muted:#B9A88F;--accent:#7E2B2B;--gold:#C9A86A}
+body{background:#171310;color:#F3EAD9;font-weight:400}
+body:not(.backdrop-mode)::before{background:rgba(18,13,10,.52)}
+header,.card{background:rgba(36,28,23,.94)!important;border:1px solid rgba(201,168,106,.22);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.qitem,.msg,button{background:rgba(46,36,29,.92);border-color:rgba(201,168,106,.22);color:#F3EAD9}
+button:hover{border-color:rgba(201,168,106,.55);background:#382B22}
+input,textarea,select{background:#1E1712;border-color:rgba(201,168,106,.28);color:#F3EAD9}
+input::placeholder,textarea::placeholder{color:#9A8870}
+h1,h2,#connStatus,#timerHead,.step{color:#C9A86A;font-weight:600}
+.label,small,.who,.off-tag,label{color:#B9A88F}
+#send,button.primary,#tabs button.on{background:#7E2B2B;border-color:#7E2B2B;color:#FFF6E8}
+button.gold{background:transparent;border-color:rgba(201,168,106,.5);color:#C9A86A}
+.msg.me{background:#3A2C22;border-left:3px solid #7E2B2B;color:#F3EAD9}
+body:not(.show-mode) #tabs{background:rgba(36,28,23,.96)!important}
+body:not(.show-mode) main{background:rgba(23,19,16,.72)!important}
+.guide-box,#whisperPanel{background:rgba(36,28,23,.98)!important;color:#F3EAD9}
+#aiBadge{border-color:rgba(201,168,106,.35);color:#B9A88F}
+#aiBadge.on{color:#8FCB9B}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -1157,12 +1177,12 @@ function applyBackdrop(save=true){
  if(hubMatch){document.body.style.background=hubBg;
   document.documentElement.style.setProperty('--gold',accent);
   document.documentElement.style.setProperty('--accent',accent);}
- else{document.body.style.background='#D9C6AC';
-  document.documentElement.style.setProperty('--gold','#96703F');
-  document.documentElement.style.setProperty('--accent','#8C4A42');}
+ else{document.body.style.background='#171310';
+  document.documentElement.style.setProperty('--gold','#C9A86A');
+  document.documentElement.style.setProperty('--accent','#7E2B2B');}
  paintHubMatch();
  $('backdrop').style.setProperty('--bd-accent',accent);
- $('bdScrim').style.background='linear-gradient(180deg,rgba(243,237,227,'+(scrim*.75)+'),rgba(243,237,227,'+scrim+'))';
+ $('bdScrim').style.background='linear-gradient(180deg,rgba(18,13,10,'+(scrim*.75)+'),rgba(18,13,10,'+scrim+'))';
  if(save)LS.set('hub2.backdrop',bdState);}
 function setTheme(i){bdState={...bdState,type:'theme',theme:i};localStorage.setItem('hub2.theme',i);applyBackdrop()}
 document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(+b.dataset.theme));
