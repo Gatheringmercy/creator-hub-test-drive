@@ -377,6 +377,19 @@ body:not(.show-mode) main{background:#D9C6AC;border-left-color:rgba(122,92,62,.3
 #drawerScrim{background:rgba(74,56,38,.35)}
 details.mod summary{border-color:rgba(122,92,62,.4)}
 .guide-box{background:#E9DCC6;color:#3A2E22}
+
+/* Hub matches your backdrop — backdrop shows behind calm readable panels */
+body{background-attachment:fixed!important;background-size:cover!important;background-position:center!important}
+body:not(.backdrop-mode)::before{content:"";position:fixed;inset:0;background:rgba(243,237,227,.38);pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+header,.card{background:rgba(251,247,239,.93)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(122,92,62,.35);box-shadow:0 4px 18px rgba(60,45,30,.14)}
+body:not(.show-mode) #tabs{background:rgba(251,247,239,.95)!important;backdrop-filter:blur(10px)}
+body:not(.show-mode) main{background:rgba(243,237,227,.55)!important;backdrop-filter:blur(6px)}
+.qitem,.msg,button{background:rgba(255,253,248,.88)}
+.guide-box,#whisperPanel{background:rgba(251,247,239,.97)!important}
+h1,h2,#connStatus,#timerHead,.step{color:var(--gold)}
+#send,button.primary,#tabs button.on{background:var(--accent);border-color:var(--accent)}
+button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -384,7 +397,7 @@ details.mod summary{border-color:rgba(122,92,62,.4)}
 <header><h1>🎙️ Outlaw Gospels Live</h1><span id="timerHead" title="Show timer — click to start/pause">00:00</span><span id="connStatus">● Connecting</span>
 <div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b> · © Outlaw Gospels / Mercy — single-host license, no resale or redistribution.</div>
 <div class="row" id="headerActions" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Backdrop</button></div>
-<div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="settingsBtn">⚙️ Settings</button></div></header>
+<div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="hubMatchBtn" title="Choose how your Hub looks">🎨 Match My Backdrop</button><button id="settingsBtn">⚙️ Settings</button></div></header>
 <div id="showBar"><button class="primary" id="showPlayNext">▶ Play Next</button><button id="showSkip">⏭️ Skip</button><button class="gold" id="showBrb">BRB / Pause Show</button></div>
 <nav id="tabs" aria-label="Settings sections">
 <button data-tab="control">Control Room / Queue</button>
@@ -555,12 +568,15 @@ details.mod summary{border-color:rgba(122,92,62,.4)}
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
 
 <div class="card" data-tabs="audio settings"><h2>Backdrop Builder / Auto-Theme</h2>
-<small>Pick 2 colors + a style. The backdrop generates live — background layer under a readable overlay (queue, timer, Jury, Top 5, rules).</small>
+<p><small><b>How should your Hub look?</b></small></p>
+<div class="row"><button id="hubMatchOn">🎨 Match My Backdrop</button><button id="hubMatchOff">🗂️ Hub Back Office</button></div>
+<small id="hubMatchNote"></small>
+<small>Pick 2 colors + a style. The backdrop generates live — and your Hub matches it: the same backdrop shows behind your Hub panels, with colors to match. Pick the American Flag theme and the flag shows behind your Hub too.</small>
 <div class="bd-builder"><div><label>Color 1</label><input type="color" id="bdColor1" value="#9E2A2B"></div>
 <div><label>Color 2 / accent</label><input type="color" id="bdColor2" value="#D49A5A"></div></div>
 <label>Style preset</label><select id="bdPreset"><option>Outlaw</option><option>Neon DJ</option><option>Country</option><option>Psychedelic</option><option>Boutique</option><option>Minimal</option><option>Holiday</option></select>
 <div id="bdPreview"></div><button class="gold" id="bdGenerate" style="width:100%">Generate / Apply Backdrop</button>
-<h2 style="margin-top:14px">Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<h2 style="margin-top:14px">Backdrop Vault — Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
 <label style="margin-top:10px;display:block">Upload Own Background (image, stays on this device; overlay contrast adjusts automatically)</label>
 <input type="file" id="customBackdrop" accept="image/*">
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
@@ -1055,7 +1071,9 @@ const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'
 ['Luxe Black & Gold Boutique','linear-gradient(135deg,#050505,#8a6d1f)'],['Clean Modern White / Gold','linear-gradient(135deg,#ffffff,#d4af37)'],
 ['Neon Flash Sale','linear-gradient(135deg,#120024,#ff2e88)'],['Warm Holiday / Seasonal','linear-gradient(135deg,#123524,#b3122e)'],
 ['Late-Night Talk Studio','linear-gradient(135deg,#101827,#334155)'],['Minimal Radio Booth','linear-gradient(135deg,#1f2937,#111827)'],
-['Minimal Dark','linear-gradient(135deg,#111,#222)'],['Blank Custom Frame','linear-gradient(135deg,#333,#555)']];
+['Minimal Dark','linear-gradient(135deg,#111,#222)'],['Blank Custom Frame','linear-gradient(135deg,#333,#555)'],
+['American Flag','linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat,repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)']];
+const THEME_ACCENTS=['#D4AF37','#00E5FF','#FF00A8','#FF8C42','#D4AF37','#B8860B','#FF2E88','#B3122E','#94A3B8','#94A3B8','#CCCCCC','#999999','#B22234'];
 $('themes').innerHTML=THEMES.map(([n,g],i)=>'<button class="theme" data-theme="'+i+'" style="background:'+g+'">'+n+'</button>').join('');
 function bdGradient(c1,c2,preset){
  switch(preset){
@@ -1068,14 +1086,32 @@ function bdGradient(c1,c2,preset){
   default:return 'radial-gradient(circle at 20% 0%,'+c2+'55,transparent 42%),linear-gradient(150deg,'+c1+',#0d0a10 72%)';}}
 function bdLum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (.2126*r+.7152*g+.0722*b)/255}
 let bdState=LS.get('hub2.backdrop',{type:'theme',theme:+(localStorage.getItem('hub2.theme')||0),c1:'#9E2A2B',c2:'#D49A5A',preset:'Outlaw',scrim:.45});
+let hubMatch=localStorage.getItem('hub2.hubMatch')!=='0'; // default: match backdrop
+function paintHubMatch(){const b=$('hubMatchBtn');if(b)b.textContent=hubMatch?'🎨 Match My Backdrop':'🗂️ Hub Back Office';
+ const on=$('hubMatchOn'),off=$('hubMatchOff'),note=$('hubMatchNote');
+ if(on)on.classList.toggle('on',hubMatch);if(off)off.classList.toggle('on',!hubMatch);
+ if(note)note.textContent=hubMatch?'Your Hub shows your backdrop behind the panels, colors to match.':'Your Hub keeps the calm Back Office look. Your backdrop still shows on the Backdrop screen.';}
+function setHubMatch(v){hubMatch=v;localStorage.setItem('hub2.hubMatch',v?'1':'0');applyBackdrop(false)}
+$('hubMatchBtn').onclick=()=>setHubMatch(!hubMatch);
+$('hubMatchOn').onclick=()=>setHubMatch(true);
+$('hubMatchOff').onclick=()=>setHubMatch(false);
 function applyBackdrop(save=true){
- const bg=$('bdBg');let accent='#A9825A',scrim=bdState.scrim??.45;
- if(bdState.type==='auto'){bg.style.background=bdGradient(bdState.c1,bdState.c2,bdState.preset);accent=bdState.c2;
+ const bg=$('bdBg');let accent='#A9825A',scrim=bdState.scrim??.45,hubBg='';
+ if(bdState.type==='auto'){hubBg=bdGradient(bdState.c1,bdState.c2,bdState.preset);accent=bdState.c2;
   scrim=Math.min(.72,Math.max(.34,(bdLum(bdState.c1)+bdLum(bdState.c2))/2*.75));
-  $('bdPreview').style.background=bg.style.background;}
+  $('bdPreview').style.background=hubBg;}
  else if(bdState.type==='upload'){const img=localStorage.getItem('hub2.customBackdrop');
-  bg.style.background=img?'url('+img+') center/cover':'#F3EDE3';}
- else{bg.style.background=THEMES[bdState.theme||0][1];scrim=.42}
+  hubBg=img?'url('+img+') center/cover fixed':'#F3EDE3';accent=bdState.accent||'#A9825A';}
+ else{hubBg=THEMES[bdState.theme||0][1];accent=THEME_ACCENTS[bdState.theme||0]||'#A9825A';scrim=.42}
+ bg.style.background=hubBg;
+ // Your choice, saved: Match My Backdrop, or the calm Hub Back Office look
+ if(hubMatch){document.body.style.background=hubBg;
+  document.documentElement.style.setProperty('--gold',accent);
+  document.documentElement.style.setProperty('--accent',accent);}
+ else{document.body.style.background='#D9C6AC';
+  document.documentElement.style.setProperty('--gold','#96703F');
+  document.documentElement.style.setProperty('--accent','#8C4A42');}
+ paintHubMatch();
  $('backdrop').style.setProperty('--bd-accent',accent);
  $('bdScrim').style.background='linear-gradient(180deg,rgba(243,237,227,'+(scrim*.75)+'),rgba(243,237,227,'+scrim+'))';
  if(save)LS.set('hub2.backdrop',bdState);}
@@ -1091,7 +1127,9 @@ $('customBackdrop').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=
   const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=24;const x=cv.getContext('2d');
    x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let lum=0;
    for(let i=0;i<d.length;i+=4)lum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
-   lum/=(d.length/4*255);bdState={...bdState,type:'upload',scrim:Math.min(.78,Math.max(.38,lum*.85))};applyBackdrop()}
+   lum/=(d.length/4*255);let ar=0,ag=0,ab=0;for(let i=0;i<d.length;i+=4){ar+=d[i];ag+=d[i+1];ab+=d[i+2]}const np=d.length/4;
+   const avg='#'+[ar/np,ag/np,ab/np].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+   bdState={...bdState,type:'upload',accent:avg,scrim:Math.min(.78,Math.max(.38,lum*.85))};applyBackdrop()}
   catch(err){bdState={...bdState,type:'upload',scrim:.55};applyBackdrop()}};
   im.src=r.result};r.readAsDataURL(f)};
 applyBackdrop(false);
@@ -1169,6 +1207,7 @@ window.addEventListener('storage',e=>{
  if(e.key==='hub2.settings'){settings=LS.get('hub2.settings',settings);applySettings()}
  if(e.key==='hub2.brb'){brb=LS.get('hub2.brb',false);renderBrb()}
  if(e.key==='hub2.backdrop'||e.key==='hub2.customBackdrop'){bdState=LS.get('hub2.backdrop',bdState);applyBackdrop(false)}
+ if(e.key==='hub2.hubMatch'){hubMatch=e.newValue!=='0';applyBackdrop(false)}
  if(e.key==='hub.timer'){secs=+e.newValue||0;renderT()}});
 // ===== Host side-chat / whisper + block/mute + Send Thanks =====
 let social={mode:'host_only',blocked:[],chats:[],thanks:[],audit:[],mine:null,messages:[],schema_needed:false};
