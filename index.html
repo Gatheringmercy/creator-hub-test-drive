@@ -276,6 +276,31 @@ h1,h2,#connStatus,#timerHead{color:#D49A5A}
 h1::after{color:#9E2A2B}
 #backdrop{background:#1A130F;--bd-accent:#D49A5A}
 .step{font-weight:700;color:#D49A5A;margin:10px 0 4px}.connected{color:#7ee787;font-weight:700}.offlineTxt{color:#e88;font-weight:700}details.adv summary{cursor:pointer;font-size:11px;opacity:.75;margin:6px 0}
+
+/* Softer colors + simpler front (non-tech hosts) */
+:root{--bg:#161210;--panel:#201A17;--panel2:#28201B;--line:rgba(225,198,170,.14);--text:#EDE4D8;--muted:#A69786;--accent:#7E2B2B;--gold:#C29B6B}
+body{background:#161210;color:#EDE4D8;font-weight:400}
+header,.card{background:#201A17;border-color:rgba(225,198,170,.14)}
+.qitem,.msg,.guide-box details,button{background:#28201B;border-color:rgba(225,198,170,.14);color:#EDE4D8;font-weight:500}
+input,textarea,select{background:#161210;border-color:rgba(225,198,170,.14);color:#EDE4D8}
+h1,h2,#connStatus,#timerHead{color:#C29B6B;font-weight:500}
+.label,small,.who,.off-tag{color:#A69786}
+#send,button.primary{background:#7E2B2B;border-color:#7E2B2B;color:#EDE4D8}
+h1::after{color:#7E2B2B}
+#backdrop{background:#161210;--bd-accent:#C29B6B}
+.bd-box{background:rgba(32,26,23,.92);border-color:rgba(225,198,170,.14)}
+body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{color:#C29B6B;letter-spacing:.04em;text-transform:none;font-size:14px;font-weight:500}
+body.show-mode #roles{display:none!important}
+body.show-mode .tier{border-color:rgba(225,198,170,.25);color:#C29B6B}
+#aiBadge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid rgba(225,198,170,.2);color:#A69786}
+#aiBadge .bdot{width:8px;height:8px;border-radius:50%;background:#8a8a8a}
+#aiBadge.on{color:#bfe3c0}#aiBadge.on .bdot{background:#4caf6d}
+#addSongTop{width:100%;padding:10px;font-size:14px;margin:0 0 8px}
+.front-queue-btns{display:flex;gap:8px;margin-top:8px}
+.front-queue-btns button{flex:1;padding:9px;font-size:13px}
+body.show-mode #cardSongQueue.add-open .show-hide{display:block!important}
+body.show-mode #cardSongQueue.add-open .row.show-hide{display:flex!important}
+.step{color:#C29B6B;font-weight:500}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -296,7 +321,7 @@ h1::after{color:#9E2A2B}
 <div id="drawerScrim"></div>
 <main>
 <section>
-<div class="card" data-tabs="settings"><h2>AI Crew</h2><small>One shared room: every connected AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button></div>
+<div class="card" data-tabs="settings"><h2>Show Assistant</h2><div class="who">Assistant style</div><div id="rolesHome"></div><small>One shared room: every connected AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button></div>
 <div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
 <div class="step">Step 1: Choose an AI</div>
@@ -372,15 +397,15 @@ h1::after{color:#9E2A2B}
 </section>
 
 <section>
-<div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center"><h2 style="flex:none">AI Crew</h2><div id="crewDots"></div></div>
+<div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
-<div class="chat-input-row"><textarea id="input" rows="2" placeholder="Message your whole AI crew… (Enter to send)"></textarea><button class="primary" id="send">Send to Crew</button></div></div>
+<div class="chat-input-row"><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
 
-<div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
+<div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who">Now Playing</div><div class="big" id="nowPlaying">—</div>
 <div class="who">Up Next</div><div id="upNextSong">—</div>
-<div id="songList"></div>
+<div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Play Next</button><button id="frontSkip">Skip</button></div>
 <input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
 <input class="show-hide" id="sqLink" placeholder="Link / Notes">
@@ -423,7 +448,7 @@ h1::after{color:#9E2A2B}
 <div class="row" style="margin-top:8px"><button data-vote="6">🎙️ Smooth (6)</button><button data-vote="0">⏭️ Next / Pass</button></div>
 <div class="meter" style="margin-top:10px"><div id="juryMeter"></div></div>
 <div id="juryText" class="big" style="font-size:20px;margin-top:8px">No votes yet</div>
-<button class="show-hide" id="juryVerdict">AI Crew Verdict</button></div>
+<button class="show-hide" id="juryVerdict">Assistant Verdict</button></div>
 
 <div class="card" id="cardTop" data-tabs="jury drops"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
 <input class="show-hide" id="dropName" placeholder="Supporter name for drops">
@@ -535,7 +560,7 @@ h1::after{color:#9E2A2B}
 </div>
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
-<div class="bd-box" style="margin-top:20px"><h3>AI Crew</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
+<div class="bd-box" style="margin-top:20px"><h3>Show Assistant</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
 </div></div>
 
 <script>
@@ -726,10 +751,10 @@ function paintCrewMutes(){
   const status=!docked?'Offline':muted?'Muted':online?'Online':'Offline';
   const label='<span class="member-dot '+(online?'online':'offline')+'"></span>'+NAMES[w]+' · '+status;
   return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
- const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+(on?'':' <small class="off-tag">Offline</small>')+'</span>'}).join('');
+ const badge=$('aiBadge');if(badge){const anyOn=CREW_ORDER.some(w=>isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false);badge.className=anyOn?'on':'';badge.innerHTML='<span class="bdot"></span>'+(anyOn?'AI Connected':'AI Offline')}
  document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
   const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
-const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+(on?'':' <small class="off-tag">Offline</small>')+'</span>'}).join('');
+
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory.v2',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
@@ -740,7 +765,7 @@ async function sendCrew(text){
  if(crewBusy)return;crewBusy=true;
  addMsg('You',text);crewRecord('You (Host)',text);
  const targets=CREW_ORDER.filter(w=>isDocked(w)&&!crewMuted[w]);
- if(!targets.length){addMsg('AI Crew','No AI connected yet — connect one in Settings.');crewBusy=false;return}
+ if(!targets.length){addMsg('Show Assistant','No AI connected yet — connect one in Settings.');crewBusy=false;return}
  for(const w of targets){ // each sees the same history, including replies just given
   const wait=addMsg(NAMES[w],'Thinking…');
   try{const reply=await callAI(w,text,crewTranscript());wait.remove();setOnline(w,true);
@@ -803,13 +828,13 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  const nowClean=(live.now&&!isTestEntry(live.now.artist_name,live.now.title))?live.now:null;
  $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Queue empty — add the first song.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>No songs in line yet. Tap + Add Song.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>No songs in line yet. Tap + Add Song.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{songs.encore[+b.dataset.star].star=true;saveSongs()});
@@ -837,6 +862,12 @@ $('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now)await ho
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
 $('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
 $('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');playSfx('click');await pollLive();return}catch(e){showAlert('Live Skip needs the host token below.',false);return}}if(songs.now){songs.now=null;playSfx('click')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
+
+// Simpler front wiring
+(function(){const rh=$('rolesHome'),r=$('roles');if(rh&&r)rh.appendChild(r);
+ const top=$('addSongTop');if(top)top.onclick=()=>{const card=$('cardSongQueue');card.classList.toggle('add-open');if(card.classList.contains('add-open'))$('sqName').focus()};
+ const fp=$('frontPlayNext');if(fp)fp.onclick=()=>$('playNext').click();
+ const fs=$('frontSkip');if(fs)fs.onclick=()=>$('skipSong').click();})();
 renderSongs();
 // cohost queue
 let q=LS.get('hub2.cohost',{chair:'',list:[]});
@@ -869,10 +900,10 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
  const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
-$('juryVerdict').onclick=async()=>{addMsg('AI Crew','Jury verdict coming…');
- try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('AI Crew','No AI connected yet — connect one in Settings.');return}
-  addMsg('AI Crew Verdict',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
- catch(e){logAI('AI Crew Verdict',e.message);addMsg('AI Crew','Verdict unavailable.')}};
+$('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming…');
+ try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('Show Assistant','No AI connected yet — connect one in Settings.');return}
+  addMsg('Show Assistant',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
+ catch(e){logAI('Show Assistant',e.message);addMsg('Show Assistant','Verdict unavailable.')}};
 renderJury();
 // Backdrop system: Background Layer (#bdBg) + contrast scrim + Overlay Layer (#bdOverlay queue/timer/Jury/Top5/rules)
 const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'],['Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)'],
@@ -1026,13 +1057,13 @@ async function openWhisper(name,code){
  $('whisperActions').innerHTML=personBtns(name,code);
  $('whisperPanel').classList.add('open');$('whisperMsgs').innerHTML='<small>Opening private chat…</small>';
  try{const d=await socialPost({action:'host_open',name,submission_code:code||null});social._panelMsgs=d.messages||[]}
- catch(e){social._panelMsgs=[];$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+'</small>';logAI('Hub','Whisper did not save: '+e.message);addMsg('AI Crew','⚠️ Whisper did not save. Try again.')}
+ catch(e){social._panelMsgs=[];$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+'</small>';logAI('Hub','Whisper did not save: '+e.message);addMsg('Show Assistant','⚠️ Whisper did not save. Try again.')}
  renderSocial();$('whisperInput').focus();
 }
 $('whisperClose').onclick=()=>{$('whisperPanel').classList.remove('open');whisperWith=null};
 $('whisperSend').onclick=async()=>{if(!whisperWith)return;const body=$('whisperInput').value.trim();if(!body)return;$('whisperInput').value='';
  try{const d=await socialPost({action:'host_send',name:whisperWith.name,submission_code:whisperWith.code||null,body});social._panelMsgs=d.messages||[]}
- catch(e){$('whisperInput').value=body;logAI('Hub','Whisper did not save: '+e.message);addMsg('AI Crew','⚠️ Whisper did not save. Try again.');$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+' — your text is back in the box, try Send again.</small>';return}
+ catch(e){$('whisperInput').value=body;logAI('Hub','Whisper did not save: '+e.message);addMsg('Show Assistant','⚠️ Whisper did not save. Try again.');$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+' — your text is back in the box, try Send again.</small>';return}
  renderSocial()};
 $('whisperInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('whisperSend').click()}});
 async function blockPerson(name,code,action){
@@ -1042,7 +1073,7 @@ async function blockPerson(name,code,action){
  songs.list=songs.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.songs',songs);
  q.list=q.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());if(q.chair.toLowerCase()===name.toLowerCase())q.chair='';LS.set('hub2.cohost',q);
  if(whisperWith&&whisperWith.name===name)$('whisperClose').click();
- try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){logAI('Hub',(action==='mute'?'Mute':'Block')+' did not save: '+e.message);addMsg('AI Crew','⚠️ '+(action==='mute'?'Mute':'Block')+' did not save. Try again.')}
+ try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){logAI('Hub',(action==='mute'?'Mute':'Block')+' did not save: '+e.message);addMsg('Show Assistant','⚠️ '+(action==='mute'?'Mute':'Block')+' did not save. Try again.')}
  showAlert(name+(action==='mute'?' muted.':' blocked.'),false);await pollLive();
 }
 document.addEventListener('click',async e=>{
@@ -1052,9 +1083,9 @@ document.addEventListener('click',async e=>{
  else if(act==='thanks'){thanksFor={name,code};$('thanksTitle').textContent='Send Thanks to '+name;$('thanksMenu').classList.add('open')}
  else if(act==='mute'||act==='block'||act==='report_ban')blockPerson(name,code,act);
  else if(act==='accept')openWhisper(name,code);
- else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){logAI('Hub','Decline did not save: '+err.message);addMsg('AI Crew','⚠️ Decline did not save. Try again.')}await pollLive()}
+ else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){logAI('Hub','Decline did not save: '+err.message);addMsg('Show Assistant','⚠️ Decline did not save. Try again.')}await pollLive()}
  else if(act==='unblock'){localBlocked=localBlocked.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.blocked',localBlocked);
-  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){logAI('Hub','Unblock did not save: '+err.message);addMsg('AI Crew','⚠️ Unblock did not save. Try again.')}await pollLive()}
+  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){logAI('Hub','Unblock did not save: '+err.message);addMsg('Show Assistant','⚠️ Unblock did not save. Try again.')}await pollLive()}
 });
 $('thanksClose').onclick=()=>$('thanksMenu').classList.remove('open');
 document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
@@ -1063,11 +1094,11 @@ document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
  $('thanksMenu').classList.remove('open');$('thanksNote').value='';
  LS.set('hub2.thanks',{name:thanksFor.name,label,note,t:Date.now()});
  try{await socialPost({action:'thanks',name:thanksFor.name,kind,note})}
- catch(e){logAI('Hub','Thanks did not save: '+e.message);addMsg('AI Crew','⚠️ Thanks did not save. Try again.')}
+ catch(e){logAI('Hub','Thanks did not save: '+e.message);addMsg('Show Assistant','⚠️ Thanks did not save. Try again.')}
  showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);playSfx('chime');await pollLive();
 });
 $('sideChatMode').onchange=async()=>{social.mode=$('sideChatMode').value;LS.set('hub2.sideChatMode',social.mode);
- try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){logAI('Hub','Side-chat mode did not save: '+e.message);addMsg('AI Crew','⚠️ Side-chat mode did not save. Try again.')}
+ try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){logAI('Hub','Side-chat mode did not save: '+e.message);addMsg('Show Assistant','⚠️ Side-chat mode did not save. Try again.')}
  };
 // viewer tracking / reply
 $('myName').value=localStorage.getItem('hub2.myName')||'';$('myCode').value=localStorage.getItem('hub2.myCode')||'';
@@ -1106,6 +1137,6 @@ $('saveLicense').onclick=()=>{const v=$('licenseKey').value.trim();
  if(v)localStorage.setItem('hub.licenseKey',v.toUpperCase());$('licenseKey').value='';paintLicense()};
 $('clearLicense').onclick=()=>{localStorage.removeItem('hub.licenseKey');paintLicense()};
 paintLicense();
-if(!crewHistory.length)addMsg('AI Crew','Welcome. Connect an AI in Settings, then talk here.');
+if(!crewHistory.length)addMsg('Show Assistant','Welcome. Connect an AI in Settings, then talk here.');
 </script>
 </body></html>
