@@ -156,18 +156,24 @@ input,textarea,select{font-size:12px;padding:5px 7px;border-radius:3px;backgroun
 .meter>div{background:#C9A86A}
 #alert .burst{background:rgba(18,20,26,.94);border:1px solid rgba(201,168,106,.7);border-left:4px solid #C9A86A;border-radius:3px}
 /* Backdrop: TV broadcast graphic package */
-#backdrop{background:#0A0B0E;padding:3.5vh 4vw}
+#backdrop{background:#0A0B0E;padding:0;position:relative;overflow:hidden;--bd-accent:#C9A86A}
+#bdBg{position:absolute;inset:0;background-size:cover;background-position:center}
+#bdScrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55));pointer-events:none}
+#bdOverlay{position:relative;z-index:1;padding:3.5vh 4vw}
+#bdPreview{height:54px;border-radius:6px;border:1px solid rgba(255,255,255,.15);margin:8px 0}
+.bd-builder{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.bd-builder input[type=color]{height:34px;padding:2px}
 #backdrop h1{font-size:clamp(26px,4.5vw,46px)!important;letter-spacing:.12em;border-bottom:1px solid rgba(201,168,106,.45);padding-bottom:10px}
-#backdrop .label{font-size:clamp(11px,1.4vw,15px);text-transform:uppercase;letter-spacing:.14em;color:#C9A86A;white-space:normal;margin-top:8px}
+#backdrop .label{font-size:clamp(11px,1.4vw,15px);text-transform:uppercase;letter-spacing:.14em;color:var(--bd-accent);white-space:normal;margin-top:8px}
 .bd-grid{gap:12px;margin-top:16px}
-.bd-box{background:rgba(18,20,26,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-left:3px solid #C9A86A;border-radius:3px;padding:12px 14px}
-.bd-box h3{color:#C9A86A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px}
+.bd-box{background:rgba(18,20,26,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--bd-accent);border-radius:3px;padding:12px 14px}
+.bd-box h3{color:var(--bd-accent);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px}
 .bd-name{font-size:clamp(20px,3vw,34px);line-height:1.15;font-weight:600}
 .bd-timer{font-size:clamp(28px,4vw,46px);font-variant-numeric:tabular-nums}
 #bdTop5{font-size:clamp(16px,2.2vw,24px)!important;line-height:1.45}
 #bdRules{font-size:clamp(15px,2vw,22px)!important;line-height:1.4}
 #bdThanks{font-size:clamp(20px,3vw,34px)!important}
-@media(max-width:700px){.bd-grid{grid-template-columns:1fr}#backdrop{padding:18px 14px}}
+@media(max-width:700px){.bd-grid{grid-template-columns:1fr}#bdOverlay{padding:18px 14px}}
 @media(max-width:1100px){main{grid-template-columns:1fr}}
 
 /* Clean front + one-click Settings drawer */
@@ -358,8 +364,14 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <div class="card" id="cardTimer" data-tabs="show control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
 
-<div class="card" data-tabs="audio settings"><h2>Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
-<label style="margin-top:10px;display:block">Custom backdrop / logo upload (stays on this device)</label>
+<div class="card" data-tabs="audio settings"><h2>Backdrop Builder / Auto-Theme</h2>
+<small>Pick 2 colors + a style. The backdrop generates live — background layer under a readable overlay (queue, timer, Jury, Top 5, rules).</small>
+<div class="bd-builder"><div><label>Color 1</label><input type="color" id="bdColor1" value="#6e121d"></div>
+<div><label>Color 2 / accent</label><input type="color" id="bdColor2" value="#c9a86a"></div></div>
+<label>Style preset</label><select id="bdPreset"><option>Outlaw</option><option>Neon DJ</option><option>Country</option><option>Psychedelic</option><option>Boutique</option><option>Minimal</option><option>Holiday</option></select>
+<div id="bdPreview"></div><button class="gold" id="bdGenerate" style="width:100%">Generate / Apply Backdrop</button>
+<h2 style="margin-top:14px">Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<label style="margin-top:10px;display:block">Upload Own Background (image, stays on this device; overlay contrast adjusts automatically)</label>
 <input type="file" id="customBackdrop" accept="image/*">
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
 <div class="theme wm" style="background:linear-gradient(135deg,#4a0e1c,#d4af37)">Premium Pack Preview — © Outlaw Gospels / Mercy</div></div>
@@ -439,7 +451,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <li>© Outlaw Gospels / Mercy. Single-host license — no resale, redistribution, or copying. Paid packs preview watermarked; licensed files unlock per buyer.</li></ul></details>
 </div></div>
 
-<div id="backdrop">
+<div id="backdrop"><div id="bdBg"></div><div id="bdScrim"></div><div id="bdOverlay">
 <h1 style="font-size:42px" id="bdShow">Midnight Outlaw Gospels</h1>
 <div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet. © Outlaw Gospels / Mercy.</div>
 <div id="bdBrb" style="display:none;text-align:center;padding:8vh 0"><div style="font-size:64px;font-weight:900">Be Right Back</div><div style="font-size:28px" id="bdBrbShow"></div><div>Queue, Bandit Boost, Take the Throne and Outlaw Jury keep running.</div></div>
@@ -454,7 +466,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>AI Crew</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
-</div>
+</div></div>
 
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/</g,'&lt;');
@@ -772,7 +784,7 @@ $('juryVerdict').onclick=async()=>{addMsg('AI Crew','Jury verdict coming…');
   addMsg('AI Crew Verdict',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
  catch(e){logAI('AI Crew Verdict',e.message);addMsg('AI Crew','Verdict unavailable.')}};
 renderJury();
-// backdrop vault 12 themes
+// Backdrop system: Background Layer (#bdBg) + contrast scrim + Overlay Layer (#bdOverlay queue/timer/Jury/Top5/rules)
 const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'],['Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)'],
 ['Psychedelic Art','linear-gradient(135deg,#ff00a8,#7c00ff,#00c2ff)'],['Country Sunset / Barn','linear-gradient(135deg,#ff8c42,#7a2e1d)'],
 ['Luxe Black & Gold Boutique','linear-gradient(135deg,#050505,#8a6d1f)'],['Clean Modern White / Gold','linear-gradient(135deg,#ffffff,#d4af37)'],
@@ -780,12 +792,44 @@ const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'
 ['Late-Night Talk Studio','linear-gradient(135deg,#101827,#334155)'],['Minimal Radio Booth','linear-gradient(135deg,#1f2937,#111827)'],
 ['Minimal Dark','linear-gradient(135deg,#111,#222)'],['Blank Custom Frame','linear-gradient(135deg,#333,#555)']];
 $('themes').innerHTML=THEMES.map(([n,g],i)=>'<button class="theme" data-theme="'+i+'" style="background:'+g+'">'+n+'</button>').join('');
-function setTheme(i){const g=THEMES[i][1];$('backdrop').style.background=g;localStorage.setItem('hub2.theme',i)}
+function bdGradient(c1,c2,preset){
+ switch(preset){
+  case 'Neon DJ':return 'repeating-linear-gradient(115deg,'+c1+' 0 90px,#050510 90px 180px),linear-gradient(135deg,'+c1+','+c2+')';
+  case 'Country':return 'radial-gradient(circle at 50% 115%,'+c2+' 0 18%,transparent 45%),linear-gradient(180deg,'+c1+',#1a0f08 78%)';
+  case 'Psychedelic':return 'conic-gradient(from 210deg at 30% 20%,'+c1+','+c2+','+c1+','+c2+','+c1+')';
+  case 'Boutique':return 'linear-gradient(115deg,#050505 0 55%,'+c1+' 78%,'+c2+' 130%)';
+  case 'Minimal':return 'linear-gradient(180deg,'+c1+',#0a0b0e)';
+  case 'Holiday':return 'radial-gradient(circle at 15% 20%,'+c2+'33 0 6%,transparent 7%),radial-gradient(circle at 85% 15%,'+c2+'33 0 5%,transparent 6%),linear-gradient(160deg,'+c1+',#07130c 80%)';
+  default:return 'radial-gradient(circle at 20% 0%,'+c2+'55,transparent 42%),linear-gradient(150deg,'+c1+',#0d0a10 72%)';}}
+function bdLum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (.2126*r+.7152*g+.0722*b)/255}
+let bdState=LS.get('hub2.backdrop',{type:'theme',theme:+(localStorage.getItem('hub2.theme')||0),c1:'#6e121d',c2:'#c9a86a',preset:'Outlaw',scrim:.45});
+function applyBackdrop(save=true){
+ const bg=$('bdBg');let accent='#C9A86A',scrim=bdState.scrim??.45;
+ if(bdState.type==='auto'){bg.style.background=bdGradient(bdState.c1,bdState.c2,bdState.preset);accent=bdState.c2;
+  scrim=Math.min(.72,Math.max(.34,(bdLum(bdState.c1)+bdLum(bdState.c2))/2*.75));
+  $('bdPreview').style.background=bg.style.background;}
+ else if(bdState.type==='upload'){const img=localStorage.getItem('hub2.customBackdrop');
+  bg.style.background=img?'url('+img+') center/cover':'#0A0B0E';}
+ else{bg.style.background=THEMES[bdState.theme||0][1];scrim=.42}
+ $('backdrop').style.setProperty('--bd-accent',accent);
+ $('bdScrim').style.background='linear-gradient(180deg,rgba(0,0,0,'+(scrim*.75)+'),rgba(0,0,0,'+scrim+'))';
+ if(save)LS.set('hub2.backdrop',bdState);}
+function setTheme(i){bdState={...bdState,type:'theme',theme:i};localStorage.setItem('hub2.theme',i);applyBackdrop()}
 document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(+b.dataset.theme));
-setTheme(+(localStorage.getItem('hub2.theme')||0));
+function bdAuto(){bdState={...bdState,type:'auto',c1:$('bdColor1').value,c2:$('bdColor2').value,preset:$('bdPreset').value};applyBackdrop()}
+['bdColor1','bdColor2','bdPreset'].forEach(id=>$(id).addEventListener('input',bdAuto));
+$('bdGenerate').onclick=bdAuto;
+if(bdState.c1)$('bdColor1').value=bdState.c1;if(bdState.c2)$('bdColor2').value=bdState.c2;if(bdState.preset)$('bdPreset').value=bdState.preset;
+$('bdPreview').style.background=bdGradient($('bdColor1').value,$('bdColor2').value,$('bdPreset').value);
 $('customBackdrop').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{$('backdrop').style.background='url('+r.result+') center/cover';try{localStorage.setItem('hub2.customBackdrop',r.result)}catch(err){}};r.readAsDataURL(f)};
-const savedBd=localStorage.getItem('hub2.customBackdrop');if(savedBd)$('backdrop').style.background='url('+savedBd+') center/cover';
+ r.onload=()=>{try{localStorage.setItem('hub2.customBackdrop',r.result)}catch(err){}
+  const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=24;const x=cv.getContext('2d');
+   x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let lum=0;
+   for(let i=0;i<d.length;i+=4)lum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+   lum/=(d.length/4*255);bdState={...bdState,type:'upload',scrim:Math.min(.78,Math.max(.38,lum*.85))};applyBackdrop()}
+  catch(err){bdState={...bdState,type:'upload',scrim:.55};applyBackdrop()}};
+  im.src=r.result};r.readAsDataURL(f)};
+applyBackdrop(false);
 // soundboard: original WebAudio generated sounds
 let actx=null,muted=false;
 function tone(freq,dur,type='sine',gain=.25,slideTo=null){if(muted)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();
@@ -859,6 +903,7 @@ window.addEventListener('storage',e=>{
  if(e.key==='hub2.points'){points=LS.get('hub2.points',{});renderTop()}
  if(e.key==='hub2.settings'){settings=LS.get('hub2.settings',settings);applySettings()}
  if(e.key==='hub2.brb'){brb=LS.get('hub2.brb',false);renderBrb()}
+ if(e.key==='hub2.backdrop'||e.key==='hub2.customBackdrop'){bdState=LS.get('hub2.backdrop',bdState);applyBackdrop(false)}
  if(e.key==='hub.timer'){secs=+e.newValue||0;renderT()}});
 // ===== Host side-chat / whisper + block/mute + Send Thanks =====
 let social={mode:'host_only',blocked:[],chats:[],thanks:[],audit:[],mine:null,messages:[],schema_needed:false};
