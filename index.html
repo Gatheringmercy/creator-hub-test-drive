@@ -245,7 +245,7 @@ header{background:#11141B;border-bottom:1px solid rgba(255,255,255,.09);padding:
 h1{color:#F5C451}
 h1::after{color:#D91E2A}
 .label,small,.who{color:#94A3B8}
-.card{background:#11141B;border:1px solid rgba(255,255,255,.09)}
+.card{background:#11141B;border:1px solid rgba(255,255,255,.08)}.off-tag{color:#94A3B8;font-size:10px}
 .qitem,.msg,.guide-box details{background:#171B24;border:1px solid rgba(255,255,255,.09);color:#F8FAFC}
 .msg.me{background:#171B24;border-left:3px solid #D91E2A}
 h2{color:#F5C451;border-bottom-color:rgba(245,196,81,.25)}
@@ -691,10 +691,10 @@ function paintCrewMutes(){
   const status=!docked?'Offline':muted?'Muted':online?'Online':'Offline';
   const label='<span class="member-dot '+(online?'online':'offline')+'"></span>'+NAMES[w]+' · '+status;
   return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
- const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+'</span>'}).join('');
+ const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+(on?'':' <small class="off-tag">Offline</small>')+'</span>'}).join('');
  document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
   const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
-const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+'</span>'}).join('');
+const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+(on?'':' <small class="off-tag">Offline</small>')+'</span>'}).join('');
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
@@ -738,11 +738,12 @@ function personBtns(name,code){if(!name)return '';
  .map(x=>{const[a,l]=x.split('|');return '<button data-act="'+a+'" data-name="'+escA(name)+'" data-code="'+escA(code||'')+'">'+l+'</button>'}).join('')+'</div></details>'}
 let localBlocked=LS.get('hub2.blocked',[]);
 const isLocalBlocked=n=>localBlocked.some(x=>x.name.toLowerCase()===String(n||'').toLowerCase());
+const isTestEntry=(n,t)=>/wiring test|schema test|social test|test viewer|outlaw gospels live test/i.test(String(n||'')+' '+String(t||'')); // dev/test rows never show in normal view
 // top5 points
 let points=LS.get('hub2.points',{});
 function addPoints(name,pts,action){if(!name)return;const p=points[name]||{pts:0,last:'',t:0};p.pts+=pts;p.last=action;p.t=Date.now();points[name]=p;LS.set('hub2.points',points);renderTop()}
 function topList(){return Object.entries(points).map(([n,p])=>({n,...p})).sort((a,b)=>b.pts-a.pts||b.t-a.t).slice(0,5)}
-function renderTop(){const t=((live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList()).filter(x=>!isLocalBlocked(x.n));const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small>'+personBtns(x.n,'')+'</div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
+function renderTop(){const t=((live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList()).filter(x=>!isLocalBlocked(x.n)&&!isTestEntry(x.n,x.last));const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small>'+personBtns(x.n,'')+'</div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
  $('top5').innerHTML=html;$('bdTop5').innerHTML=t.map((x,i)=>'#'+(i+1)+' '+esc(x.n)+' · '+x.pts).join('<br>')||'—'}
 renderTop();
 // alerts + TTS + SFX hook (defined below, hoisted function)
@@ -754,7 +755,7 @@ const dropKind={'Velvet Rose':'velvet_rose','Gold Mic':'gold_mic','Outlaw Salute
 document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{const name=$('dropName').value.trim()||'A supporter';const d=b.dataset.drop;
  const kind=dropKind[d],amount=kind==='throne'?+$('priceThrone').value:kind==='bandit_boost'?+$('priceBoost').value:+($('priceTips').value.split(',')[0]||1);
  try{const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind,payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:live.now?live.now.id:null})});
-  showAlert(d+' checkout created for '+name+' — points land after webhook confirms.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener');pollLive();return}catch(e){}
+  showAlert(d+' for '+name+' — finish checkout to make it count.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener');pollLive();return}catch(e){}
  const pts=d==='Take the Throne'?10:d==='Bandit Boost'?3:1;addPoints(name,pts,d);
  showAlert((d==='Take the Throne'?'👑 Take the Throne — '+name+' is #1!':d+' from '+name+'!'));
  playSfx(d==='Take the Throne'?'fanfare':d==='Bandit Boost'?'whoosh':'chime')});
@@ -763,10 +764,11 @@ let songs=LS.get('hub2.songs',{now:null,list:[],encore:[]});
 const tierRank={throne:0,boost:1,free:2},tierLabel={throne:'👑 Take the Throne #1',boost:'⚡ Bandit Boost',free:'Free'};
 function sortedSongs(){return [...songs.list].sort((a,b)=>tierRank[a.tier]-tierRank[b.tier]||a.t-b.t)}
 function saveSongs(){LS.set('hub2.songs',songs);renderSongs()}
-function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,title:x.title,link:x.link_notes||'',tier:localTier(x.tier),code:x.submission_code}));
- $('nowPlaying').textContent=live.now?(live.now.artist_name+' — '+live.now.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
+function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,title:x.title,link:x.link_notes||'',tier:localTier(x.tier),code:x.submission_code})).filter(x=>!isTestEntry(x.name,x.title));
+ const nowClean=(live.now&&!isTestEntry(live.now.artist_name,live.now.title))?live.now:null;
+ $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span>'+(x.code?' <small>'+esc(x.code)+'</small>':'')+'</div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Queue empty — add the first song.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
@@ -785,8 +787,8 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
   $('sqName').value=$('sqTitle').value=$('sqLink').value='';
   if(tier!=='free'){const amount=tier==='throne'?+$('priceThrone').value:+$('priceBoost').value;
    const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind:apiTier(tier),payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:d.entry.id,submission_code:d.submission_code})});
-   showAlert('Code '+d.submission_code+' — finish checkout; webhook auto-bumps you.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener')}
-  else showAlert('Queued live — code '+d.submission_code);
+   showAlert('Almost there — finish checkout and you jump the line.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener')}
+  else showAlert('You are in the queue.');
   localStorage.setItem('hub2.myName',name);localStorage.setItem('hub2.myCode',d.submission_code);$('myName').value=name;$('myCode').value=d.submission_code;
   await pollLive();return}catch(e){if(/BLOCKED/.test(e.message)){showAlert('You have been blocked from this show.',false);return}showAlert('Live API unreachable — saved locally instead.',false)}
  songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
