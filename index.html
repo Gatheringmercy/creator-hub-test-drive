@@ -568,6 +568,26 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 @media(max-width:1100px){body.show-mode main{grid-template-columns:224px minmax(0,1fr)}body.show-mode #cardChat{grid-column:1/span 2;grid-row:2}}
 @media(max-width:800px){body.show-mode main{grid-template-columns:1fr}body.show-mode #cardChat{grid-column:1;grid-row:3}header{flex-wrap:wrap}}
 </style>
+<style>
+/* Seller Live completeness */
+#cardSeller{display:none}
+body.seller-live #cardSeller{display:block}
+body.show-mode #cardSeller{grid-column:1;grid-row:2;margin:0;overflow:auto;max-height:46vh}
+body.show-mode.seller-live main{grid-template-rows:minmax(0,1fr) auto}
+body.show-mode.seller-live #cardFeedPreview,body.show-mode.seller-live #cardChat{grid-row:1/span 2}
+@media(max-width:800px){body.show-mode #cardSeller{grid-column:1;grid-row:4;max-height:none}}
+.seller-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seller-grid input{margin:0}
+#pinnedBox{background:rgba(30,41,59,.82);border:1px solid rgba(148,163,184,.3);border-radius:8px;padding:8px;margin:7px 0}
+#pinnedBox .pin-name{font-size:14px;font-weight:700;color:#F1F5F9}
+#pinnedBox .pin-price{font-size:15px;font-weight:800;color:#7ee787}
+#pinnedBox .pin-was{text-decoration:line-through;color:#94A3B8;font-size:12px;margin-left:5px}
+#flashBox{font-variant-numeric:tabular-nums;font-weight:800;color:#F1F5F9}
+.seller-qa{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.seller-qa button{flex:1;min-width:70px}
+#sellerAnswer{background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:8px;min-height:34px;font-size:12.5px}
+#sellerMsg{color:#f0b429}
+</style>
 </head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -719,6 +739,40 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 <small class="show-hide" id="liveSync">Connecting to live queue… Local fallback stays on if the API is unreachable.</small>
 <div class="show-hide" id="qrBox" style="margin-top:8px"></div></div>
 
+<div class="card" id="cardSeller" data-tabs="show control"><h2>🛍️ Seller Tools</h2>
+<small>Pin one product at a time. It shows in your merch spot on the Backdrop — product, price, sizes, colors, stock only. <b>No buy links, no QR codes, no “DM to buy” on the LIVE screen</b> — those stay in your bio or private chat.</small>
+<div id="pinnedBox"><div class="who">📌 Pinned product</div><div id="pinnedInfo"><small>Nothing pinned yet. Fill this in, then tap Pin Product.</small></div>
+<div id="flashBox"></div><small id="pinnedTimer"></small></div>
+<div class="seller-grid">
+<input id="sellName" placeholder="Product name">
+<input id="sellPrice" type="number" min="0" step="0.01" placeholder="Price $">
+<input id="sellWas" type="number" min="0" step="0.01" placeholder="Regular price $ (if on sale)">
+<input id="sellStock" type="number" min="0" step="1" placeholder="How many left">
+<input id="sellSizes" placeholder="Sizes (S, M, L…)">
+<input id="sellColors" placeholder="Colors">
+</div>
+<input id="sellNote" placeholder="One honest line about it (optional)" style="margin-top:6px">
+<div class="row"><button class="primary" id="pinProduct">📌 Pin Product</button><button id="unpinProduct">Unpin</button></div>
+<div class="row" style="margin-top:6px"><button id="soldOne">Sold One (−1 stock)</button><button id="soldOut">Sold Out</button></div>
+<h2 style="margin-top:12px">⚡ Flash Sale</h2>
+<small>Only for a real sale: sale price must be lower than the regular price. No fake countdowns, no fake “only 2 left”.</small>
+<div class="row" style="margin-top:6px"><input id="flashMins" type="number" min="1" max="180" value="10" style="flex:0 0 80px;margin:0" aria-label="Flash sale minutes"><button class="primary" id="flashStart">Start Flash Sale</button><button id="flashStop">Stop</button></div>
+<h2 style="margin-top:12px">💬 Quick Answers</h2>
+<small>Tap a question buyers ask. Read the answer out loud, or copy it into chat.</small>
+<div class="seller-qa"><button data-qa="price">Price?</button><button data-qa="sizes">Sizes?</button><button data-qa="colors">Colors?</button><button data-qa="stock">How many left?</button><button data-qa="shipping">Shipping?</button><button data-qa="returns">Returns?</button></div>
+<div id="sellerAnswer"><small>Answers use your pinned product and your shipping / returns notes below.</small></div>
+<button id="copyAnswer" style="width:100%;margin-top:6px">Copy Answer</button>
+<label style="display:block;margin-top:10px">Your shipping note (plain and true)</label>
+<input id="shipNote" placeholder="e.g. Ships in 2–3 business days">
+<label>Your returns note (plain and true)</label>
+<input id="returnNote" placeholder="e.g. 30-day returns, buyer pays return shipping">
+<div class="row"><button id="saveSellNotes">Save Shipping / Returns</button></div>
+<h2 style="margin-top:12px">📣 After the Live</h2>
+<small>Make a follow-up post from the products you pinned tonight.</small>
+<textarea id="followUp" rows="4" placeholder="Tap Make Follow-Up Post when you are done selling."></textarea>
+<div class="row"><button class="primary" id="makeFollowUp">Make Follow-Up Post</button><button id="copyFollowUp">Copy Post</button></div>
+<small id="sellerMsg" style="display:block;margin-top:6px"></small></div>
+
 <div class="card" data-tabs="control"><h2>Co-Host / On-Mic Queue</h2>
 <div class="who">In Chair</div><div class="big" id="inChair">—</div>
 <div class="who">Up Next</div><div id="upNext">—</div><ol id="queueList"></ol>
@@ -869,7 +923,16 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 <li><b>⏪ Rewind 10s:</b> jumps the song back 10 seconds. <b>↺ Start Over:</b> plays the song from the beginning.</li>
 <li>These work when the song is playing in the Hub player (Settings → Audio, Guest / Featured Song URL, or a song link ending in .mp3). If the song is playing somewhere else, pause it there — the Hub cannot reach into other apps. The AI never talks for you.</li>
 <li>That is all you touch. Add songs with <b>+ Add Song</b>, let paid songs move themselves, tap <b>Done</b> when a song ends.</li></ul></details>
-<details open><summary>15) HONEST NOTES</summary><ul>
+<details open><summary>15) SELLER LIVE — SELL WITHOUT MISSING ANYTHING</summary><ol>
+<li><b>Pick Seller Live</b> in Settings → Live Setup. Your lineup is the Product Lineup on the front screen — tap <b>+ Add Product</b> for each thing you will show, in order.</li>
+<li><b>Pin one product at a time</b> in Seller Tools: name, one clear price, regular price if it is truly on sale, how many you really have, sizes, and colors. The pinned product shows in the merch spot on your Backdrop.</li>
+<li><b>Sold one?</b> Tap <b>Sold One</b> and the stock count drops. <b>Sold Out</b> says so plainly. Never say “only 2 left” unless it is true.</li>
+<li><b>Flash sale:</b> set the minutes and tap Start. It only starts when the sale price is really lower than the regular price. The countdown shows on the Backdrop and stops on its own.</li>
+<li><b>Quick Answers:</b> buyers always ask price, sizes, colors, how many left, shipping, and returns. Tap the question, read the answer out loud, or copy it into chat. Write your shipping and returns notes once — plain and true, no invented delivery dates.</li>
+<li><b>Honest claims only:</b> real prices, real stock, real discounts. Never invent order status, tracking numbers, or shipping cutoffs. Order questions go to email or DM support.</li>
+<li><b>TikTok rule:</b> no QR codes, no “scan to pay”, no payment links, and no “DM to buy” on the Backdrop or LIVE screen. Buy links stay in your bio or private chat.</li>
+<li><b>After the live:</b> tap <b>Make Follow-Up Post</b> for a ready caption listing what you showed, then copy and post it. Thank your buyers by name.</li></ol></details>
+<details open><summary>16) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -895,7 +958,7 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 </div>
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
-<div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>Merch / Product Spot</h3><div class="bd-name" style="font-size:26px">🛍️ Show your product here — buy link stays in bio / private chat</div></div>
+<div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>📌 Pinned Product</h3><div class="bd-name" id="bdMerchName" style="font-size:30px">🛍️ Merch spot</div><div id="bdMerchInfo" style="font-size:22px"></div><div id="bdFlash" style="font-size:24px;font-weight:800"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>Show Assistant</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
 </div></div>
 
@@ -1632,5 +1695,76 @@ function paintOwnSounds(){const el=$('ownSoundPads');if(!el)return;el.innerHTML=
 paintOwnSounds();
 const ownSo=$('ownSound');if(ownSo)ownSo.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2000000){ownStatus('That sound is too big to save here — keep it short, under 2 MB.');return}const r=new FileReader();r.onload=()=>{ownSounds.push({name:f.name,src:r.result});try{LS.set('hub.ownSounds',ownSounds);ownStatus('Sound saved on this device.')}catch(err){ownStatus('No room left on this device for that sound.')}paintOwnSounds()};r.readAsDataURL(f);e.target.value=''};
 const ownBg=$('ownBackground');if(ownBg)ownBg.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem('hub2.customBackdrop',r.result)}catch(err){ownStatus('That background is too big to save here — try a smaller picture.');return}if(window.bdState!==undefined){}bdState={...bdState,type:'upload',scrim:.55};LS.set('hub2.backdrop',bdState);applyBackdrop();ownStatus('Background saved on this device and showing on the Backdrop.')};r.readAsDataURL(f);e.target.value=''};
+
+// ===== Seller Live completeness: pinned product, flash sale, Q&A, follow-up =====
+let seller=LS.get('hub.seller',{pinned:null,flashEnds:0,ship:'',returns:'',shown:[]});
+const money=v=>{const n=parseFloat(v);return isNaN(n)?'':'$'+n.toFixed(2).replace(/\.00$/,'')};
+function sellerMsg(m){const el=$('sellerMsg');if(el)el.textContent=m||''}
+function pinLine(p){if(!p)return '';const bits=[];if(p.sizes)bits.push('Sizes: '+p.sizes);if(p.colors)bits.push('Colors: '+p.colors);
+ bits.push(p.stock===0?'Sold out':(p.stock===''||p.stock==null?'':'Only '+p.stock+' left'));return bits.filter(Boolean).join(' · ')}
+function paintSeller(){
+ document.body.classList.toggle('seller-live',avenue==='seller');
+ const p=seller.pinned,info=$('pinnedInfo');
+ if(info){info.innerHTML=p?('<div class="pin-name">📌 '+esc(p.name)+'</div><span class="pin-price">'+esc(money(p.price))+'</span>'
+   +(p.was&&parseFloat(p.price)<parseFloat(p.was)?'<span class="pin-was">'+esc(money(p.was))+'</span>':'')
+   +'<div><small>'+esc(pinLine(p))+(p.note?' · '+esc(p.note):'')+'</small></div>')
+  :'<small>Nothing pinned yet. Fill this in, then tap Pin Product.</small>'}
+ const mb=$('bdMerchBox');if(mb)mb.style.display=avenue==='seller'?'block':'none';
+ const mn=$('bdMerchName'),mi=$('bdMerchInfo');
+ if(mn)mn.textContent=p?('📌 '+p.name+' — '+money(p.price)):'🛍️ Merch spot';
+ if(mi)mi.textContent=p?pinLine(p):'';
+ if($('shipNote')&&document.activeElement!==$('shipNote'))$('shipNote').value=seller.ship||'';
+ if($('returnNote')&&document.activeElement!==$('returnNote'))$('returnNote').value=seller.returns||'';
+ paintFlash()}
+function paintFlash(){
+ const left=seller.flashEnds?Math.max(0,seller.flashEnds-Date.now()):0;
+ const mm=String(Math.floor(left/60000)).padStart(2,'0'),ss=String(Math.floor(left%60000/1000)).padStart(2,'0');
+ const txt=left>0?('⚡ Flash sale ends in '+mm+':'+ss):'';
+ const fb=$('flashBox');if(fb)fb.textContent=txt;
+ const bf=$('bdFlash');if(bf)bf.textContent=txt;
+ const pt=$('pinnedTimer'),p=seller.pinned;
+ if(pt)pt.textContent=p&&p.pinnedAt?('Pinned for '+Math.floor((Date.now()-p.pinnedAt)/60000)+' min — keep it moving, then pin the next product.'):'';
+ if(seller.flashEnds&&left<=0){seller.flashEnds=0;LS.set('hub.seller',seller);sellerMsg('Flash sale ended. Price goes back to regular — say so out loud.')}}
+setInterval(paintFlash,500);
+function saveSeller(){LS.set('hub.seller',seller);paintSeller()}
+$('pinProduct').onclick=()=>{const name=$('sellName').value.trim(),price=$('sellPrice').value;
+ if(!name){sellerMsg('Type the product name first.');return}
+ if(price===''||parseFloat(price)<0){sellerMsg('Type the real price first — one clear price.');return}
+ const was=$('sellWas').value;
+ if(was!==''&&parseFloat(price)>=parseFloat(was))sellerMsg('Heads up: that is not a sale price. Fix the regular price or clear it — honest claims only.');
+ else sellerMsg('');
+ seller.pinned={name,price,was,sizes:$('sellSizes').value.trim(),colors:$('sellColors').value.trim(),
+  stock:$('sellStock').value===''?null:Math.max(0,parseInt($('sellStock').value)||0),
+  note:$('sellNote').value.trim(),pinnedAt:Date.now()};
+ if(!seller.shown.includes(name))seller.shown.push(name);
+ saveSeller()};
+$('unpinProduct').onclick=()=>{seller.pinned=null;seller.flashEnds=0;saveSeller();sellerMsg('Unpinned.')};
+$('soldOne').onclick=()=>{const p=seller.pinned;if(!p){sellerMsg('Pin a product first.');return}
+ if(p.stock==null){sellerMsg('Type how many you have, then pin again so the count is real.');return}
+ p.stock=Math.max(0,p.stock-1);saveSeller();sellerMsg(p.stock===0?'Sold out — say it plainly and pin the next product.':'Sold! '+p.stock+' left.')};
+$('soldOut').onclick=()=>{const p=seller.pinned;if(!p){sellerMsg('Pin a product first.');return}p.stock=0;saveSeller();sellerMsg('Marked sold out.')};
+$('flashStart').onclick=()=>{const p=seller.pinned;
+ if(!p){sellerMsg('Pin the sale product first.');return}
+ if(!p.was||parseFloat(p.price)>=parseFloat(p.was)){sellerMsg('No flash sale without a real discount: sale price must be lower than the regular price.');return}
+ const mins=Math.min(180,Math.max(1,parseInt($('flashMins').value)||10));
+ seller.flashEnds=Date.now()+mins*60000;saveSeller();sellerMsg('Flash sale running for '+mins+' minutes — real price, real countdown.')};
+$('flashStop').onclick=()=>{seller.flashEnds=0;saveSeller();sellerMsg('Flash sale stopped. Regular price again.')};
+const QA={price:p=>p?('📌 '+p.name+' is '+money(p.price)+(p.was&&parseFloat(p.price)<parseFloat(p.was)?' (regular '+money(p.was)+')':'')+'.'):'Pin a product first, then I can answer the price.',
+ sizes:p=>p?(p.sizes?('📌 '+p.name+' sizes: '+p.sizes+'.'):'Ask me about sizes for '+p.name+' — host, add sizes in Seller Tools.'):'Pin a product first.',
+ colors:p=>p?(p.colors?('📌 '+p.name+' colors: '+p.colors+'.'):'Ask me about colors for '+p.name+' — host, add colors in Seller Tools.'):'Pin a product first.',
+ stock:p=>p?(p.stock===0?('📌 '+p.name+' is sold out. Thank you!'):p.stock==null?('📌 '+p.name+' is showing now — ask me how many are left.'):('📌 Only '+p.stock+' left of '+p.name+'.')):'Pin a product first.',
+ shipping:()=>seller.ship?('🚚 Shipping: '+seller.ship):'Host: write your true shipping note in Seller Tools first — never invent a delivery date.',
+ returns:()=>seller.returns?('↩️ Returns: '+seller.returns):'Host: write your true returns note in Seller Tools first.'};
+document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{$('sellerAnswer').textContent=QA[b.dataset.qa](seller.pinned)});
+$('copyAnswer').onclick=async()=>{try{await navigator.clipboard.writeText($('sellerAnswer').textContent);sellerMsg('Answer copied — paste it in chat.')}catch(e){sellerMsg('Copy did not work here — read it out loud instead.')}};
+$('saveSellNotes').onclick=()=>{seller.ship=$('shipNote').value.trim();seller.returns=$('returnNote').value.trim();saveSeller();sellerMsg('Shipping / returns saved on this device.')};
+$('makeFollowUp').onclick=()=>{const items=seller.shown.length?seller.shown.map(n=>'• '+n).join('\n'):'• (pin products during your live and they list here)';
+ $('followUp').value='Thank you for hanging out on the live tonight! 🙏\nHere is what we showed:\n'+items+'\nMissed something? Check the link in my bio. See you on the next live! ❤️';
+ sellerMsg('Follow-up post ready — copy it and post it.')};
+$('copyFollowUp').onclick=async()=>{try{await navigator.clipboard.writeText($('followUp').value);sellerMsg('Post copied.')}catch(e){sellerMsg('Copy did not work here — select the text and copy it.')}};
+document.querySelectorAll('#avenueBar button').forEach(b=>b.addEventListener('click',()=>setTimeout(paintSeller,0)));
+window.addEventListener('storage',e=>{if(e.key==='hub.seller'){seller=LS.get('hub.seller',seller);paintSeller()}
+ if(e.key==='hub.avenue'){avenue=LS.get('hub.avenue',avenue);paintSeller()}});
+paintSeller();
 </script>
 </body></html>
