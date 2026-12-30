@@ -656,6 +656,9 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 .pad{min-height:32px!important}
 .bdp-tile{border-radius:7px!important;font-family:inherit!important}
 @media(max-width:800px){button:not(.bdp-tile){min-height:36px!important}}
+.emoji-btn{flex:0 0 36px;width:36px;min-height:36px;padding:0!important;font-size:16px!important}
+.input-emoji-row{display:flex;gap:6px;align-items:stretch;margin-top:6px}.input-emoji-row textarea,.input-emoji-row input{flex:1;min-width:0;margin:0}
+#juryReview{width:100%;margin-top:6px}
 </style>
 </head>
 
@@ -794,7 +797,7 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <div class="row" id="roles"></div>
 <div id="chat"></div>
 <div class="emoji-bar" id="emojiChat"></div>
-<div class="chat-input-row"><button id="emojiChatBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
+<div class="chat-input-row"><button class="emoji-btn" id="emojiChatBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
@@ -876,7 +879,12 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <div class="row" style="margin-top:8px"><button data-vote="6">🎙️ Smooth (6)</button><button data-vote="0">⏭️ Next / Pass</button></div>
 <div class="meter" style="margin-top:10px"><div id="juryMeter"></div></div>
 <div id="juryText" class="big" style="font-size:20px;margin-top:8px">No votes yet</div>
-<button class="show-hide" id="juryVerdict">Assistant Verdict</button></div>
+<button class="show-hide" id="juryVerdict">Assistant Verdict</button>
+<div style="margin-top:12px"><b>Send your review to the artist</b><br><small>For the song playing now. Your Jury score goes with it.</small>
+<div class="emoji-bar" id="emojiReview"></div>
+<div class="input-emoji-row"><button class="emoji-btn" id="emojiReviewBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><textarea id="juryReview" rows="3" placeholder="Tell the artist what you loved…"></textarea></div>
+<div class="row" style="margin-top:8px"><button class="primary" id="sendReview">💌 Send Review to Artist</button><button id="copyReview">📋 Copy Review</button></div>
+<small id="reviewStatus"></small></div></div>
 
 <div class="card" id="cardTop" data-tabs="jury drops"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
 <input class="show-hide" id="dropName" placeholder="Supporter name for drops">
@@ -927,8 +935,7 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <small>Private — host and this person only. Not on the Backdrop.</small>
 <div id="whisperMsgs"></div>
 <div class="emoji-bar" id="emojiWhisper"></div>
-<div class="row"><button id="emojiWhisperBtn" title="Smiley faces and your stickers">😊 Smileys</button></div>
-<textarea id="whisperInput" rows="2" placeholder="You're next… / Payment confirmed, you're #1…"></textarea>
+<div class="input-emoji-row"><button class="emoji-btn" id="emojiWhisperBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><textarea id="whisperInput" rows="2" placeholder="You're next… / Payment confirmed, you're #1…"></textarea></div>
 <button class="primary" id="whisperSend" style="width:100%">Send Whisper</button>
 <div class="person-btns" id="whisperActions"></div>
 </aside>
@@ -937,9 +944,8 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <div class="row"><button data-thanks="velvet_rose">🌹 Velvet Rose</button><button data-thanks="gold_mic">🎙️ Gold Mic</button></div>
 <div class="row" style="margin-top:8px"><button data-thanks="crown_salute">👑 Crown Salute</button></div>
 <div class="emoji-bar" id="emojiThanks"></div>
-<div class="row" style="margin-top:8px"><button id="emojiThanksBtn">😊 Add a smiley</button></div>
 <div id="thanksStickerPreview"></div>
-<input id="thanksNote" placeholder="Custom thank-you note (optional)" style="margin-top:10px">
+<div class="input-emoji-row"><button class="emoji-btn" id="emojiThanksBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><input id="thanksNote" placeholder="Custom thank-you note (optional)"></div>
 <div class="row"><button class="gold" data-thanks="custom">Send Custom Thanks</button><button id="thanksClose">Cancel</button></div>
 <small>Shows on the Backdrop, plays a chime, +1 Outlaw Top 5 point.</small>
 </div></div>
@@ -969,7 +975,8 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <li><b>Creator Live:</b> hooks, captions, clip titles, questions for your crowd, and follow-up posts. Best when your crowd is followers.</li>
 <li>Pick your avenue and audience in Settings → Live Setup. The assistant changes its job to match, so its help fits the people you are reaching.</li></ul></details>
 <details><summary>12) EMOJI, YOUR OWN UPLOADS, WHISPER, THANK-YOUS &amp; DROPS</summary><ul>
-<li><b>Smiley faces:</b> tap the 😊 button beside the message box to add emoji to chat, whisper, and thank-you notes.</li>
+<li><b>Smiley faces:</b> tap the 😊 button right beside the box in chat, whisper, thank-you notes, and Jury reviews. Tap a face or one of your own stickers and it drops into your message.</li>
+<li><b>Send a review to the artist:</b> in Outlaw Jury, write what you loved, then tap <b>💌 Send Review to Artist</b>. It goes privately to the artist playing now, with the Jury score. No artist playing? Tap <b>📋 Copy Review</b> and paste it anywhere.</li>
 <li><b>Upload your own:</b> in Settings you can add your own stickers, pictures, sounds, and backgrounds. Only upload things you own or have permission to use.</li>
 <li><b>Whisper:</b> tap Mod on a person in the queue, then Whisper, to chat privately with someone in your live. You choose in Settings: host starts it (default), anyone can ask, or off.</li>
 <li><b>Send Thanks:</b> tap Mod, then Send Thanks, to send a Velvet Rose, Gold Mic, or Crown Salute with your own note. It shows on the Backdrop and adds +1 to their Top 5 points.</li>
@@ -1766,14 +1773,28 @@ function buildPicker(barId,targetId,kind){
  stickers.forEach(st=>{const i=stickerImg(st.src,st.name);i.onclick=()=>{
    if(kind==='chat'){const d=document.createElement('div');d.className='msg me';d.innerHTML='<div class="who">You</div>';d.appendChild(stickerImg(st.src,st.name));$('chat').appendChild(d);$('chat').scrollTop=1e9}
    else if(kind==='whisper'){const d=document.createElement('div');d.appendChild(stickerImg(st.src,st.name));$('whisperMsgs').appendChild(d);$('whisperInput').value+=' 💌 '}
+   else if(kind==='review'){$('juryReview').value+=' 💌 '}
    else{const pv=$('thanksStickerPreview');pv.innerHTML='';pv.appendChild(stickerImg(st.src,st.name));$('thanksNote').value+=' 💌 '}
  };bar.appendChild(i)});
  if(!stickers.length){const sm=document.createElement('small');sm.textContent='Add your own stickers in Settings → Your Own Stuff.';bar.appendChild(sm)}
 }
-function paintPickers(){buildPicker('emojiChat','input','chat');buildPicker('emojiWhisper','whisperInput','whisper');buildPicker('emojiThanks','thanksNote','thanks')}
-[['emojiChatBtn','emojiChat'],['emojiWhisperBtn','emojiWhisper'],['emojiThanksBtn','emojiThanks']].forEach(([b,bar])=>{const el=$(b);if(el)el.onclick=()=>$(bar).classList.toggle('open')});
+function paintPickers(){buildPicker('emojiChat','input','chat');buildPicker('emojiWhisper','whisperInput','whisper');buildPicker('emojiThanks','thanksNote','thanks');buildPicker('emojiReview','juryReview','review')}
+[['emojiChatBtn','emojiChat'],['emojiWhisperBtn','emojiWhisper'],['emojiThanksBtn','emojiThanks'],['emojiReviewBtn','emojiReview']].forEach(([b,bar])=>{const el=$(b);if(el)el.onclick=()=>$(bar).classList.toggle('open')});
 function paintStickerList(){const el=$('stickerList');if(!el)return;el.innerHTML='';stickers.forEach((st,i)=>{const w=document.createElement('span');w.appendChild(stickerImg(st.src,st.name));const x=document.createElement('button');x.textContent='✕';x.title='Remove '+st.name;x.onclick=()=>{stickers.splice(i,1);LS.set('hub.stickers',stickers);paintStickerList();paintPickers()};w.appendChild(x);el.appendChild(w)})}
 paintPickers();paintStickerList();
+// Send Jury review to the artist playing now (private whisper) or copy it
+function reviewArtist(){if(live.ok&&live.now&&!isTestEntry(live.now.artist_name,live.now.title))return{name:live.now.artist_name,title:live.now.title,code:live.now.submission_code||''};if(songs.now)return{name:songs.now.name,title:songs.now.title,code:''};return null}
+function reviewText(){const a=reviewArtist();const note=$('juryReview').value.trim();const score=$('juryText').textContent.trim();
+ return '💌 Outlaw Jury review'+(a?' for '+a.name+' — '+a.title:'')+(score&&score!=='No votes yet'?'\nJury score: '+score:'')+(note?'\n'+note:'')}
+$('copyReview').onclick=async()=>{const t=reviewText();try{await navigator.clipboard.writeText(t);$('reviewStatus').textContent='Review copied — paste it anywhere.'}catch(e){$('juryReview').value=t;$('juryReview').select();$('reviewStatus').textContent='Review is in the box — copy it from there.'}};
+$('sendReview').onclick=async()=>{const a=reviewArtist();if(!a){$('reviewStatus').textContent='No artist playing yet — tap Copy Review, or play a song first.';return}
+ if(!$('juryReview').value.trim()&&$('juryText').textContent.trim()==='No votes yet'){$('reviewStatus').textContent='Write a few words first, or score the song.';$('juryReview').focus();return}
+ const body=reviewText();$('sendReview').disabled=true;
+ try{await socialPost({action:'host_open',name:a.name,submission_code:a.code||null});
+  await socialPost({action:'host_send',name:a.name,submission_code:a.code||null,body});
+  $('reviewStatus').textContent='💌 Review sent privately to '+a.name+'.';$('juryReview').value='';showAlert('💌 Review sent to '+a.name,false)}
+ catch(e){logAI('Hub','Review did not send: '+e.message);$('reviewStatus').textContent='Review did not send — tap Copy Review and paste it to the artist.'}
+ $('sendReview').disabled=false};
 function ownStatus(m){const el=$('ownStuffStatus');if(el)el.textContent=m}
 const ownSt=$('ownStickers');if(ownSt)ownSt.onchange=e=>{[...e.target.files].slice(0,12).forEach(f=>{if(f.size>1500000){ownStatus('That picture is too big to save here — try a smaller one.');return}const r=new FileReader();r.onload=()=>{stickers.push({name:f.name,src:r.result});try{LS.set('hub.stickers',stickers);ownStatus('Sticker saved on this device. Tap 😊 in chat to use it.')}catch(err){ownStatus('No room left on this device for that sticker.')}paintStickerList();paintPickers()};r.readAsDataURL(f)});e.target.value=''};
 let ownSounds=LS.get('hub.ownSounds',[]);
