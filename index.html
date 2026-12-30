@@ -101,7 +101,7 @@ label{font-size:12px;color:var(--muted)}
 <section>
 <div class="card"><h2>AI Crew Chat</h2>
 <div class="row" id="roles"></div>
-<label>Talk to</label><select id="aiTarget"><option value="gemini">Gemini</option><option value="deepseek">DeepSeek</option><option value="local">Local Model</option><option value="generic">Generic Dock</option></select>
+<label>Talk to</label><select id="aiTarget"><option value="gemini" selected>Gemini</option><option value="deepseek">DeepSeek</option><option value="local">Local Model</option><option value="generic">Generic Dock</option></select>
 <div id="chat"></div>
 <textarea id="input" rows="2" placeholder="Message your AI crew…"></textarea>
 <div class="row"><button class="primary" id="send">Send</button><button class="gold" id="askAll">ASK ALL</button></div></div>
@@ -272,6 +272,7 @@ function dots(){
  $('dotGeneric').className='dot'+(localStorage.getItem('hub.genBase')?' green':'');
 }
 $('saveKey').onclick=()=>{const v=$('key').value.trim();if(v)localStorage.setItem('hub.geminiKey',v);$('key').value='';dots();addMsg('AI Crew','Gemini key saved on this device.')};
+$('key').addEventListener('change',()=>$('saveKey').click());
 $('clearKey').onclick=()=>{localStorage.removeItem('hub.geminiKey');dots()};
 function dockSave(btn,fields,label){$(btn).onclick=()=>{fields.forEach(([id,k])=>{const v=$(id).value.trim();if(v)localStorage.setItem(k,v);if($(id).type==='password')$(id).value=''});dots();addMsg('AI Crew',label+' saved on this device.')}}
 dockSave('saveDs',[['dsKey','hub.deepseekKey']],'DeepSeek');
@@ -298,10 +299,20 @@ function addMsg(who,text){const d=document.createElement('div');d.className='msg
 const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+' Be helpful, brief, and practical. User says: ';
 async function callAI(which,text){
  const prompt=rolePrompt()+text;
- if(which==='gemini'){const key=localStorage.getItem('hub.geminiKey');if(!key)return 'Gemini: no key docked yet.';
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+encodeURIComponent(key),
-   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-  const j=await r.json();return j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||('Gemini error: '+(j.error?.message||r.status));}
+ if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)return 'Gemini: no key saved yet. Paste your Gemini API key above and click Save Key.';
+  let lastErr='';
+  for(const model of ['gemini-3.8-flash','gemini-flash-latest','gemini-2.5-flash']){
+   try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
+     {method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    clearTimeout(timer);const j=await r.json().catch(()=>({}));
+    const txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('');
+    if(txt)return txt;
+    lastErr='Gemini error ('+model+', '+r.status+'): '+(j.error?.message||'empty reply');
+    if(r.status===400||r.status===401||r.status===403)break;
+   }catch(e){lastErr='Gemini could not be reached ('+model+'): '+(e.name==='AbortError'?'timed out after 25 seconds — check connection and try again':e.message)}
+  }
+  return lastErr||'Gemini error: no reply.';}
  if(which==='deepseek'){const key=localStorage.getItem('hub.deepseekKey');if(!key)return 'DeepSeek: no key docked yet.';
   const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
    body:JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:prompt}]})});
@@ -322,7 +333,7 @@ async function callAI(which,text){
 }
 const NAMES={gemini:'Gemini',deepseek:'DeepSeek',local:'Local Model',generic:'Generic Dock'};
 async function sendOne(which,text){const wait=addMsg(NAMES[which],'Thinking…');
- try{wait.remove();addMsg(NAMES[which]+' · '+role,await callAI(which,text))}
+ try{const reply=await callAI(which,text);wait.remove();addMsg(NAMES[which]+' · '+role,reply||'No reply returned. Try again.')}
  catch(e){wait.remove();addMsg(NAMES[which],'Could not reach it: '+e.message)}}
 $('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);await sendOne($('aiTarget').value,t)};
 $('askAll').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);
