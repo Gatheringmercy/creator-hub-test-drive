@@ -709,7 +709,7 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
 <div class="who" id="upLabel">Up Next</div><div id="upNextSong">—</div>
-<div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Done — Next Song</button><button id="frontSkip">Remove Song</button></div><small id="queueHelper" style="display:block;margin-top:6px">Queue moves automatically when paid — paid jumps ahead, Throne goes #1. You only tap <b>Done</b> when the song finishes.</small>
+<div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Done — Next Song</button><button id="frontSkip">Remove Song</button></div><div class="front-queue-btns" style="margin-top:6px"><button id="ctlPause">⏸ Pause</button><button id="ctlTalk">🎙 Talk</button><button id="ctlRewind">⏪ Rewind 10s</button><button id="ctlRestart">↺ Start Over</button></div><small id="ctlMsg" style="display:block;margin-top:4px"></small><small id="queueHelper" style="display:block;margin-top:6px">Queue moves automatically when paid — paid jumps ahead, Throne goes #1. You only tap <b>Done</b> when the song finishes.</small>
 <input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
 <input class="show-hide" id="sqLink" placeholder="Link / Notes">
@@ -864,6 +864,10 @@ body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-co
 <li><b>Queue moves automatically when paid.</b> You do not drag anybody. A Bandit Boost paid skip jumps ahead of free songs, and Take the Throne goes #1, in the order they paid. Free songs stay in the order they came in.</li>
 <li><b>Done — Next Song:</b> tap this only when the song playing has finished. It marks that song played and brings up the next song in line.</li>
 <li><b>Remove Song:</b> tap this only to take the current song out without playing it. It does not move anybody up — paid songs already moved up on their own.</li>
+<li><b>⏸ Pause / ▶ Resume:</b> stops the song so you can talk, tap again to keep playing where you left off.</li>
+<li><b>🎙 Talk:</b> turns the song way down while you talk over it. Tap again to bring the music back up.</li>
+<li><b>⏪ Rewind 10s:</b> jumps the song back 10 seconds. <b>↺ Start Over:</b> plays the song from the beginning.</li>
+<li>These work when the song is playing in the Hub player (Settings → Audio, Guest / Featured Song URL, or a song link ending in .mp3). If the song is playing somewhere else, pause it there — the Hub cannot reach into other apps. The AI never talks for you.</li>
 <li>That is all you touch. Add songs with <b>+ Add Song</b>, let paid songs move themselves, tap <b>Done</b> when a song ends.</li></ul></details>
 <details open><summary>15) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
@@ -1444,6 +1448,17 @@ $('customSound').onchange=e=>{const f=e.target.files[0];if(!f||customSounds.leng
 $('guestAudioUrl').onchange=()=>$('guestAudio').src=$('guestAudioUrl').value;
 $('bedAudioUrl').onchange=()=>$('bedAudio').src=$('bedAudioUrl').value;
 $('volGuest').oninput=()=>$('guestAudio').volume=$('volGuest').value/100;
+// Pause / Talk / Rewind compact queue controls (host only, no auto voice)
+let talkDuck=false,talkPrevVol=null;
+function songEl(){const g=$('guestAudio');if(!g.src){const link=(live.ok&&live.now&&live.now.link_notes)||(songs.now&&songs.now.link)||'';if(/\.(mp3|wav|ogg)(\?|$)/i.test(link)){g.src=link;$('guestAudioUrl').value=link}}return g}
+function ctlSay(t){const m=$('ctlMsg');if(m)m.textContent=t}
+function ctlNoSong(){ctlSay('No song is loaded in the Hub player yet. Add the song link (.mp3) in Settings → Audio, or pause it where it is playing.')}
+function paintCtl(){const g=$('guestAudio');$('ctlPause').textContent=(g.src&&!g.paused)?'⏸ Pause':'▶ Resume';$('ctlTalk').textContent=talkDuck?'🎙 Music Back Up':'🎙 Talk'}
+$('ctlPause').onclick=()=>{const g=songEl();if(!g.src)return ctlNoSong();if(g.paused){g.play().catch(()=>ctlSay('Tap the player in Settings → Audio to allow sound.'));ctlSay('Playing.')}else{g.pause();ctlSay('Paused — talk as long as you need, then tap Resume.')}paintCtl()};
+$('ctlTalk').onclick=()=>{const g=songEl();if(!g.src)return ctlNoSong();if(!talkDuck){talkPrevVol=g.volume;g.volume=Math.min(g.volume,0.12);talkDuck=true;ctlSay('Music turned down — talk over it. Tap Music Back Up when done.')}else{g.volume=talkPrevVol!=null?talkPrevVol:($('volGuest').value/100);talkDuck=false;ctlSay('Music back up.')}paintCtl()};
+$('ctlRewind').onclick=()=>{const g=songEl();if(!g.src)return ctlNoSong();try{g.currentTime=Math.max(0,(g.currentTime||0)-10);ctlSay('Back 10 seconds.')}catch(e){ctlSay('This song link will not rewind. Try Start Over.')}};
+$('ctlRestart').onclick=()=>{const g=songEl();if(!g.src)return ctlNoSong();try{g.currentTime=0;g.play().catch(()=>{});ctlSay('Playing from the start.')}catch(e){ctlSay('This song link will not restart.')}};
+$('guestAudio').addEventListener('play',paintCtl);$('guestAudio').addEventListener('pause',paintCtl);paintCtl();
 $('volBed').oninput=()=>$('bedAudio').volume=$('volBed').value/100;
 // timer
 let secs=+(localStorage.getItem('hub.timer')||0),tick=null;
