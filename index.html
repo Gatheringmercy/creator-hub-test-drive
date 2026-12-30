@@ -789,13 +789,27 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <h2 style="margin-top:12px">Blocked List</h2><div id="blockedList"><small>Nobody blocked or muted.</small></div>
 <h2 style="margin-top:12px">Report / Ban Audit Log</h2><div id="auditLog"><small>No actions yet.</small></div></div>
 
-<div class="card" data-tabs="settings"><h2>Payment Portal (Host's Own)</h2>
+<div class="card" data-tabs="settings"><h2>Your Payment Options (Host's Own)</h2>
+<p><small><b>Your money, your accounts.</b> Every option below is the host's own account. Money goes <b>directly to the host</b> — the Hub never holds funds, never takes a cut, and never asks for your bank login. Each service's own fees are between you and that service. Fill in only the ones you use; leave the rest blank.</small></p>
+<ul style="margin:6px 0;padding-left:18px">
+<li><small><b>🎁 TikTok Gifts — best on LIVE:</b> viewers gift inside TikTok for skips and thank-yous. Nothing to paste here; just ask for gifts on live. Support stays on TikTok.</small></li>
+<li><small><b>🛍️ TikTok Shop — best for selling:</b> pin the product in TikTok Shop so buyers purchase inside TikTok, then spotlight it in the Hub showroom. Nothing to paste here.</small></li>
+<li><small><b>Stripe:</b> your own Stripe payment link (card payments, off-stream).</small></li>
+<li><small><b>Square:</b> your own Square payment link (card payments, off-stream).</small></li>
+<li><small><b>Cash App:</b> your own $Cashtag or Cash App link (off-stream).</small></li>
+<li><small><b>Venmo:</b> your own @Venmo name or Venmo link (off-stream).</small></li>
+</ul>
 <label>Bandit Boost / Fast Track price $</label><input id="priceBoost" type="number" value="10">
 <label>Take the Throne / Crown Drop price $</label><input id="priceThrone" type="number" value="25">
 <label>Tip amounts $ (comma list)</label><input id="priceTips" value="1,3,5,10">
-<label>Your Stripe / Square / payment link</label><input id="payLink" placeholder="Paste your own payment link">
+<label>Your Stripe payment link</label><input id="payStripe" placeholder="Paste your own Stripe link (optional)">
+<label>Your Square payment link</label><input id="paySquare" placeholder="Paste your own Square link (optional)">
+<label>Your Cash App $Cashtag or link</label><input id="payCashApp" placeholder="$YourCashtag (optional)">
+<label>Your Venmo @name or link</label><input id="payVenmo" placeholder="@YourVenmo (optional)">
+<label>Any other payment link</label><input id="payLink" placeholder="Paste your own payment link (optional)">
 <button id="savePay" style="width:100%">Save Payment Settings</button>
-<p style="border:1px solid rgba(160,60,60,.5);border-radius:8px;padding:8px"><b>TikTok rule:</b> No QR codes, no “scan to pay”, no Stripe / Square / Cash App links, and no “DM to buy” on the Backdrop or LIVE screen. Keep payment and song-submission links off-stream only — in your bio, private chat, or here in Settings.</p><small><b>Best on TikTok:</b> use TikTok gifts for skips and TikTok Shop pinned products for selling — support stays inside TikTok. The link below is optional and off-stream only. Money goes directly to the host. Hub never holds funds. Hub alerts show on the Backdrop overlay — not inside TikTok's native gift UI. Stripe Instant Payout ~1% / ~30 min; Square Instant Transfer 1.95%.</small>
+<p><small>Saved on this device only. Share these <b>off-stream only</b> — your bio or private chat. Never put them on the Backdrop or LIVE screen.</small></p>
+<p style="border:1px solid rgba(160,60,60,.5);border-radius:8px;padding:8px"><b>TikTok rule:</b> No QR codes, no “scan to pay”, no Stripe / Square / Cash App / Venmo links, and no “DM to buy” on the Backdrop or LIVE screen. Keep payment and song-submission links off-stream only — in your bio, private chat, or here in Settings.</p><small><b>Best on TikTok:</b> use TikTok gifts for skips and TikTok Shop pinned products for selling — support stays inside TikTok. The link below is optional and off-stream only. Money goes directly to the host. Hub never holds funds. Hub alerts show on the Backdrop overlay — not inside TikTok's native gift UI. Stripe Instant Payout ~1% / ~30 min; Square Instant Transfer 1.95%.</small>
 <p><small><b>About / License:</b> Outlaw Gospels Live, Founding Host Edition $99.99 planned. Buy once, yours forever + all future software updates free. No monthly subscription, no free trial. Single-host license, no resale/redistribution. © Outlaw Gospels / Mercy. Buyers use their own AI keys and payment account. Payment link is held until Mercy approves the exact live version.</small></p></div>
 
 <div class="card" data-tabs="settings"><h2>License</h2>
@@ -1012,7 +1026,7 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <details><summary>8) LM STUDIO — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>LM Studio</b>.</li><li>Step 2: Install LM Studio from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a>, download a model inside it, open Local Server and click Start Server. No key to paste — under Advanced, type the model name LM Studio shows, click Connect once.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><details class="adv"><summary>Advanced</summary><p>AI Provider Link <code>http://localhost:1234/v1</code><button class="copy" data-copy="http://localhost:1234/v1">Copy</button> + the model name shown in LM Studio. Works only on the same computer. If the live Hub shows Offline, open the Hub locally with the 1-Click Helper.</p></details></details>
 <details><summary>9) ANY OTHER COMPATIBLE AI</summary><ol><li>Step 1: In the Hub choose <b>Any Other AI</b>.</li><li>Step 2: Paste your key under Your AI Key, then under the small Advanced link paste the AI Provider Link and model name your provider gave you, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><p>Works with any OpenAI-compatible provider. Buyers may connect their own OpenAI model if they choose; the Hub never requires or pushes OpenAI.</p></details>
 <details open><summary>10) TIKTOK RULES — KEEP YOUR LIVE SAFE</summary><ul>
-<li><b>No QR codes, no “scan to pay”, no Stripe / Square / Cash App links, and no “DM to buy” on the Backdrop or LIVE screen.</b> Keep payment and song-submission links off-stream only: your bio, private chat, or Settings.</li>
+<li><b>No QR codes, no “scan to pay”, no Stripe / Square / Cash App / Venmo links, and no “DM to buy” on the Backdrop or LIVE screen.</b> Keep payment and song-submission links off-stream only: your bio, private chat, or Settings.</li>
 <li>The AI is a helper only. It never talks for you — no auto-playing AI host voice and no pre-recorded radio narration replacing your live voice. You are the host.</li>
 <li>The Backdrop is an overlay next to your live camera, co-host, or product video — never a full static screen replacing you. For a long break, use TikTok <b>Pause LIVE</b>.</li>
 <li>Music and sounds: use only original, generated, your own, or royalty-free / CC0 music licensed for livestreams. Never use the TikTok Sounds library on LIVE.</li>
@@ -1064,7 +1078,17 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <li><b>Product Showroom:</b> fill in a product, tap <b>Add to Showroom</b> to build tonight's shelf, add a product photo if you have one. Tap <b>Show</b> on a shelf item and it spotlights in your feed preview and on the Backdrop, with the rest of the shelf listed beside it.</li>
 <li><b>Customer reviews:</b> type a real customer's words, tick the permission box, tap <b>Add Review</b>. Nothing shows until you tap <b>Approve &amp; Show</b> — then approved reviews rotate on your live feed and Backdrop. Never invent a review.</li>
 <li><b>After the live:</b> tap <b>Make Follow-Up Post</b> for a ready caption listing what you showed, then copy and post it. Thank your buyers by name.</li></ol></details>
-<details open><summary>16) HONEST NOTES</summary><ul>
+<details open><summary>16) YOUR PAYMENT OPTIONS — STRIPE, SQUARE, CASH APP, VENMO, TIKTOK</summary><ul>
+<li><b>Your money, your accounts:</b> every option is the host's own account. Money goes directly to the host — the Hub never holds funds and never takes a cut. Each service's own fees are between you and that service.</li>
+<li><b>🎁 TikTok Gifts (best on LIVE):</b> viewers gift inside TikTok for skips and thank-yous. Nothing to set up in the Hub — ask for gifts on live and tap Bandit Boost or Take the Throne when a gift comes in.</li>
+<li><b>🛍️ TikTok Shop (best for selling):</b> pin the product in TikTok Shop so buyers purchase inside TikTok, then spotlight it in the Hub showroom.</li>
+<li><b>Stripe:</b> paste your own Stripe payment link in Settings → Your Payment Options. Card payments, off-stream only.</li>
+<li><b>Square:</b> paste your own Square payment link in Settings → Your Payment Options. Card payments, off-stream only.</li>
+<li><b>Cash App:</b> put your own $Cashtag or Cash App link in Settings. Off-stream only.</li>
+<li><b>Venmo:</b> put your own @Venmo name or Venmo link in Settings. Off-stream only.</li>
+<li>Fill in only the ones you use and tap <b>Save Payment Settings</b>. They save on this device only.</li>
+<li><b>TikTok rule:</b> no QR codes, no “scan to pay”, no Stripe / Square / Cash App / Venmo links, and no “DM to buy” on the Backdrop or LIVE screen. Share payment links off-stream only — your bio or private chat.</li></ul></details>
+<details open><summary>17) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -1212,9 +1236,9 @@ async function checkLocal(){const saved=(localStorage.getItem('hub.localUrl')||'
   crewOnline.local=true;$('statusLocal').innerHTML='<span class="connected">● Connected</span>';}catch(e){crewOnline.local=false;logAI('Local Model','Local Offline check failed at '+base+': '+e.message+' Proxy/Ollama may not be running, or the browser blocked https→localhost. Open http://localhost:8787 if blocked.');$('statusLocal').innerHTML='<span class="offlineTxt">● Offline</span> — open the Local AI Helper on this computer, then tap Test again.'}
  if(window.__paintCrew)window.__paintCrew()}
 // payment settings
-let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:''});
-$('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips').value=pay.tips;$('payLink').value=pay.link;
-$('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone').value,tips:$('priceTips').value,link:$('payLink').value.trim()};LS.set('hub2.pay',pay);renderQR()};
+let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:'',stripe:'',square:'',cashApp:'',venmo:''});
+$('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips').value=pay.tips;$('payLink').value=pay.link||'';$('payStripe').value=pay.stripe||'';$('paySquare').value=pay.square||'';$('payCashApp').value=pay.cashApp||'';$('payVenmo').value=pay.venmo||'';
+$('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone').value,tips:$('priceTips').value,link:$('payLink').value.trim(),stripe:$('payStripe').value.trim(),square:$('paySquare').value.trim(),cashApp:$('payCashApp').value.trim(),venmo:$('payVenmo').value.trim()};LS.set('hub2.pay',pay);renderQR()};
 function renderQR(){$('qrBox').innerHTML='<small><b>Off-stream only:</b> share payment / submission links in your bio or private chat. No QR codes or pay links on the LIVE screen or Backdrop.</small>'}
 renderQR();
 // shared Crew Room: all docked, unmuted AIs see same labeled history and all answer
