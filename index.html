@@ -174,6 +174,17 @@ input,textarea,select{font-size:12px;padding:5px 7px;border-radius:3px;backgroun
 #bdRules{font-size:clamp(15px,2vw,22px)!important;line-height:1.4}
 #bdThanks{font-size:clamp(20px,3vw,34px)!important}
 @media(max-width:700px){.bd-grid{grid-template-columns:1fr}#bdOverlay{padding:18px 14px}}
+/* Guest Stage: Hollywood Squares — host center, guests in rows, every box matches the host backdrop */
+#bdStage{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:10px;margin-top:8px}
+.guest-box{position:relative;min-height:110px;border-radius:10px;overflow:hidden;border:2px solid var(--bd-accent);background:var(--guest-bg,linear-gradient(135deg,#4a0e1c,#d4af37));background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.guest-box::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 30%,rgba(0,0,0,.45) 100%)}
+.guest-box .guest-face{position:relative;z-index:1;font-size:40px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.guest-box.host-box{min-height:230px;border-width:3px}
+.guest-box.host-box .guest-face{font-size:72px}
+.guest-box.empty{opacity:.75;border-style:dashed}
+.guest-name{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(0,0,0,.72);color:#fff;font-weight:700;font-size:clamp(13px,1.8vw,20px);padding:5px 10px;text-align:center;letter-spacing:.04em}
+.guest-name small{display:block;font-weight:400;font-size:11px;opacity:.85;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:700px){#bdStage{grid-template-columns:1fr 1.4fr 1fr}.guest-box{min-height:76px}.guest-box.host-box{min-height:150px}}
 @media(max-width:1100px){main{grid-template-columns:1fr}}
 
 /* Clean front + one-click Settings drawer */
@@ -574,9 +585,12 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
 <small>Pick 2 colors + a style. The backdrop generates live — and your Hub matches it: the same backdrop shows behind your Hub panels, with colors to match. Pick the American Flag theme and the flag shows behind your Hub too.</small>
 <div class="bd-builder"><div><label>Color 1</label><input type="color" id="bdColor1" value="#9E2A2B"></div>
 <div><label>Color 2 / accent</label><input type="color" id="bdColor2" value="#D49A5A"></div></div>
-<label>Style preset</label><select id="bdPreset"><option>Outlaw</option><option>Neon DJ</option><option>Country</option><option>Psychedelic</option><option>Boutique</option><option>Minimal</option><option>Holiday</option></select>
+<label>Style preset</label><select id="bdPreset"><option>Outlaw</option><option>Neon DJ</option><option>Country</option><option>Psychedelic</option><option>Boutique</option><option>Minimal</option><option>Street / Hip-Hop</option></select>
 <div id="bdPreview"></div><button class="gold" id="bdGenerate" style="width:100%">Generate / Apply Backdrop</button>
-<h2 style="margin-top:14px">Backdrop Vault — Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<h2 style="margin-top:14px">Backdrop Vault — Starter Sets</h2>
+<small><b>Pick a set. Guests match automatically.</b> Every backdrop below comes with a matching guest version: when guests join, their boxes show the same set behind them — not their apartment. You stay big in the center, guests sit in neat rows around you, each with a name label. Music sets frame the song queue, Seller sets leave a merch/product spot, Guest Speaker sets frame the talk.</small>
+<div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
+<button id="guestStageBtn" style="width:100%;margin-top:8px">👥 Preview Guest Stage (host center + guest boxes)</button>
 <label style="margin-top:10px;display:block">Upload Own Background (image, stays on this device; overlay contrast adjusts automatically)</label>
 <input type="file" id="customBackdrop" accept="image/*">
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
@@ -652,7 +666,15 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
 <li><b>Send Thanks:</b> tap Mod, then Send Thanks, to send a Velvet Rose, Gold Mic, or Crown Salute with your own note. It shows on the Backdrop and adds +1 to their Top 5 points.</li>
 <li><b>Drops:</b> little gifts like roses and salutes show as a Hub alert on the Backdrop. They are separate from TikTok coins and gifts.</li>
 <li><b>Mute / Block / Report-Ban:</b> also under Mod on each person. Blocking closes their chat, removes them from the queue, and stops new submissions.</li></ul></details>
-<details open><summary>13) HONEST NOTES</summary><ul>
+<details open><summary>13) BACKDROPS &amp; GUEST BOXES — YOUR LIVE SET</summary><ol>
+<li><b>Pick your set:</b> Settings → Backdrop Vault. Tap a set — Music, Seller Merch, or Guest Speaker. That set is what your live crowd sees behind you.</li>
+<li><b>You are the center:</b> your camera sits big in the middle of the set, framed like you are really there. Keep your face in the center box.</li>
+<li><b>Guests match you:</b> every set has a matching guest version. When a guest joins, their box shows your set behind them — never their apartment or messy room.</li>
+<li><b>Guest rows:</b> guests appear in neat boxes in rows around you, like Hollywood Squares, each with their name under their box. Add guests in the Co-Host / Guest queue; the first guest takes the chair, the rest fill the boxes.</li>
+<li><b>Selling?</b> Seller sets leave a clear merch/product spot beside you. Put your product there on camera. Prices and buy links stay in your bio or private chat — never on the LIVE screen.</li>
+<li><b>Your own picture:</b> upload your own background and the guest boxes match it too. Only use pictures you own or have permission to use.</li>
+<li><b>Preview first:</b> tap “Preview Guest Stage” in Settings to see the host-and-guests layout before you go live.</li></ol></details>
+<details open><summary>14) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -665,6 +687,9 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
 <h1 style="font-size:42px" id="bdShow">Midnight Outlaw Gospels</h1>
 <div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet. © Outlaw Gospels / Mercy.</div>
 <div id="bdBrb" style="display:none;text-align:center;padding:10px;margin:10px 0" class="bd-box"><div style="font-size:34px;font-weight:900">Be Right Back</div><div style="font-size:20px" id="bdBrbShow"></div><div>Short break — queue and Jury keep running. For a long break, use TikTok Pause LIVE.</div></div>
+<div class="bd-box" id="bdStageBox" style="margin-top:16px"><h3 id="bdStageTitle">Guest Stage — Matching Set</h3>
+<div id="bdStage"></div>
+<div class="label" id="bdSetNote" style="text-transform:none;letter-spacing:0">Host center. Guests in rows, same set behind every guest.</div></div>
 <div class="bd-grid" id="bdGrid">
 <div class="bd-box"><h3>Now Playing</h3><div class="bd-name" id="bdNow">—</div></div>
 <div class="bd-box"><h3>Up Next</h3><div class="bd-name" id="bdNextSong">—</div></div>
@@ -675,6 +700,7 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline-color:var(--gold)}
 </div>
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
+<div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>Merch / Product Spot</h3><div class="bd-name" style="font-size:26px">🛍️ Show your product here — buy link stays in bio / private chat</div></div>
 <div class="bd-box" style="margin-top:20px"><h3>Show Assistant</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
 </div></div>
 
@@ -831,7 +857,7 @@ function applyAvenue(save){
  $('songQueueTitle').textContent=a.queue;$('sqName').placeholder=a.name;$('sqTitle').placeholder=a.title;
  paintRoles();if(window.paintRoleEditors)paintRoleEditors();
  if(save)LS.set('hub.avenue',avenue);}
-document.querySelectorAll('#avenueBar button').forEach(b=>b.onclick=()=>{avenue=b.dataset.avenue;applyAvenue(true)});
+document.querySelectorAll('#avenueBar button').forEach(b=>b.onclick=()=>{avenue=b.dataset.avenue;applyAvenue(true);if(window.__applyBackdrop)window.__applyBackdrop(false)});
 function addMsg(who,text){const d=document.createElement('div');d.className='msg '+(who==='You'?'me':'');
  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
 const ROLE_DEFAULTS={
@@ -1035,10 +1061,10 @@ function saveQ(){LS.set('hub2.cohost',q);renderQ()}
 function renderQ(){if(live.ok){const chair=live.cohost.find(x=>x.status==='on_mic'||x.role==='on_mic'),wait=live.cohost.filter(x=>x!==chair);
  $('inChair').textContent=chair?chair.name:'—';$('bdChair').textContent=$('inChair').textContent;
  $('upNext').textContent=wait[0]?.name||'—';
- $('queueList').innerHTML=wait.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('');return}
+ $('queueList').innerHTML=wait.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('');renderGuestStage();return}
  $('inChair').textContent=q.chair||'—';$('bdChair').textContent=q.chair||'—';
  $('upNext').textContent=q.list[0]?.name||'—';
- $('queueList').innerHTML=q.list.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('')}
+ $('queueList').innerHTML=q.list.filter(x=>!isLocalBlocked(x.name)).map(x=>'<li><b>'+esc(x.name)+'</b> <small>('+esc(x.role)+')</small>'+personBtns(x.name,'')+'</li>').join('');renderGuestStage()}
 $('addGuest').onclick=async()=>{const v=$('guest').value.trim();if(!v)return;
  const role={'Co-Host':'cohost','Guest':'guest','On Mic':'on_mic','Waiting':'waiting'}[$('guestRole').value]||'waiting';
  try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'cohost',name:v,role})});$('guest').value='';await pollLive();return}catch(e){}
@@ -1046,7 +1072,17 @@ $('addGuest').onclick=async()=>{const v=$('guest').value.trim();if(!v)return;
 $('nextGuest').onclick=()=>{q.chair=q.list.shift()?.name||'';saveQ()};
 $('skipGuest').onclick=()=>{q.chair=q.list.shift()?.name||'';playSfx('click');saveQ()};
 $('resetQueue').onclick=()=>{q={chair:'',list:[]};saveQ()};
-renderQ();
+function renderGuestStage(){
+ const stage=$('bdStage');if(!stage)return;
+ let names=[];
+ if(live.ok){names=live.cohost.filter(x=>!isLocalBlocked(x.name)).map(x=>x.name)}
+ else{names=[q.chair,...q.list.map(x=>x.name)].filter(Boolean).filter(n=>!isLocalBlocked(n))}
+ names=[...new Set(names)].slice(0,8);
+ const box=(name,role,host)=>'<div class="guest-box'+(host?' host-box':'')+(name?'':' empty')+'"><div class="guest-face">'+(host?'🎙️':name?'👤':'＋')+'</div><div class="guest-name">'+esc(name||'Guest seat')+'<small>'+role+'</small></div></div>';
+ let html='';
+ for(let i=0;i<8;i++){if(i===3)html+=box(settings.show||'Host','Host — center',true);html+=box(names[i]||'',names[i]?(i===0?'In Chair':'Guest'):'Waiting for guest',false)}
+ stage.innerHTML=html;}
+renderQ();renderGuestStage();
 // jury voting
 let votes=LS.get('hub2.votes',[]);window.__localVotes=votes;
 function renderJury(){const votes=(live.ok&&live.votes.length)?live.votes.map(v=>v.score):window.__localVotes||[];if(!votes.length){$('juryText').textContent='No votes yet';$('bdJury').textContent='No votes yet';$('juryMeter').style.width='0%';return}
@@ -1066,15 +1102,22 @@ $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming�
  catch(e){logAI('Show Assistant',e.message);addMsg('Show Assistant','Verdict unavailable.')}};
 renderJury();
 // Backdrop system: Background Layer (#bdBg) + contrast scrim + Overlay Layer (#bdOverlay queue/timer/Jury/Top5/rules)
-const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'],['Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)'],
-['Psychedelic Art','linear-gradient(135deg,#ff00a8,#7c00ff,#00c2ff)'],['Country Sunset / Barn','linear-gradient(135deg,#ff8c42,#7a2e1d)'],
-['Luxe Black & Gold Boutique','linear-gradient(135deg,#050505,#8a6d1f)'],['Clean Modern White / Gold','linear-gradient(135deg,#ffffff,#d4af37)'],
-['Neon Flash Sale','linear-gradient(135deg,#120024,#ff2e88)'],['Warm Holiday / Seasonal','linear-gradient(135deg,#123524,#b3122e)'],
-['Late-Night Talk Studio','linear-gradient(135deg,#101827,#334155)'],['Minimal Radio Booth','linear-gradient(135deg,#1f2937,#111827)'],
-['Minimal Dark','linear-gradient(135deg,#111,#222)'],['Blank Custom Frame','linear-gradient(135deg,#333,#555)'],
-['American Flag','linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat,repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)']];
-const THEME_ACCENTS=['#D4AF37','#00E5FF','#FF00A8','#FF8C42','#D4AF37','#B8860B','#FF2E88','#B3122E','#94A3B8','#94A3B8','#CCCCCC','#999999','#B22234'];
-$('themes').innerHTML=THEMES.map(([n,g],i)=>'<button class="theme" data-theme="'+i+'" style="background:'+g+'">'+n+'</button>').join('');
+const THEMES=[['🎵 Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)','Music Live'],
+['🎵 Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)','Music Live'],
+['🎵 Psychedelic Soul Stage','linear-gradient(135deg,#ff00a8,#7c00ff,#00c2ff)','Music Live'],
+['🎵 Country Sunset / Barn','linear-gradient(135deg,#ff8c42,#7a2e1d)','Music Live'],
+['🛍️ Luxe Black & Gold Boutique','linear-gradient(135deg,#050505,#8a6d1f)','Seller Merch'],
+['🛍️ Clean Modern White / Gold','linear-gradient(135deg,#ffffff,#d4af37)','Seller Merch'],
+['🛍️ Neon Flash Sale','linear-gradient(135deg,#120024,#ff2e88)','Seller Merch'],
+['🔥 Graffiti Street / Hip-Hop','repeating-linear-gradient(45deg,#111827 0 46px,#0a0a12 46px 92px),linear-gradient(135deg,#f59e0b,#dc2626)','Creator / Guests'],
+['🎙️ Late-Night Talk Studio','linear-gradient(135deg,#101827,#334155)','Guest Speaker'],
+['🎙️ Minimal Radio Booth','linear-gradient(135deg,#1f2937,#111827)','Guest Speaker'],
+['✨ Minimal Dark','linear-gradient(135deg,#111,#222)','Any Live'],
+['🖼️ Blank Custom Frame','linear-gradient(135deg,#333,#555)','Any Live'],
+['🇺🇸 American Flag','linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat,repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)','Any Live']];
+const THEME_ACCENTS=['#D4AF37','#00E5FF','#FF00A8','#FF8C42','#D4AF37','#B8860B','#FF2E88','#F59E0B','#94A3B8','#94A3B8','#CCCCCC','#999999','#B22234'];
+// Every host backdrop has a matching guest-box version: guest boxes reuse the exact same background.
+$('themes').innerHTML=THEMES.map(([n,g,k],i)=>'<button class="theme" data-theme="'+i+'" style="background:'+g+'">'+n+'<br><small>'+k+' · matching guest boxes included</small></button>').join('');
 function bdGradient(c1,c2,preset){
  switch(preset){
   case 'Neon DJ':return 'repeating-linear-gradient(115deg,'+c1+' 0 90px,#050510 90px 180px),linear-gradient(135deg,'+c1+','+c2+')';
@@ -1082,7 +1125,7 @@ function bdGradient(c1,c2,preset){
   case 'Psychedelic':return 'conic-gradient(from 210deg at 30% 20%,'+c1+','+c2+','+c1+','+c2+','+c1+')';
   case 'Boutique':return 'linear-gradient(115deg,#050505 0 55%,'+c1+' 78%,'+c2+' 130%)';
   case 'Minimal':return 'linear-gradient(180deg,'+c1+',#1A130F)';
-  case 'Holiday':return 'radial-gradient(circle at 15% 20%,'+c2+'33 0 6%,transparent 7%),radial-gradient(circle at 85% 15%,'+c2+'33 0 5%,transparent 6%),linear-gradient(160deg,'+c1+',#07130c 80%)';
+  case 'Street / Hip-Hop':return 'repeating-linear-gradient(45deg,'+c1+' 0 46px,#0a0a12 46px 92px),radial-gradient(circle at 80% 10%,'+c2+'66,transparent 45%),linear-gradient(150deg,'+c1+',#050508 80%)';
   default:return 'radial-gradient(circle at 20% 0%,'+c2+'55,transparent 42%),linear-gradient(150deg,'+c1+',#0d0a10 72%)';}}
 function bdLum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (.2126*r+.7152*g+.0722*b)/255}
 let bdState=LS.get('hub2.backdrop',{type:'theme',theme:+(localStorage.getItem('hub2.theme')||0),c1:'#9E2A2B',c2:'#D49A5A',preset:'Outlaw',scrim:.45});
@@ -1104,6 +1147,12 @@ function applyBackdrop(save=true){
   hubBg=img?'url('+img+') center/cover fixed':'#F3EDE3';accent=bdState.accent||'#A9825A';}
  else{hubBg=THEMES[bdState.theme||0][1];accent=THEME_ACCENTS[bdState.theme||0]||'#A9825A';scrim=.42}
  bg.style.background=hubBg;
+ // Matching guest set: same background behind every guest box (theme, auto-theme, or upload)
+ $('backdrop').style.setProperty('--guest-bg',hubBg);
+ const kind=bdState.type==='theme'?(THEMES[bdState.theme||0][2]||'Any Live'):bdState.type==='upload'?'Your Own Background':'Auto-Theme';
+ const st=$('bdStageTitle');if(st)st.textContent='Guest Stage — Matching Set · '+kind;
+ const sn=$('bdSetNote');if(sn)sn.textContent=avenue==='seller'?'Host center, merch spot beside you. Guests in rows, same set behind every guest.':avenue==='creator'?'Host center, guests in rows for the talk — same set behind every guest.':'Host center, song queue framed beside you. Guests in rows, same set behind every guest.';
+ const mb=$('bdMerchBox');if(mb)mb.style.display=avenue==='seller'?'block':'none';
  // Your choice, saved: Match My Backdrop, or the calm Hub Back Office look
  if(hubMatch){document.body.style.background=hubBg;
   document.documentElement.style.setProperty('--gold',accent);
@@ -1132,7 +1181,7 @@ $('customBackdrop').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=
    bdState={...bdState,type:'upload',accent:avg,scrim:Math.min(.78,Math.max(.38,lum*.85))};applyBackdrop()}
   catch(err){bdState={...bdState,type:'upload',scrim:.55};applyBackdrop()}};
   im.src=r.result};r.readAsDataURL(f)};
-applyBackdrop(false);
+window.__applyBackdrop=applyBackdrop;applyBackdrop(false);renderGuestStage();
 // soundboard: original WebAudio generated sounds
 let actx=null,muted=false;
 function tone(freq,dur,type='sine',gain=.25,slideTo=null){if(muted)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();
@@ -1192,7 +1241,7 @@ $('brbBtn').onclick=()=>{brb=!brb;LS.set('hub2.brb',brb);renderBrb();
 renderBrb();
 // backdrop + guide
 const openBd=()=>location.search='?backdrop=1';
-$('backdropBtn').onclick=openBd;$('backdropBtn2').onclick=openBd;
+$('backdropBtn').onclick=openBd;$('backdropBtn2').onclick=openBd;const gsb=$('guestStageBtn');if(gsb)gsb.onclick=openBd;
 if(new URLSearchParams(location.search).get('backdrop')==='1')document.body.classList.add('backdrop-mode');
 $('guideBtn').onclick=()=>$('guideModal').classList.add('open');
 $('guideClose').onclick=()=>$('guideModal').classList.remove('open');
