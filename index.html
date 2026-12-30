@@ -512,6 +512,62 @@ body.show-mode #cardChat{grid-column:3;grid-row:1}
 @media(max-width:1100px){body.show-mode main{grid-template-columns:230px minmax(0,1fr)}body.show-mode #cardChat{grid-column:1/span 2;grid-row:2}}
 @media(max-width:800px){body.show-mode main{grid-template-columns:1fr;grid-template-rows:auto auto auto}body.show-mode #cardSongQueue{grid-column:1;grid-row:1}body.show-mode #cardFeedPreview{grid-column:1;grid-row:2}body.show-mode #cardChat{grid-column:1;grid-row:3}}
 </style>
+
+<style>
+/* Screenshot fix — neutral dark slate professional dashboard, compact controls */
+:root,body[data-skin]{--bg:#0B1120;--panel:#111827;--panel2:#1E293B;--line:rgba(148,163,184,.18);--text:#E5EDF7;--muted:#94A3B8;--accent:#475569;--gold:#94A3B8}
+body,body.back-office{background:radial-gradient(ellipse 75% 42% at 50% -12%,rgba(71,85,105,.28),transparent 62%),linear-gradient(180deg,#111827 0%,#0B1120 100%)!important;background-size:auto!important;color:#E5EDF7;font-family:Inter,system-ui,sans-serif;font-size:12.5px}
+body:not(.backdrop-mode)::before,body.back-office:not(.backdrop-mode)::before{background:rgba(2,6,23,.18)!important}
+#app{max-width:1280px;margin:0 auto;width:100%}
+header,body.back-office header,.card,body.back-office .card{background:rgba(17,24,39,.97)!important;border:1px solid rgba(148,163,184,.18)!important;box-shadow:0 8px 24px rgba(2,6,23,.28)!important}
+header,body.show-mode header{min-height:44px;padding:6px 10px;gap:8px;border-radius:0 0 10px 10px}
+h1,body.back-office h1{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:none;color:#F1F5F9}
+h1::after{color:#94A3B8;font-size:9px;letter-spacing:.16em}
+h2,body.back-office h2,#cardFeedPreview h2,body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#CBD5E1;border-bottom:0;margin:0 0 7px;padding:0}
+.label,small,.who,.off-tag,label,body.back-office .label,body.back-office small,body.back-office .who,body.back-office .off-tag,body.back-office label{color:#94A3B8}
+#connStatus,#timerHead,.step,body.back-office #connStatus,body.back-office #timerHead,body.back-office .step{color:#CBD5E1}
+#timerHead{border:1px solid rgba(148,163,184,.28);background:#1E293B;padding:3px 9px;font-size:12px}
+button,body.back-office button{min-height:30px;padding:5px 9px;font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;border-radius:7px;background:#1E293B;border:1px solid rgba(148,163,184,.22);color:#E5EDF7}
+button:hover,body.back-office button:hover{background:#263449;border-color:rgba(148,163,184,.42)}
+button.primary,#send,#tabs button.on{background:#475569!important;border-color:#64748B!important;color:#F8FAFC!important}
+button.primary:hover,#send:hover{background:#52657C!important}
+button.gold{background:transparent;border-color:rgba(148,163,184,.4);color:#CBD5E1}
+button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!important;background:#263449!important;color:#F8FAFC}
+input,textarea,select,body.back-office input,body.back-office textarea,body.back-office select{background:#0F172A;border:1px solid rgba(148,163,184,.24);color:#E5EDF7;padding:6px 8px;font-size:12.5px;border-radius:7px}
+input::placeholder,textarea::placeholder{color:#7C8DA6}
+.qitem,.msg,.guide-box details,body.back-office .qitem,body.back-office .msg{background:rgba(30,41,59,.82);border:1px solid rgba(148,163,184,.16);color:#E5EDF7;border-radius:8px}
+.msg{padding:7px 9px;font-size:12.5px}.msg.me{background:#263449;border-left:3px solid #64748B;color:#F1F5F9}
+.card{padding:10px;margin-bottom:8px;border-radius:10px}
+body.show-mode main{grid-template-columns:232px minmax(340px,1fr) 332px;gap:8px;padding:8px}
+#headerActions{gap:6px}#headerActions button,#modeBar button{min-height:30px;padding:5px 9px;font-size:12px}
+#cardSongQueue h2{display:inline-block;margin-top:5px}
+#addSongTop{float:right;width:auto;min-height:30px;padding:5px 10px;font-size:12px;margin:0 0 8px}
+#cardSongQueue .who{clear:both;font-size:11px;margin-top:5px}
+body.show-mode .big{font-size:14px;font-weight:600}
+.front-queue-btns{gap:6px;margin-top:7px}.front-queue-btns button{flex:1;min-height:30px;padding:5px 8px;font-size:12px}
+body.show-mode .tier{border-color:rgba(148,163,184,.32);color:#CBD5E1}
+#cardChat .row:first-child{align-items:center}
+#aiBadge{border-color:rgba(148,163,184,.28);color:#94A3B8;padding:2px 8px}
+#chat{gap:6px;margin-bottom:7px}
+.chat-input-row{gap:6px;align-items:stretch}
+.chat-input-row textarea{height:36px;min-height:36px;padding:8px 9px;resize:none}
+#emojiChatBtn{width:36px;min-height:36px;padding:0;font-size:16px}
+#send{flex:0 0 64px;width:64px;min-height:36px;padding:5px 10px;font-size:12px}
+#avenueBar,#audienceBar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#avenueBar button,#audienceBar button{min-height:32px;padding:5px 4px;font-size:12px}
+#liveSetup .who{font-size:12px;color:#CBD5E1;margin-bottom:5px}
+.feed-head{margin-bottom:7px}.feed-controls{gap:6px;margin-top:7px}.feed-controls button{min-height:30px;padding:5px 9px;font-size:12px}
+#feedStage{border-color:rgba(148,163,184,.24);border-radius:9px}
+#feedPlaceholder .feed-face{font-size:27px}#feedPlaceholder b{font-size:13px}
+.feed-badge{border-color:rgba(148,163,184,.45);color:#E5EDF7}.feed-lower{border-left-color:#64748B}.feed-guest{border-color:rgba(148,163,184,.65)}
+body:not(.show-mode) #tabs{background:rgba(17,24,39,.98)!important;border-left-color:rgba(148,163,184,.2)}
+body:not(.show-mode) main{background:rgba(11,17,32,.96)!important;border-left-color:rgba(148,163,184,.2)}
+.guide-box,#whisperPanel,#thanksMenu .box{background:rgba(17,24,39,.98)!important;color:#E5EDF7;border-color:rgba(148,163,184,.22)}
+.bd-box{background:rgba(15,23,42,.9);border-color:rgba(148,163,184,.22)}
+::-webkit-scrollbar-thumb{background:#334155}
+@media(max-width:1100px){body.show-mode main{grid-template-columns:224px minmax(0,1fr)}body.show-mode #cardChat{grid-column:1/span 2;grid-row:2}}
+@media(max-width:800px){body.show-mode main{grid-template-columns:1fr}body.show-mode #cardChat{grid-column:1;grid-row:3}header{flex-wrap:wrap}}
+</style>
 </head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -544,6 +600,15 @@ body.show-mode #cardChat{grid-column:3;grid-row:1}
 <label style="display:block;margin-top:8px">🖼️ Your background picture</label>
 <input type="file" id="ownBackground" accept="image/*">
 <small id="ownStuffStatus"></small></div>
+
+<div class="card" data-tabs="settings" id="liveSetup"><h2>Live Setup</h2>
+<div class="who">What kind of live are you running?</div>
+<div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
+<small id="avenueHint"></small>
+<div class="who" style="margin-top:10px">Who are you reaching?</div>
+<div class="row" id="audienceBar" role="group" aria-label="Choose who you are reaching"><button data-audience="buyers">🛒 Buyers</button><button data-audience="musicians">🎤 Musicians</button><button data-audience="followers">❤️ Followers</button></div>
+<small id="audienceHint"></small>
+<p><small>Choose once here in Settings. The front screen stays clean for your show.</small></p></div>
 
 <div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
@@ -636,12 +701,6 @@ body.show-mode #cardChat{grid-column:3;grid-row:1}
 <small id="feedMsg"></small>
 </div>
 <div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
-<div class="who">What kind of live are you running?</div>
-<div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
-<small id="avenueHint"></small>
-<div class="who">Who are you reaching?</div>
-<div class="row" id="audienceBar" role="group" aria-label="Choose who you are reaching"><button data-audience="buyers">🛒 Buyers</button><button data-audience="musicians">🎤 Musicians</button><button data-audience="followers">❤️ Followers</button></div>
-<small id="audienceHint"></small>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
 <div class="emoji-bar" id="emojiChat"></div>
@@ -784,7 +843,7 @@ body.show-mode #cardChat{grid-column:3;grid-row:1}
 <li><b>Music Live:</b> song queue, Now Playing / Up Next, paid skips, Outlaw Jury scores, Top 5, dedications and thank-yous. Best when your crowd is musicians and music fans.</li>
 <li><b>Seller Live:</b> product showcase, honest prices and claims, sizing / shipping / returns answers, and your store link kept in your bio or private chat — never on the LIVE screen. Best when your crowd is buyers.</li>
 <li><b>Creator Live:</b> hooks, captions, clip titles, questions for your crowd, and follow-up posts. Best when your crowd is followers.</li>
-<li>Pick your avenue and audience on the front screen. The assistant changes its job to match, so its help fits the people you are reaching.</li></ul></details>
+<li>Pick your avenue and audience in Settings → Live Setup. The assistant changes its job to match, so its help fits the people you are reaching.</li></ul></details>
 <details><summary>12) EMOJI, YOUR OWN UPLOADS, WHISPER, THANK-YOUS &amp; DROPS</summary><ul>
 <li><b>Smiley faces:</b> tap the 😊 button beside the message box to add emoji to chat, whisper, and thank-you notes.</li>
 <li><b>Upload your own:</b> in Settings you can add your own stickers, pictures, sounds, and backgrounds. Only upload things you own or have permission to use.</li>
@@ -1315,8 +1374,8 @@ function applyBackdrop(save=true){
   document.documentElement.style.setProperty('--gold',accent);
   document.documentElement.style.setProperty('--accent',accent);}
  else{document.body.style.background=''; // permanent neutral Back Office console (CSS body.back-office)
-  document.documentElement.style.setProperty('--gold','#C9A86A');
-  document.documentElement.style.setProperty('--accent','#7E2B2B');}
+  document.documentElement.style.setProperty('--gold','#94A3B8');
+  document.documentElement.style.setProperty('--accent','#475569');}
  paintHubMatch();
  $('backdrop').style.setProperty('--bd-accent',accent);
  $('bdScrim').style.background='linear-gradient(180deg,rgba(18,13,10,'+(scrim*.75)+'),rgba(18,13,10,'+scrim+'))';
