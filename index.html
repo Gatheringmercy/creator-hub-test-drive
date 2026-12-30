@@ -96,6 +96,14 @@ button{padding:7px 10px}input,textarea,select{padding:8px;margin-bottom:6px}
 <label><span class="dot" id="dotLocal"></span>Local Model (Ollama / LM Studio)</label>
 <input id="localUrl" placeholder="http://localhost:11434 or http://localhost:1234/v1">
 <input id="localModel" placeholder="Model name e.g. llama3.2">
+<div id="localHttpsNotice" style="display:none;border:1px solid #c9a227;border-radius:8px;padding:8px;margin:6px 0">
+<b>Local model on this https page:</b> Browsers block https pages from calling localhost. Open the Hub locally (localhost) or use the local proxy.<br>
+<small>Fastest way: download the tiny local proxy, run it, then open <code>http://localhost:8787</code> and set Local Dock URL to <code>http://localhost:8787/ollama</code> (model <code>llama3.2</code>). Keep Ollama running.<br>
+Download: <a href="local-hub-proxy.ps1" download>Windows PowerShell proxy</a> ·
+<a href="local-hub-proxy.py" download>Python proxy</a> ·
+<a href="local-hub-proxy.js" download>Node proxy</a> ·
+<a href="LOCAL-OLLAMA.md" download>Step-by-step (LOCAL-OLLAMA.md)</a><br>
+Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small></div>
 <small id="statusLocal"></small>
 <div class="row"><button class="primary" id="saveLocal">Save Local Dock</button><button id="clearLocal">Disconnect Local</button></div>
 <label><span class="dot" id="dotGeneric"></span>Generic OpenAI-Compatible Dock</label>
@@ -257,7 +265,12 @@ button{padding:7px 10px}input,textarea,select{padding:8px;margin-bottom:6px}
 <li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li>
 <li>Set OLLAMA_ORIGINS=* before starting Ollama (Windows: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama)</li>
 <li>Keep Ollama running. Hub Local Dock: URL <code>http://localhost:11434</code><button class="copy" data-copy="http://localhost:11434">Copy</button> Model <code>llama3.2</code><button class="copy" data-copy="llama3.2">Copy</button></li></ol>
-<p>Works only on the same computer running Ollama.</p></details>
+<p><b>Important:</b> Browsers block https pages from calling localhost, so Local Ollama cannot answer from the live https Hub URL ("Failed to fetch"). Open the Hub locally (localhost) or use the local proxy:</p><ol>
+<li>Download the tiny local proxy: <a href="local-hub-proxy.ps1" download>Windows PowerShell</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>LOCAL-OLLAMA.md steps</a></li>
+<li>Windows: <code>powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1</code><button class="copy" data-copy="powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1">Copy</button> &nbsp;or&nbsp; <code>python local-hub-proxy.py</code><button class="copy" data-copy="python local-hub-proxy.py">Copy</button></li>
+<li>Open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> in your browser — that is the same Hub, running locally.</li>
+<li>Local Dock URL <code>http://localhost:8787/ollama</code><button class="copy" data-copy="http://localhost:8787/ollama">Copy</button> Model <code>llama3.2</code>, Save once, Talk to = Local Model.</li></ol>
+<p>Works only on the same computer running Ollama. Keys saved on the https Hub do not carry to localhost — paste each key once there too.</p></details>
 <details><summary>4) LM STUDIO — Alternative Local AI</summary><ol>
 <li>Download from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> and install</li>
 <li>Download a model inside LM Studio</li>
@@ -344,8 +357,13 @@ function dockStatus(){
  $('statusGeneric').textContent=gb?('✓ Generic Dock saved on this device: '+gb+(gm?' · '+gm:'')+(gk?' · key '+maskKey(gk):'')):'Not saved yet.';
  $('key').placeholder=g?'Gemini key saved — paste a new one only to replace it':'Paste your Gemini API key once';
  $('dsKey').placeholder=d?'DeepSeek key saved — paste a new one only to replace it':'Paste your DeepSeek API key once';
+ paintLocalNotice();
  $('genKey').placeholder=gk?'Generic key saved — paste a new one only to replace it':'API Key (paste once)';
 }
+function localHttpsBlocked(url){return location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(url||'')}
+function paintLocalNotice(){const el=$('localHttpsNotice');if(!el)return;
+ const url=($('localUrl').value||localStorage.getItem('hub.localUrl')||'http://localhost:11434').trim();
+ el.style.display=localHttpsBlocked(url)?'':'none'}
 function dots(){dockStatus()}
 function saveDock(fields,label){
  let changed=false;
@@ -368,6 +386,7 @@ $('clearGen').onclick=()=>{$('genBase').value='';$('genModel').value='';disconne
 $('localUrl').value=localStorage.getItem('hub.localUrl')||'http://localhost:11434';
 $('localModel').value=localStorage.getItem('hub.localModel')||'llama3.2';
 $('genBase').value=localStorage.getItem('hub.genBase')||'';$('genModel').value=localStorage.getItem('hub.genModel')||'';
+$('localUrl').addEventListener('input',paintLocalNotice);
 dockStatus();
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:''});
@@ -404,14 +423,20 @@ async function callAI(which,text){
   const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
    body:JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:prompt}]})});
   const j=await r.json();return j.choices?.[0]?.message?.content||('DeepSeek error: '+(j.error?.message||r.status));}
- if(which==='local'){const base=(localStorage.getItem('hub.localUrl')||'').replace(/\/$/,'');const model=localStorage.getItem('hub.localModel')||'llama3.2';
-  if(!base)return 'Local: no URL docked yet.';
-  if(base.endsWith('/v1')){const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model,messages:[{role:'user',content:prompt}]})});const j=await r.json();
-   return j.choices?.[0]?.message?.content||('Local error: '+r.status);}
-  const r=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({model,stream:false,messages:[{role:'user',content:prompt}]})});const j=await r.json();
-  return j.message?.content||('Local error: '+r.status);}
+ if(which==='local'){const base=(localStorage.getItem('hub.localUrl')||'').trim().replace(/\/$/,'');const model=localStorage.getItem('hub.localModel')||'llama3.2';
+  if(!base)return 'Local Model: no URL docked yet. Save a Local Dock URL first. (Gemini was NOT used.)';
+  if(localHttpsBlocked(base))return 'Local Model failed: Failed to fetch — browsers block https pages from calling '+base+' (mixed content / private-network block). This page is https, your model is http://localhost, so the browser stops the call before it reaches Ollama. Gemini was NOT used. Fix: run the local proxy (Settings / Guide download), open http://localhost:8787, set Local Dock URL to http://localhost:8787/ollama, keep Ollama running with OLLAMA_ORIGINS=*.';
+  try{
+   const isV1=base.endsWith('/v1');
+   const r=await fetch(base+(isV1?'/chat/completions':'/api/chat'),{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(isV1?{model,messages:[{role:'user',content:prompt}]}:{model,stream:false,messages:[{role:'user',content:prompt}]})});
+   const j=await r.json().catch(()=>({}));
+   const txt=isV1?j.choices?.[0]?.message?.content:j.message?.content;
+   if(txt)return txt;
+   return 'Local Model error ('+base+', HTTP '+r.status+'): '+(j.error?.message||j.error||'empty reply — is the model name right? Try: ollama pull '+model)+' (Gemini was NOT used.)';
+  }catch(e){
+   return 'Local Model failed: '+e.message+' — could not reach '+base+'. Exact checks: 1) Ollama is running (ollama serve / app open), 2) model pulled (ollama pull '+model+'), 3) OLLAMA_ORIGINS=* set before starting Ollama, 4) on the https Hub use the local proxy at http://localhost:8787 instead. Gemini was NOT used.';
+  }}
  const base=(localStorage.getItem('hub.genBase')||'').replace(/\/$/,''),key=localStorage.getItem('hub.genKey'),model=localStorage.getItem('hub.genModel');
  if(!base||!model)return 'Generic: dock Base URL + Model first.';
  const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',...(key?{'Authorization':'Bearer '+key}:{})},
