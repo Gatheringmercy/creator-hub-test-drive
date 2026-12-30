@@ -297,7 +297,7 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 // Live API layer (Vercel + Supabase). Local state below is the offline fallback.
 const API_BASE=(location.hostname.endsWith('vercel.app')||location.hostname==='localhost')?'':'https://creator-hub-test-drive.vercel.app';
 let live={ok:false,now:null,up:[],cohost:[],top5:[],votes:[]};
-async function api(path,opts={}){const r=await fetch(API_BASE+path,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});
+async function api(path,opts={}){const r=await fetch(API_BASE+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
  const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||('API '+r.status));return d}
 const apiTier=t=>t==='boost'?'bandit_boost':t;
 const localTier=t=>t==='bandit_boost'?'boost':t;
@@ -496,8 +496,7 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
  if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');playSfx('whoosh')}
  $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
 function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
-async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(!token)throw new Error('host token needed');
- localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:{'x-host-token':token},body:JSON.stringify({id,status})})}
+async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(token)localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:token?{'x-host-token':token}:{},body:JSON.stringify({id,status})})}
 $('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now)await hostPatch(live.now.id,'played');await hostPatch(live.up[0].id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+live.now.artist_name);return}catch(e){showAlert('Live Play Next needs the host token below.',false);return}}
  const s=sortedSongs();if(!s.length)return;songs.now=s[0];
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
@@ -657,13 +656,13 @@ async function openWhisper(name,code){
  $('whisperActions').innerHTML=personBtns(name,code);
  $('whisperPanel').classList.add('open');$('whisperMsgs').innerHTML='<small>Opening private chat…</small>';
  try{const d=await socialPost({action:'host_open',name,submission_code:code||null});social._panelMsgs=d.messages||[]}
- catch(e){social._panelMsgs=LS.get('hub2.whisper.'+name.toLowerCase(),[]);if(/SCHEMA/.test(e.message))addMsg('AI Crew','Live whisper tables not set up yet — run supabase/schema.sql once in Supabase. Local whisper shown.')}
+ catch(e){social._panelMsgs=[];$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+'</small>';addMsg('AI Crew','⚠️ Whisper did not save: '+e.message)}
  renderSocial();$('whisperInput').focus();
 }
 $('whisperClose').onclick=()=>{$('whisperPanel').classList.remove('open');whisperWith=null};
 $('whisperSend').onclick=async()=>{if(!whisperWith)return;const body=$('whisperInput').value.trim();if(!body)return;$('whisperInput').value='';
  try{const d=await socialPost({action:'host_send',name:whisperWith.name,submission_code:whisperWith.code||null,body});social._panelMsgs=d.messages||[]}
- catch(e){const k='hub2.whisper.'+whisperWith.name.toLowerCase();const arr=LS.get(k,[]);arr.push({sender:'host',body});LS.set(k,arr);social._panelMsgs=arr}
+ catch(e){$('whisperInput').value=body;addMsg('AI Crew','⚠️ Whisper did not save: '+e.message);$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+' — your text is back in the box, try Send again.</small>';return}
  renderSocial()};
 $('whisperInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('whisperSend').click()}});
 async function blockPerson(name,code,action){
@@ -673,7 +672,7 @@ async function blockPerson(name,code,action){
  songs.list=songs.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.songs',songs);
  q.list=q.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());if(q.chair.toLowerCase()===name.toLowerCase())q.chair='';LS.set('hub2.cohost',q);
  if(whisperWith&&whisperWith.name===name)$('whisperClose').click();
- try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){}
+ try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){addMsg('AI Crew','⚠️ '+(action==='mute'?'Mute':'Block')+' did not save live: '+e.message)}
  showAlert(name+(action==='mute'?' muted.':' blocked.'),false);await pollLive();
 }
 document.addEventListener('click',async e=>{
@@ -683,9 +682,9 @@ document.addEventListener('click',async e=>{
  else if(act==='thanks'){thanksFor={name,code};$('thanksTitle').textContent='Send Thanks to '+name;$('thanksMenu').classList.add('open')}
  else if(act==='mute'||act==='block'||act==='report_ban')blockPerson(name,code,act);
  else if(act==='accept')openWhisper(name,code);
- else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){}await pollLive()}
+ else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){addMsg('AI Crew','⚠️ Decline did not save: '+err.message)}await pollLive()}
  else if(act==='unblock'){localBlocked=localBlocked.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.blocked',localBlocked);
-  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){}await pollLive()}
+  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){addMsg('AI Crew','⚠️ Unblock did not save: '+err.message)}await pollLive()}
 });
 $('thanksClose').onclick=()=>$('thanksMenu').classList.remove('open');
 document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
@@ -694,11 +693,11 @@ document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
  $('thanksMenu').classList.remove('open');$('thanksNote').value='';
  LS.set('hub2.thanks',{name:thanksFor.name,label,note,t:Date.now()});
  try{await socialPost({action:'thanks',name:thanksFor.name,kind,note})}
- catch(e){addPoints(thanksFor.name,1,'Host thanks — '+label)}
+ catch(e){addMsg('AI Crew','⚠️ Thanks did not save live: '+e.message)}
  showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);playSfx('chime');await pollLive();
 });
 $('sideChatMode').onchange=async()=>{social.mode=$('sideChatMode').value;LS.set('hub2.sideChatMode',social.mode);
- try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){}
+ try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){addMsg('AI Crew','⚠️ Side-chat mode did not save: '+e.message)}
  addMsg('AI Crew','Side-chat mode: '+$('sideChatMode').selectedOptions[0].textContent)};
 // viewer tracking / reply
 $('myName').value=localStorage.getItem('hub2.myName')||'';$('myCode').value=localStorage.getItem('hub2.myCode')||'';

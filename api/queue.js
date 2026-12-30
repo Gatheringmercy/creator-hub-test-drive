@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true, now_playing: now, up_next: sortQueue(visibleSongs.filter(s => s.status === 'up_next')), cohost: visibleCohost, top5: visibleTop5, votes, thanks, side_chat_mode: sideChatMode });
     }
     if (req.method === 'POST') {
-      const b = req.body || {};
+      let b = req.body || {}; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
       if (await isBlocked(session, b.name || b.artist_name || b.voter_name, b.submission_code)) return json(res, 403, { ok: false, error: 'BLOCKED', message: BLOCKED_MSG });
       if (b.type === 'cohost') {
         const rows = await sb('cohost_queue', { method: 'POST', body: JSON.stringify({ session_slug: session, name: String(b.name || '').slice(0, 80), role: ['cohost','guest','on_mic','waiting'].includes(b.role) ? b.role : 'waiting', status: b.role === 'on_mic' ? 'on_mic' : 'waiting' }) });
@@ -51,8 +51,8 @@ module.exports = async (req, res) => {
       return json(res, 201, { ok: true, entry: rows[0], submission_code, next: tier === 'free' ? 'queued' : 'pay via /api/checkout; webhook confirms and auto-bumps' });
     }
     if (req.method === 'PATCH') { // host only
-      if (!process.env.HOST_ADMIN_TOKEN || req.headers['x-host-token'] !== process.env.HOST_ADMIN_TOKEN) return json(res, 401, { ok: false, error: 'HOST_TOKEN_REQUIRED' });
-      const b = req.body || {};
+      if (process.env.REQUIRE_HOST_TOKEN === '1' && (!process.env.HOST_ADMIN_TOKEN || req.headers['x-host-token'] !== process.env.HOST_ADMIN_TOKEN)) return json(res, 401, { ok: false, error: 'HOST_TOKEN_REQUIRED' });
+      let b = req.body || {}; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
       const rows = await sb(`song_queue?id=eq.${encodeURIComponent(b.id)}`, { method: 'PATCH', body: JSON.stringify({ status: b.status, updated_at: new Date().toISOString() }) });
       return json(res, 200, { ok: true, entry: rows[0] });
     }

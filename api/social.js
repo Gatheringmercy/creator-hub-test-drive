@@ -11,8 +11,7 @@ function hostOk(req) {
   // set REQUIRE_HOST_TOKEN=1 in Vercel to enforce HOST_ADMIN_TOKEN.
   const token = req.headers['x-host-token'];
   if (process.env.REQUIRE_HOST_TOKEN === '1') return Boolean(process.env.HOST_ADMIN_TOKEN && token === process.env.HOST_ADMIN_TOKEN);
-  if (token && process.env.HOST_ADMIN_TOKEN && token !== process.env.HOST_ADMIN_TOKEN) return false;
-  return true;
+  return true; // empty or stale token never blocks the host in test-drive
 }
 async function audit(session, action, name, detail) {
   try { await sb('audit_log', { method: 'POST', body: JSON.stringify({ session_slug: session, action, viewer_name: clean(name, 80), detail: clean(detail, 300) }) }); } catch (e) {}
@@ -86,7 +85,7 @@ module.exports = async (req, res) => {
       }
     }
     if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'METHOD_NOT_ALLOWED' });
-    const b = req.body || {};
+    let b = req.body || {}; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
     const action = b.action;
     const name = clean(b.name, 80);
     const code = clean(b.submission_code, 40) || null;
