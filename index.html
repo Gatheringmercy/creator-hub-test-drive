@@ -476,6 +476,42 @@ body:not(.show-mode) main{background:rgba(15,19,25,.92)!important;border-left-co
 #drawerScrim{background:rgba(5,8,12,.45)}
 @media(max-width:800px){body.show-mode main{grid-template-columns:1fr}}
 </style>
+
+<style>
+/* Live Feed Preview — back office camera panel: backdrop overlay + guest boxes + queue. Professional, less busy. */
+body.show-mode main{grid-template-columns:238px minmax(0,1fr) 318px}
+body.show-mode #cardSongQueue{grid-column:1;grid-row:1}
+body.show-mode #cardFeedPreview{grid-column:2;grid-row:1;margin:0;overflow:auto}
+body.show-mode #cardChat{grid-column:3;grid-row:1}
+#cardFeedPreview h2{font-size:11px;letter-spacing:.14em;color:#C2A15C;margin:0}
+.feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#feedStatus{font-size:11px;color:#94A3B8;border:1px solid rgba(148,163,184,.25);border-radius:999px;padding:2px 9px;white-space:nowrap}
+#feedStatus.on{color:#8FCB9B;border-color:rgba(143,203,155,.45)}
+#feedStage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0B0F14;border:1px solid rgba(148,163,184,.22)}
+#feedBg{position:absolute;inset:0;background-size:cover;background-position:center}
+#feedScrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.18),transparent 38%,transparent 58%,rgba(5,8,12,.55));pointer-events:none}
+#feedVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}
+#feedStage.cam-on #feedVideo{display:block}
+#feedPlaceholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:18px;color:#E8EDF3}
+#feedPlaceholder .feed-face{font-size:34px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#feedPlaceholder b{font-size:14px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#feedPlaceholder small{color:#CBD5E1;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#feedStage.cam-on #feedPlaceholder{display:none}
+.feed-badge{position:absolute;top:9px;left:9px;z-index:3;background:rgba(8,11,16,.72);color:#F3E7CF;border:1px solid rgba(194,161,92,.5);border-radius:999px;padding:2px 9px;font-size:10.5px;letter-spacing:.12em}
+.feed-show{position:absolute;top:9px;right:9px;z-index:3;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(8,11,16,.55);color:#E8EDF3;border-radius:999px;padding:2px 9px;font-size:11px}
+#feedGuests{position:absolute;left:9px;right:9px;bottom:52px;z-index:3;display:flex;gap:6px;justify-content:flex-end;pointer-events:none}
+.feed-guest{width:64px;aspect-ratio:4/3;border-radius:7px;overflow:hidden;position:relative;border:1.5px solid rgba(194,161,92,.75);background-size:cover;background-position:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.feed-guest::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 32%,rgba(0,0,0,.42) 100%)}
+.feed-guest span{position:absolute;left:0;right:0;bottom:0;z-index:1;background:rgba(0,0,0,.72);color:#fff;font-size:9.5px;font-weight:600;text-align:center;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-guest i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;z-index:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+.feed-lower{position:absolute;left:9px;right:9px;bottom:9px;z-index:3;background:rgba(8,11,16,.74);border-left:3px solid #C2A15C;border-radius:6px;padding:5px 9px;color:#E8EDF3;backdrop-filter:blur(6px)}
+.feed-lower .fl-now{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-lower .fl-next{font-size:11px;color:#B6C2D2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-controls{display:flex;gap:7px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.feed-controls small{flex:1;min-width:180px}
+@media(max-width:1100px){body.show-mode main{grid-template-columns:230px minmax(0,1fr)}body.show-mode #cardChat{grid-column:1/span 2;grid-row:2}}
+@media(max-width:800px){body.show-mode main{grid-template-columns:1fr;grid-template-rows:auto auto auto}body.show-mode #cardSongQueue{grid-column:1;grid-row:1}body.show-mode #cardFeedPreview{grid-column:1;grid-row:2}body.show-mode #cardChat{grid-column:1;grid-row:3}}
+</style>
 </head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -584,6 +620,21 @@ body:not(.show-mode) main{background:rgba(15,19,25,.92)!important;border-left-co
 </section>
 
 <section>
+
+<div class="card" id="cardFeedPreview" data-tabs="show">
+<div class="feed-head"><h2>📺 Live Feed Preview</h2><span id="feedStatus">● Camera off</span></div>
+<div id="feedStage">
+<div id="feedBg"></div><div id="feedScrim"></div>
+<video id="feedVideo" autoplay muted playsinline></video>
+<div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
+<div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
+<div id="feedGuests"></div>
+<div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
+</div>
+<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
+<small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok.</small></div>
+<small id="feedMsg"></small>
+</div>
 <div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
 <div class="who">What kind of live are you running?</div>
 <div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
@@ -748,7 +799,8 @@ body:not(.show-mode) main{background:rgba(15,19,25,.92)!important;border-left-co
 <li><b>Guest rows:</b> guests appear in neat boxes in rows around you, like Hollywood Squares, each with their name under their box. Add guests in the Co-Host / Guest queue; the first guest takes the chair, the rest fill the boxes.</li>
 <li><b>Selling?</b> Seller sets leave a clear merch/product spot beside you. Put your product there on camera. Prices and buy links stay in your bio or private chat — never on the LIVE screen.</li>
 <li><b>Your own picture:</b> upload your own background and the guest boxes match it too. Only use pictures you own or have permission to use.</li>
-<li><b>Preview first:</b> tap “Preview Guest Stage” in Settings to see the host-and-guests layout before you go live.</li></ol></details>
+<li><b>Preview first:</b> tap “Preview Guest Stage” in Settings to see the host-and-guests layout before you go live.</li>
+<li><b>Live Feed Preview:</b> on the front screen, tap <b>Turn On Camera</b> and tap <b>Allow</b> when your browser asks. You see yourself inside your set, with guest boxes and the queue along the bottom. Camera only, no microphone — the preview stays on your device, nothing is recorded or sent. You still go live in TikTok; the AI helper never talks for you.</li></ol></details>
 <details open><summary>14) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
@@ -1090,11 +1142,12 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
  $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
- $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
+  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';syncFeedQueue();return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
+ syncFeedQueue();
  $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
@@ -1130,6 +1183,31 @@ $('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await ho
  const fp=$('frontPlayNext');if(fp)fp.onclick=()=>$('playNext').click();
  const fs=$('frontSkip');if(fs)fs.onclick=()=>$('skipSong').click();})();
 renderSongs();
+
+// Live Feed Preview: camera only (no microphone), preview stays on this device. No AI voice, nothing recorded or sent.
+function syncFeedQueue(){const n=$('feedNow'),x=$('feedNext'),sh=$('feedShow');if(!n)return;
+ n.textContent='Now Playing — '+($('nowPlaying').textContent||'—');
+ x.textContent='Up Next — '+($('upNextSong').textContent||'—');
+ if(sh)sh.textContent=settings.show||'Outlaw Gospels Live'}
+let feedStream=null;
+function feedSet(on,msg){const st=$('feedStage'),b=$('feedCamBtn'),s=$('feedStatus'),m=$('feedMsg');
+ if(st)st.classList.toggle('cam-on',on);
+ if(b)b.textContent=on?'Turn Off Camera':'Turn On Camera';
+ if(s){s.textContent=on?'● Camera on — preview only':'● Camera off';s.classList.toggle('on',on)}
+ if(m)m.textContent=msg||''}
+async function feedToggle(){
+ if(feedStream){feedStream.getTracks().forEach(t=>t.stop());feedStream=null;$('feedVideo').srcObject=null;feedSet(false,'Camera off.');return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){feedSet(false,'This browser cannot show a camera preview. Open the Hub in Chrome, Edge, or Safari and try again.');return}
+ feedSet(false,'Asking your browser for camera permission…');
+ try{feedStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});
+  $('feedVideo').srcObject=feedStream;await $('feedVideo').play().catch(()=>{});
+  feedStream.getVideoTracks().forEach(t=>t.onended=()=>{feedStream=null;$('feedVideo').srcObject=null;feedSet(false,'Camera stopped.')});
+  feedSet(true,'That is your set, with you in it. Preview only — you still go live in TikTok.')}
+ catch(e){feedStream=null;
+  feedSet(false,e&&e.name==='NotAllowedError'?'Camera permission was not allowed. Tap Turn On Camera and choose Allow — or check the camera icon in your browser address bar.':e&&e.name==='NotFoundError'?'No camera found on this device. Plug one in or use a device with a camera.':'Camera could not start. Close other apps using the camera, then try again.')}}
+$('feedCamBtn').onclick=feedToggle;
+window.addEventListener('beforeunload',()=>{if(feedStream)feedStream.getTracks().forEach(t=>t.stop())});
+syncFeedQueue();
 // cohost queue
 let q=LS.get('hub2.cohost',{chair:'',list:[]});
 function saveQ(){LS.set('hub2.cohost',q);renderQ()}
@@ -1156,7 +1234,8 @@ function renderGuestStage(){
  const box=(name,role,host)=>'<div class="guest-box'+(host?' host-box':'')+(name?'':' empty')+'"><div class="guest-face">'+(host?'🎙️':name?'👤':'＋')+'</div><div class="guest-name">'+esc(name||'Guest seat')+'<small>'+role+'</small></div></div>';
  let html='';
  for(let i=0;i<8;i++){if(i===3)html+=box(settings.show||'Host','Host — center',true);html+=box(names[i]||'',names[i]?(i===0?'In Chair':'Guest'):'Waiting for guest',false)}
- stage.innerHTML=html;}
+ stage.innerHTML=html;
+ const fg=$('feedGuests');if(fg){const shown=names.slice(0,4);fg.innerHTML=shown.map((n,i)=>'<div class="feed-guest" style="background:var(--guest-bg)"><i>👤</i><span>'+esc(n)+'</span></div>').join('')}}
 renderQ();renderGuestStage();
 // jury voting
 let votes=LS.get('hub2.votes',[]);window.__localVotes=votes;
@@ -1222,6 +1301,8 @@ function applyBackdrop(save=true){
   hubBg=img?'url('+img+') center/cover fixed':'#F3EDE3';accent=bdState.accent||'#A9825A';}
  else{hubBg=THEMES[bdState.theme||0][1];accent=THEME_ACCENTS[bdState.theme||0]||'#A9825A';scrim=.42}
  bg.style.background=hubBg;
+ const fb=$('feedBg');if(fb){fb.style.background=hubBg;fb.style.backgroundSize='cover';fb.style.backgroundPosition='center'}
+ const fs=$('feedStage');if(fs)fs.style.setProperty('--guest-bg',hubBg);
  // Matching guest set: same background behind every guest box (theme, auto-theme, or upload)
  $('backdrop').style.setProperty('--guest-bg',hubBg);
  const kind=bdState.type==='theme'?(THEMES[bdState.theme||0][2]||'Any Live'):bdState.type==='upload'?'Your Own Background':'Auto-Theme';
