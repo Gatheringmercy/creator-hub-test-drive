@@ -350,6 +350,33 @@ code{background:#EFE6D8;color:#3E342A}
 #audienceBar button{flex:1;padding:7px 4px;font-size:12.5px}#audienceBar button.on{outline:2px solid #A9825A;font-weight:600}
 .msg img.sticker{max-width:120px;max-height:120px;display:block}
 #stickerList img{width:52px;height:52px;object-fit:contain;margin:3px}
+</style><style>
+/* Middle warm tan — between heavy dark and too-light cream */
+:root,body[data-skin]{--bg:#D9C6AC;--panel:#E9DCC6;--panel2:#DFCDB2;--line:rgba(122,92,62,.35);--text:#3A2E22;--muted:#6E5B47;--accent:#8C4A42;--gold:#96703F}
+body{background:#D9C6AC;color:#3A2E22}
+header,.card{background:#E9DCC6;border-color:rgba(122,92,62,.35)}
+header{box-shadow:0 1px 6px rgba(90,66,40,.15)}
+.qitem,.msg,.guide-box details,button{background:#E2D2B8;border-color:rgba(122,92,62,.35);color:#3A2E22}
+button:hover{border-color:rgba(150,112,63,.7);background:#D8C3A2}
+input,textarea,select{background:#F4EBDA;border-color:rgba(122,92,62,.4);color:#3A2E22}
+input::placeholder,textarea::placeholder{color:#8A755C}
+h1,h2,#connStatus,#timerHead,.step{color:#7A5A30}
+h1::after{color:#8C4A42}
+.label,small,.who,.off-tag,label{color:#6E5B47}
+#send,button.primary,#tabs button.on{background:#8C4A42;border-color:#8C4A42;color:#FFF6E8}
+button.gold{background:transparent;border-color:rgba(150,112,63,.65);color:#7A5A30}
+button.on{outline-color:#96703F}
+.msg.me{background:#DCC7A6;border-left:3px solid #8C4A42;color:#3A2E22}
+body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{color:#7A5A30}
+body.show-mode .tier{border-color:rgba(122,92,62,.45);color:#7A5A30}
+#timerHead{border-color:rgba(122,92,62,.45)}
+#aiBadge{border-color:rgba(122,92,62,.45);color:#6E5B47}
+#aiBadge.on{color:#3F6B45}
+body:not(.show-mode) #tabs{background:#E9DCC6;border-left-color:rgba(122,92,62,.35)}
+body:not(.show-mode) main{background:#D9C6AC;border-left-color:rgba(122,92,62,.35)}
+#drawerScrim{background:rgba(74,56,38,.35)}
+details.mod summary{border-color:rgba(122,92,62,.4)}
+.guide-box{background:#E9DCC6;color:#3A2E22}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -386,7 +413,7 @@ code{background:#EFE6D8;color:#3E342A}
 <div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
 <div class="step">Step 1: Choose an AI</div>
-<select id="aiChoice"><option value="gemini" selected>Gemini (Cloud — easiest)</option><option value="deepseek">DeepSeek (Cloud)</option><option value="openrouter">OpenRouter (Cloud)</option><option value="groq">Groq (Cloud)</option><option value="local">Local AI (on this computer)</option></select>
+<select id="aiChoice"><option value="gemini" selected>Gemini (Cloud — easiest)</option><option value="deepseek">DeepSeek (Cloud)</option><option value="openrouter">OpenRouter (Cloud)</option><option value="groq">Groq (Cloud)</option><option value="mistral">Mistral (Cloud)</option><option value="xai">xAI / Grok (Cloud)</option><option value="generic">Any Other AI (compatible)</option><option value="local">Local Ollama (on this computer)</option><option value="lmstudio">LM Studio (on this computer)</option></select>
 <div class="step">Step 2: Paste your key</div>
 <div data-ai-panel="gemini">
 <label><span class="dot" id="dotGemini"></span>Gemini — Your AI Key (paste here)</label>
@@ -581,54 +608,35 @@ code{background:#EFE6D8;color:#3E342A}
 <div id="guideModal" role="dialog" aria-label="How to Connect Your AIs"><div class="guide-box">
 <div class="row"><h1 style="flex:3">How to Connect Your AIs</h1><button id="guideClose">Close</button></div>
 <p>Simple steps inside the app. No leaving the room, no coding.</p>
-<details open><summary>1) GEMINI (Google) — Easiest Cloud AI</summary><ol>
-<li>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a></li>
-<li>Sign in with a Google account</li><li>Click "Create key" and copy it</li>
-<li>In the Hub, choose Gemini, paste it under Your AI Key, click Connect, then Test — <b>once only</b></li></ol>
-<p>Free tier available. The key is saved on your device, so next time you open the Hub it is already connected. You do not paste it every time.</p></details>
-<details><summary>2) DEEPSEEK — Cloud AI</summary><ol>
-<li>Go to <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a></li>
-<li>Create an account and add a small balance if needed</li>
-<li>Create a key, paste it under Your AI Key in the Hub, click Connect, then Test — <b>once only</b>. It stays saved on your device.</li></ol></details>
-<details><summary>3) LOCAL AI HELPER (1-CLICK)</summary><p>In the Hub choose Local AI, click Download 1-Click Helper, open it, then tap Test.</p><details class="adv"><summary>Advanced</summary><ol>
-<li>Download and install Ollama from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a></li>
-<li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li>
-<li>Set OLLAMA_ORIGINS=* before starting Ollama (Windows: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama)</li>
-<li>Keep Ollama running. AI Provider Link: <code>http://localhost:11434</code><button class="copy" data-copy="http://localhost:11434">Copy</button> Model <code>llama3.2</code><button class="copy" data-copy="llama3.2">Copy</button></li></ol>
-<p><b>Important:</b> Local AI shows Offline until the helper is running on this computer:</p><ol>
-<li>Download the helper: <a href="local-hub-proxy.ps1" download>Windows PowerShell</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>LOCAL-OLLAMA.md steps</a></li>
-<li>Windows: <code>powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1</code><button class="copy" data-copy="powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1">Copy</button> &nbsp;or&nbsp; <code>python local-hub-proxy.py</code><button class="copy" data-copy="python local-hub-proxy.py">Copy</button></li>
-<li>Open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> in your browser — that is the same Hub, running locally.</li>
-<li>AI Provider Link <code>http://localhost:8787/ollama</code><button class="copy" data-copy="http://localhost:8787/ollama">Copy</button> Model <code>llama3.2</code>, Connect once — Local AI then answers in the shared Crew Room with the rest.</li></ol>
-<p>Works only on the same computer running Ollama. Keys saved on the live Hub do not carry over — paste each key once there too.</p></details></details>
-<details><summary>4) LM STUDIO — Alternative Local AI</summary><ol>
-<li>Download from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> and install</li>
-<li>Download a model inside LM Studio</li>
-<li>Local Server tab → Start Server (port 1234)</li>
-<li>AI Provider Link <code>http://localhost:1234/v1</code><button class="copy" data-copy="http://localhost:1234/v1">Copy</button> + model name shown in LM Studio</li></ol></details>
-<details><summary>5) OPENROUTER / GROQ / ANY OTHER AI</summary><ul>
-<li>Choose OpenRouter or Groq in Step 1 — the Hub fills in the rest. Paste your key, click Connect, then Test.</li>
-<li>Buyers may connect their own OpenAI model if they choose; the Hub never requires or pushes OpenAI.</li>
-<li>AI Provider Link and model name live under the small Advanced link — <b>once only</b>, saved on your device.</li></ul></details>
-<details open><summary>6) TIKTOK RULES — KEEP YOUR LIVE SAFE</summary><ul>
+<p><b>Every AI you can connect:</b> Gemini, DeepSeek, OpenRouter, Groq, Mistral, xAI / Grok, Local Ollama, LM Studio, and any other compatible AI. Connect one, or connect several — they all share the same room and all answer. <b>Same 3 steps every time:</b> Step 1 choose the AI, Step 2 paste your key once (it stays saved on this device), Step 3 click Test and look for green ● Connected. Tech details stay hidden under the small Advanced link.</p>
+<details open><summary>1) GEMINI (Google) — Easiest Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>Gemini</b>.</li><li>Step 2: Get your key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> (sign in with Google, click Create key, copy it), paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><p>Free tier available. Next time you open the Hub it is already connected.</p></details>
+<details><summary>2) DEEPSEEK — Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>DeepSeek</b>.</li><li>Step 2: Get your key at <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a> (create account, add a small balance if needed, create a key), paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
+<details><summary>3) OPENROUTER — Cloud AI (many models, one key)</summary><ol><li>Step 1: In the Hub choose <b>OpenRouter</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
+<details><summary>4) GROQ — Cloud AI (fast)</summary><ol><li>Step 1: In the Hub choose <b>Groq</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
+<details><summary>5) MISTRAL — Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>Mistral</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">console.mistral.ai/api-keys</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
+<details><summary>6) xAI / GROK — Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>xAI / Grok</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
+<details><summary>7) LOCAL OLLAMA — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>Local Ollama</b>.</li><li>Step 2: Install Ollama from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>, download a model inside it, then in the Hub click <b>Download 1-Click Helper</b> and open it. No key to paste.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><details class="adv"><summary>Advanced</summary><ol><li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li><li>Windows once: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama, and keep it running.</li><li>Helper: <a href="local-hub-proxy.ps1" download>Windows</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>Step-by-step</a>. If the live Hub still shows Local Offline, open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> — same Hub, running locally. AI Provider Link <code>http://localhost:8787/ollama</code>, model <code>llama3.2</code>.</li></ol><p>Works only on the same computer running Ollama. Keys saved on the live Hub do not carry over — paste each key once there too.</p></details></details>
+<details><summary>8) LM STUDIO — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>LM Studio</b>.</li><li>Step 2: Install LM Studio from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a>, download a model inside it, open Local Server and click Start Server. No key to paste — under Advanced, type the model name LM Studio shows, click Connect once.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><details class="adv"><summary>Advanced</summary><p>AI Provider Link <code>http://localhost:1234/v1</code><button class="copy" data-copy="http://localhost:1234/v1">Copy</button> + the model name shown in LM Studio. Works only on the same computer. If the live Hub shows Offline, open the Hub locally with the 1-Click Helper.</p></details></details>
+<details><summary>9) ANY OTHER COMPATIBLE AI</summary><ol><li>Step 1: In the Hub choose <b>Any Other AI</b>.</li><li>Step 2: Paste your key under Your AI Key, then under the small Advanced link paste the AI Provider Link and model name your provider gave you, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><p>Works with any OpenAI-compatible provider. Buyers may connect their own OpenAI model if they choose; the Hub never requires or pushes OpenAI.</p></details>
+<details open><summary>10) TIKTOK RULES — KEEP YOUR LIVE SAFE</summary><ul>
 <li><b>No QR codes, no “scan to pay”, no Stripe / Square / Cash App links, and no “DM to buy” on the Backdrop or LIVE screen.</b> Keep payment and song-submission links off-stream only: your bio, private chat, or Settings.</li>
 <li>The AI is a helper only. It never talks for you — no auto-playing AI host voice and no pre-recorded radio narration replacing your live voice. You are the host.</li>
 <li>The Backdrop is an overlay next to your live camera, co-host, or product video — never a full static screen replacing you. For a long break, use TikTok <b>Pause LIVE</b>.</li>
 <li>Music and sounds: use only original, generated, your own, or royalty-free / CC0 music licensed for livestreams. Never use the TikTok Sounds library on LIVE.</li>
 <li>House Rules stay visible on the Backdrop. Enforce them calmly: warn, mute, then block if needed.</li></ul></details>
-<details><summary>7) PICK YOUR KIND OF LIVE + WHO YOU ARE TALKING TO</summary><ul>
+<details><summary>11) PICK YOUR KIND OF LIVE + WHO YOU ARE TALKING TO</summary><ul>
 <li><b>Music Live:</b> song queue, Now Playing / Up Next, paid skips, Outlaw Jury scores, Top 5, dedications and thank-yous. Best when your crowd is musicians and music fans.</li>
 <li><b>Seller Live:</b> product showcase, honest prices and claims, sizing / shipping / returns answers, and your store link kept in your bio or private chat — never on the LIVE screen. Best when your crowd is buyers.</li>
 <li><b>Creator Live:</b> hooks, captions, clip titles, questions for your crowd, and follow-up posts. Best when your crowd is followers.</li>
 <li>Pick your avenue and audience on the front screen. The assistant changes its job to match, so its help fits the people you are reaching.</li></ul></details>
-<details><summary>8) EMOJI, YOUR OWN UPLOADS, WHISPER, THANK-YOUS &amp; DROPS</summary><ul>
+<details><summary>12) EMOJI, YOUR OWN UPLOADS, WHISPER, THANK-YOUS &amp; DROPS</summary><ul>
 <li><b>Smiley faces:</b> tap the 😊 button beside the message box to add emoji to chat, whisper, and thank-you notes.</li>
 <li><b>Upload your own:</b> in Settings you can add your own stickers, pictures, sounds, and backgrounds. Only upload things you own or have permission to use.</li>
 <li><b>Whisper:</b> tap Mod on a person in the queue, then Whisper, to chat privately with someone in your live. You choose in Settings: host starts it (default), anyone can ask, or off.</li>
 <li><b>Send Thanks:</b> tap Mod, then Send Thanks, to send a Velvet Rose, Gold Mic, or Crown Salute with your own note. It shows on the Backdrop and adds +1 to their Top 5 points.</li>
 <li><b>Drops:</b> little gifts like roses and salutes show as a Hub alert on the Backdrop. They are separate from TikTok coins and gifts.</li>
 <li><b>Mute / Block / Report-Ban:</b> also under Mod on each person. Blocking closes their chat, removes them from the queue, and stops new submissions.</li></ul></details>
-<details open><summary>9) HONEST NOTES</summary><ul>
+<details open><summary>13) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -741,8 +749,8 @@ $('localModel').value=localStorage.getItem('hub.localModel')||'llama3.2';
 $('genBase').value=localStorage.getItem('hub.genBase')||'';$('genModel').value=localStorage.getItem('hub.genModel')||'';
 $('localUrl').addEventListener('input',paintLocalNotice);
 dockStatus();
-const AI_PRESETS={openrouter:['OpenRouter','https://openrouter.ai/api/v1','meta-llama/llama-3.3-70b-instruct:free'],groq:['Groq','https://api.groq.com/openai/v1','llama-3.3-70b-versatile']};
-function paintAiChoice(){const v=$('aiChoice').value;const panel=(v==='openrouter'||v==='groq')?'generic':v;
+const AI_PRESETS={openrouter:['OpenRouter','https://openrouter.ai/api/v1','meta-llama/llama-3.3-70b-instruct:free'],groq:['Groq','https://api.groq.com/openai/v1','llama-3.3-70b-versatile'],mistral:['Mistral','https://api.mistral.ai/v1','mistral-small-latest'],xai:['xAI / Grok','https://api.x.ai/v1','grok-4'],generic:['Any Other AI','',''],lmstudio:['LM Studio','http://localhost:1234/v1','']};
+function paintAiChoice(){const v=$('aiChoice').value;const panel=(AI_PRESETS[v])?'generic':v;
  document.querySelectorAll('[data-ai-panel]').forEach(el=>el.style.display=el.dataset.aiPanel===panel?'':'none');
  if(AI_PRESETS[v]){const [name,base,model]=AI_PRESETS[v];$('genName').textContent=name;
   if(localStorage.getItem('hub.genProvider')!==v){$('genBase').value=base;$('genModel').value=model;localStorage.setItem('hub.genProvider',v)}}}
