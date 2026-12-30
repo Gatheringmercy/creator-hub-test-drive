@@ -211,14 +211,41 @@ body.show-mode #roles,body.show-mode #cardChat>small,body.show-mode #clearCrew{d
 body.show-mode #songList{max-height:26vh;overflow:auto}
 body.show-mode .timer{font-size:26px}
 @media(max-width:800px){body.show-mode main{grid-template-columns:1fr;grid-template-rows:auto auto auto}body.show-mode #cardSongQueue{grid-column:1;grid-row:1}body.show-mode #cardTimer{grid-column:1;grid-row:2}body.show-mode #cardChat{grid-column:1;grid-row:3}body.show-mode header{padding-right:10px}}
+
+/* BROADCAST CONSOLE front: slim bar + queue + chat only */
+body.show-mode header{display:flex;align-items:center;gap:10px;padding:5px 10px;min-height:34px}
+body.show-mode header h1{font-size:17px;margin:0;white-space:nowrap}
+#timerHead{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:#C9A86A;border:1px solid rgba(201,168,106,.35);border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+body:not(.show-mode) #timerHead{display:none}
+body.show-mode #headerActions{margin:0 0 0 auto!important;max-width:none}
+body.show-mode #modeBar{position:static;padding:0}
+#modeBar{position:relative;z-index:70}
+body.show-mode main{grid-template-rows:minmax(0,1fr)}
+body.show-mode #cardSongQueue{grid-row:1;overflow:auto}
+body.show-mode #cardChat{grid-row:1}
+body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C9A86A;margin:0 0 6px}
+body.show-mode #roles{display:flex!important;gap:4px;flex-wrap:wrap;margin:0 0 6px}
+body.show-mode #roles button{flex:none;padding:2px 9px;font-size:11px;border-radius:999px}
+body.show-mode #roles button.on{border-color:#C9A86A;color:#C9A86A}
+#crewDots{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+body.show-mode .big{font-size:15px}
+body.show-mode .qitem{padding:6px 8px;margin:5px 0;position:relative;font-size:13px}
+body.show-mode .tier{font-size:10px;padding:1px 6px;border:1px solid rgba(201,168,106,.4);border-radius:999px;color:#C9A86A}
+details.mod{float:right;position:relative}
+details.mod summary{list-style:none;cursor:pointer;font-size:11px;color:var(--muted);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:1px 8px}
+details.mod summary::-webkit-details-marker{display:none}
+details.mod .person-btns{position:absolute;right:0;top:22px;z-index:40;width:170px;background:#14171F;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+details.mod .person-btns button{flex:none;text-align:left}
+.ai-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#2ecc71}
+.ai-dot.off{background:#c0392b}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
-<header><h1>🎙️ Outlaw Gospels Live</h1><span id="connStatus">● Connecting</span>
+<header><h1>🎙️ Outlaw Gospels Live</h1><span id="timerHead" title="Show timer — click to start/pause">00:00</span><span id="connStatus">● Connecting</span>
 <div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b> · © Outlaw Gospels / Mercy — single-host license, no resale or redistribution.</div>
-<div class="row" id="headerActions" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
-<div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="settingsBtn">⚙️ Settings</button></div>
+<div class="row" id="headerActions" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Backdrop</button></div>
+<div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="settingsBtn">⚙️ Settings</button></div></header>
 <div id="showBar"><button class="primary" id="showPlayNext">▶ Play Next</button><button id="showSkip">⏭️ Skip</button><button class="gold" id="showBrb">BRB / Pause Show</button></div>
 <nav id="tabs" aria-label="Settings sections">
 <button data-tab="control">Control Room / Queue</button>
@@ -231,6 +258,7 @@ body.show-mode .timer{font-size:26px}
 <div id="drawerScrim"></div>
 <main>
 <section>
+<div class="card" data-tabs="settings"><h2>AI Crew</h2><small>One shared room: every docked AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button></div>
 <div class="card" data-tabs="settings"><h2>Dock Your AIs</h2><p><b>Paste each key once.</b> It saves on this device and stays saved when you close and reopen the Hub — you do not paste it every time.</p>
 <label><span class="dot" id="dotGemini"></span>Gemini API Key</label>
 <input id="key" type="password" placeholder="Paste your Gemini API key once" autocomplete="off">
@@ -299,17 +327,15 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 </section>
 
 <section>
-<div class="card" id="cardChat" data-tabs="show"><h2>AI Crew Room — Shared</h2>
+<div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center"><h2 style="flex:none">AI Crew</h2><div id="crewDots"></div></div>
 <div class="row" id="roles"></div>
-<small>One shared room: every docked AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small>
-<div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div>
 <div id="chat"></div>
 <textarea id="input" rows="2" placeholder="Message your whole AI crew…"></textarea>
-<div class="row"><button class="primary" id="send">Send to Crew</button><button id="clearCrew">Clear Room History</button></div></div>
+<div class="row"><button class="primary" id="send">Send to Crew</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
-<div class="who">Now Playing — never interrupted</div><div class="big" id="nowPlaying">—</div>
-<div class="who">Up Next (auto: Throne → Bandit Boost → Free FIFO)</div><div id="upNextSong">—</div>
+<div class="who">Now Playing</div><div class="big" id="nowPlaying">—</div>
+<div class="who">Up Next</div><div id="upNextSong">—</div>
 <div id="songList"></div>
 <input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
@@ -361,7 +387,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <div class="row show-hide" style="margin-top:8px"><button data-drop="Outlaw Salute">🤠 Outlaw Salute</button><button data-drop="Bandit Boost">⚡ Bandit Boost</button></div>
 <button class="gold show-hide" data-drop="Take the Throne" style="width:100%;margin-top:8px">👑 Take the Throne / Crown Drop</button></div>
 
-<div class="card" id="cardTimer" data-tabs="show control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
+<div class="card" id="cardTimer" data-tabs="control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
 
 <div class="card" data-tabs="audio settings"><h2>Backdrop Builder / Auto-Theme</h2>
@@ -640,8 +666,10 @@ function paintCrewMutes(){
   const status=!docked?'Offline':muted?'Muted':online?'Online':'Offline';
   const label='<span class="member-dot '+(online?'online':'offline')+'"></span>'+NAMES[w]+' · '+status;
   return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
+ const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+'</span>'}).join('');
  document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
   const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
+const cd=$('crewDots');if(cd)cd.innerHTML=CREW_ORDER.map(w=>{const on=isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false;return '<span title="'+NAMES[w]+' '+(on?'online':'offline')+'"><span class="ai-dot'+(on?'':' off')+'"></span>'+NAMES[w]+'</span>'}).join('');
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
@@ -680,9 +708,9 @@ setTab('show');
 // person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
- return '<div class="person-btns">'+
+ return '<details class="mod"><summary>Mod</summary><div class="person-btns">'+
  ['whisper|💬 Whisper','thanks|💛 Send Thanks','mute|🔇 Mute','block|🚫 Block','report_ban|⚠️ Report / Ban']
- .map(x=>{const[a,l]=x.split('|');return '<button data-act="'+a+'" data-name="'+escA(name)+'" data-code="'+escA(code||'')+'">'+l+'</button>'}).join('')+'</div>'}
+ .map(x=>{const[a,l]=x.split('|');return '<button data-act="'+a+'" data-name="'+escA(name)+'" data-code="'+escA(code||'')+'">'+l+'</button>'}).join('')+'</div></details>'}
 let localBlocked=LS.get('hub2.blocked',[]);
 const isLocalBlocked=n=>localBlocked.some(x=>x.name.toLowerCase()===String(n||'').toLowerCase());
 // top5 points
@@ -713,13 +741,13 @@ function saveSongs(){LS.set('hub2.songs',songs);renderSongs()}
 function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,title:x.title,link:x.link_notes||'',tier:localTier(x.tier),code:x.submission_code}));
  $('nowPlaying').textContent=live.now?(live.now.artist_name+' — '+live.now.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+(x.code?' · Code '+esc(x.code):'')+'</small>'+personBtns(x.name,x.code)+'</div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span>'+(x.code?' <small>'+esc(x.code)+'</small>':'')+'</div>').join('')||'<small>Queue empty.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+'</small>'+personBtns(x.name,'')+'</div>').join('')||'<small>Queue empty.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Queue empty.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{songs.encore[+b.dataset.star].star=true;saveSongs()});
@@ -875,10 +903,10 @@ $('volBed').oninput=()=>$('bedAudio').volume=$('volBed').value/100;
 // timer
 let secs=+(localStorage.getItem('hub.timer')||0),tick=null;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function renderT(){$('timer').textContent=fmt(secs);$('bdTimer').textContent=fmt(secs);localStorage.setItem('hub.timer',secs)}
+function renderT(){$('timer').textContent=fmt(secs);$('timerHead').textContent=fmt(secs);$('bdTimer').textContent=fmt(secs);localStorage.setItem('hub.timer',secs)}
 $('timerStart').onclick=()=>{if(!tick)tick=setInterval(()=>{secs++;renderT()},1000)};
 $('timerPause').onclick=()=>{clearInterval(tick);tick=null};
-$('timerReset').onclick=()=>{secs=0;renderT()};renderT();
+$('timerReset').onclick=()=>{secs=0;renderT()};$('timerHead').onclick=()=>{tick?$('timerPause').click():$('timerStart').click()};renderT();
 // BRB
 let brb=LS.get('hub2.brb',false);
 function renderBrb(){$('bdBrb').style.display=brb?'block':'none';$('bdGrid').style.display=brb?'none':'grid';
@@ -956,7 +984,7 @@ async function blockPerson(name,code,action){
  showAlert(name+(action==='mute'?' muted.':' blocked.'),false);await pollLive();
 }
 document.addEventListener('click',async e=>{
- const b=e.target.closest('[data-act]');if(!b)return;
+ const b=e.target.closest('[data-act]');if(!b)return;const md=b.closest('details.mod');if(md)md.removeAttribute('open');
  const {act,name,code}=b.dataset;
  if(act==='whisper')openWhisper(name,code);
  else if(act==='thanks'){thanksFor={name,code};$('thanksTitle').textContent='Send Thanks to '+name;$('thanksMenu').classList.add('open')}
