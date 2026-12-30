@@ -588,6 +588,15 @@ body.show-mode.seller-live #cardFeedPreview,body.show-mode.seller-live #cardChat
 #sellerAnswer{background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:8px;min-height:34px;font-size:12.5px}
 #sellerMsg{color:#f0b429}
 </style>
+<style>
+/* Button arrangement: every queue/control button visible, two per row, never cut off */
+#addSongTop{float:none;display:block;width:100%;clear:both;margin:0 0 7px;min-height:32px}
+.front-queue-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;width:100%}
+.front-queue-btns button{flex:none;width:100%;min-width:0;min-height:32px;padding:5px 4px;font-size:12px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip}
+#showBar{display:flex;flex-wrap:wrap;gap:6px}
+#showBar button{flex:1 1 30%;min-width:0;white-space:normal}
+@media(max-width:800px){.front-queue-btns{grid-template-columns:1fr 1fr}.front-queue-btns button{min-height:36px;font-size:12.5px}}
+</style>
 </head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
