@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Hub — Founding Host Free Test-Drive</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e8ebf0;--muted:#9aa3b5;--accent:#6c8cff}
+body[data-skin=daylight]{--bg:#f6f7fb;--panel:#fff;--panel2:#eef0f6;--line:#dfe3ee;--text:#1a1e29;--muted:#5c6478;--accent:#3b5bff}
+body[data-skin=ember]{--bg:#140f0c;--panel:#1c1511;--panel2:#261c16;--line:#3a2a20;--text:#f2e9e2;--muted:#b09a8a;--accent:#ff7a45}
+body[data-skin=royal]{--bg:#120e24;--panel:#1b1533;--panel2:#251d45;--line:#3a2f66;--text:#efeaff;--muted:#b3a6dd;--accent:#b388ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px}.label{color:var(--muted);font-size:13px;margin-top:4px}
+main{display:grid;grid-template-columns:320px 1fr 320px;gap:14px;padding:14px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 10px}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:14px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+input,textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:14px;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+#chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.msg{padding:10px 12px;border-radius:12px;background:var(--panel2);max-width:85%;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff}.who{font-size:11px;color:var(--muted);margin-bottom:2px}
+.big{font-size:28px;font-weight:700}.timer{font-size:42px;font-weight:800;text-align:center}
+.swatch{width:38px;height:38px;border-radius:10px;cursor:pointer;border:2px solid var(--line)}
+#backdrop{display:none;min-height:100vh;padding:4vh 5vw;background:radial-gradient(circle at 20% 10%,#2a3350,#0f1115 60%);color:#fff}
+body.backdrop-mode #app{display:none}body.backdrop-mode #backdrop{display:block}
+.bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.bd-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:24px}
+.bd-box h3{margin:0 0 8px;color:#cdd8ff;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.bd-name{font-size:44px;font-weight:800}.bd-timer{font-size:64px;font-weight:800}
+small{color:var(--muted)}
+</style></head>
+<body data-skin="midnight">
+<div id="app">
+<header><h1>Creator Hub + Live Backdrop</h1>
+<div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own Gemini key stored on your device.</div></header>
+<main>
+<section>
+<div class="card"><h2>Connect AI Key</h2>
+<input id="key" type="password" placeholder="Paste your Gemini API key" autocomplete="off">
+<div class="row"><button class="primary" id="saveKey">Save key on this device</button><button id="clearKey">Remove</button></div>
+<small id="keyStatus">Key stays only in this browser's localStorage. Never hardcoded, never sent anywhere except Google Gemini when you chat.</small></div>
+<div class="card"><h2>AI Crew</h2><div id="crew"></div></div>
+<div class="card"><h2>Skins</h2><div class="row" id="skins"></div></div>
+</section>
+<section>
+<div class="card"><h2>AI Crew Chat</h2><div id="chat"></div>
+<textarea id="input" rows="2" placeholder="Message your AI crew…"></textarea>
+<button class="primary" id="send" style="width:100%">Send</button></div>
+<div class="card"><h2>House Rules</h2><p>Be kind. One guest in the chair at a time. Host can skip or reset the queue. No hate, no spam.</p></div>
+</section>
+<section>
+<div class="card"><h2>Live Queue</h2>
+<div class="who">In Chair</div><div class="big" id="inChair">—</div>
+<div class="who" style="margin-top:8px">Up Next</div><div id="upNext">—</div>
+<ol id="queueList"></ol>
+<input id="guest" placeholder="Guest name">
+<div class="row"><button id="addGuest">Add guest</button><button class="primary" id="nextGuest">Next / In Chair</button></div>
+<div class="row" style="margin-top:8px"><button id="skipGuest">Skip</button><button id="resetQueue">Reset</button></div></div>
+<div class="card"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
+<div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
+<div class="card"><h2>Live Backdrop</h2><p>For OBS / TikTok Live Studio Browser Source.</p>
+<button class="primary" id="backdropBtn" style="width:100%">Open Live Backdrop</button>
+<small>Add ?backdrop=1 to this page address in your Browser Source.</small></div>
+</section>
+</main></div>
+
+<div id="backdrop">
+<h1 style="font-size:40px">Creator Hub — Live</h1>
+<div class="label" style="color:#cdd8ff">Founding Host Free Test-Drive — not for sale yet.</div>
+<div class="bd-grid">
+<div class="bd-box"><h3>In Chair</h3><div class="bd-name" id="bdChair">—</div></div>
+<div class="bd-box"><h3>Up Next</h3><div class="bd-name" id="bdNext">—</div></div>
+<div class="bd-box"><h3>Timer</h3><div class="bd-timer" id="bdTimer">00:00</div></div>
+<div class="bd-box"><h3>AI Crew</h3><div id="bdCrew" style="font-size:22px"></div></div>
+</div>
+<div class="bd-box" style="margin-top:24px"><h3>House Rules</h3><div style="font-size:24px">Be kind. One guest in the chair at a time. Host can skip or reset the queue. No hate, no spam.</div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CREW=['Gemini — research & answers','Mason — stores & building','Host — you run the room'];
+$('crew').innerHTML=CREW.map(c=>'<p>● '+c+'</p>').join('');
+$('bdCrew').innerHTML=CREW.map(c=>'<div>● '+c+'</div>').join('');
+// skins (4)
+const SKINS=['midnight','daylight','ember','royal'];
+$('skins').innerHTML=SKINS.map(s=>'<button data-skin="'+s+'">'+s+'</button>').join('');
+function setSkin(s){document.body.dataset.skin=s;localStorage.setItem('hub.skin',s)}
+document.querySelectorAll('#skins button').forEach(b=>b.onclick=()=>setSkin(b.dataset.skin));
+setSkin(localStorage.getItem('hub.skin')||'midnight');
+// key: localStorage only
+function keyStatus(){$('keyStatus').textContent=localStorage.getItem('hub.geminiKey')?'Gemini key saved on this device.':'No key saved yet. Key stays only in this browser localStorage.'}
+$('saveKey').onclick=()=>{const v=$('key').value.trim();if(v){localStorage.setItem('hub.geminiKey',v);$('key').value='';}keyStatus();addMsg('ai','Gemini key saved on this device. Send a message to test.')};
+$('clearKey').onclick=()=>{localStorage.removeItem('hub.geminiKey');keyStatus()};
+keyStatus();
+// chat -> Gemini
+function addMsg(who,text){const d=document.createElement('div');d.className='msg '+(who==='me'?'me':'');d.innerHTML='<div class="who">'+(who==='me'?'You':'AI Crew')+'</div>'+text.replace(/</g,'&lt;');$('chat').appendChild(d);$('chat').scrollTop=1e9}
+async function send(){
+ const text=$('input').value.trim();if(!text)return;$('input').value='';addMsg('me',text);
+ const key=localStorage.getItem('hub.geminiKey');
+ if(!key){addMsg('ai','Connect your Gemini key first (left box), then send again.');return}
+ addMsg('ai','Thinking…');
+ try{
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),
+   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text}]}]})});
+  const j=await r.json();
+  const reply=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||('Gemini error: '+(j.error?.message||r.status));
+  $('chat').lastChild.remove();addMsg('ai',reply);
+ }catch(e){$('chat').lastChild.remove();addMsg('ai','Could not reach Gemini: '+e.message)}
+}
+$('send').onclick=send;
+$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+// queue (shared via localStorage so backdrop tab sees it)
+let q=JSON.parse(localStorage.getItem('hub.queue')||'{"chair":"","list":[]}');
+function saveQ(){localStorage.setItem('hub.queue',JSON.stringify(q));renderQ()}
+function renderQ(){
+ $('inChair').textContent=q.chair||'—';$('bdChair').textContent=q.chair||'—';
+ $('upNext').textContent=q.list[0]||'—';$('bdNext').textContent=q.list[0]||'—';
+ $('queueList').innerHTML=q.list.map(n=>'<li>'+n.replace(/</g,'&lt;')+'</li>').join('');
+}
+$('addGuest').onclick=()=>{const v=$('guest').value.trim();if(v){q.list.push(v);$('guest').value='';saveQ()}};
+$('nextGuest').onclick=()=>{q.chair=q.list.shift()||'';saveQ()};
+$('skipGuest').onclick=()=>{q.list.shift();saveQ()};
+$('resetQueue').onclick=()=>{q={chair:'',list:[]};saveQ()};
+window.addEventListener('storage',e=>{if(e.key==='hub.queue'){q=JSON.parse(e.newValue||'{"chair":"","list":[]}');renderQ()}});
+renderQ();
+// timer
+let secs=+(localStorage.getItem('hub.timer')||0),tick=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderT(){$('timer').textContent=fmt(secs);$('bdTimer').textContent=fmt(secs);localStorage.setItem('hub.timer',secs)}
+$('timerStart').onclick=()=>{if(!tick)tick=setInterval(()=>{secs++;renderT()},1000)};
+$('timerPause').onclick=()=>{clearInterval(tick);tick=null};
+$('timerReset').onclick=()=>{secs=0;renderT()};
+renderT();
+// backdrop mode
+$('backdropBtn').onclick=()=>{location.search='?backdrop=1'};
+if(new URLSearchParams(location.search).get('backdrop')==='1')document.body.classList.add('backdrop-mode');
+addMsg('ai','Welcome to the Founding Host Free Test-Drive. Connect your Gemini key, add a guest, try Next / In Chair.');
+</script></body></html>
