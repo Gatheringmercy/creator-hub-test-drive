@@ -1,0 +1,127 @@
+-- Outlaw Gospels Live — Supabase schema (free tier)
+-- Run once in Supabase Dashboard > SQL Editor. No keys in this file.
+create extension if not exists pgcrypto;
+
+create table if not exists public.hosts (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  display_name text not null,
+  show_name text not null default 'Midnight Outlaw Gospels',
+  house_rules text not null default 'No violent content. No racial, sexist, or derogatory talk toward women. Cussing kept natural/controlled. Be cool to everyone. No doxxing.',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.sessions (
+  id uuid primary key default gen_random_uuid(),
+  host_id uuid references public.hosts(id) on delete cascade,
+  slug text unique not null,
+  mode text not null default 'music' check (mode in ('music','selling','panel','custom')),
+  status text not null default 'live' check (status in ('live','brb','ended')),
+  started_at timestamptz not null default now(),
+  ended_at timestamptz
+);
+
+create table if not exists public.song_queue (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  artist_name text not null,
+  title text not null,
+  link_notes text default '',
+  tier text not null default 'free' check (tier in ('free','bandit_boost','throne')),
+  status text not null default 'up_next' check (status in ('now_playing','up_next','played','skipped','pending_payment')),
+  submission_code text unique not null,
+  paid_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists song_queue_order_idx on public.song_queue(session_slug,status,tier,paid_at,created_at);
+
+create table if not exists public.cohost_queue (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  name text not null,
+  role text not null default 'waiting' check (role in ('cohost','guest','on_mic','waiting')),
+  status text not null default 'waiting',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.votes (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  song_queue_id uuid references public.song_queue(id) on delete set null,
+  voter_name text default '',
+  score int not null check (score in (0,6,8,10)),
+  label text not null check (label in ('crown_it','fire','smooth','next_pass')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.payments (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  song_queue_id uuid references public.song_queue(id) on delete set null,
+  payer_name text default '',
+  kind text not null check (kind in ('tip','bandit_boost','throne','velvet_rose','gold_mic','outlaw_salute')),
+  amount_cents int not null default 0,
+  currency text not null default 'usd',
+  provider text not null default 'manual' check (provider in ('stripe','square','manual')),
+  provider_event_id text unique,
+  provider_payment_id text,
+  status text not null default 'pending' check (status in ('pending','confirmed','failed','refunded')),
+  submission_code text,
+  created_at timestamptz not null default now(),
+  confirmed_at timestamptz
+);
+
+create table if not exists public.top5_leaderboard (
+  id uuid primary key default gen_random_uuid(),
+  session_slug text not null default 'midnight-outlaw-gospels',
+  name text not null,
+  points int not null default 0,
+  badge text default '',
+  latest_action text default '',
+  updated_at timestamptz not null default now(),
+  unique(session_slug,name)
+);
+
+alter table public.hosts enable row level security;
+alter table public.sessions enable row level security;
+alter table public.song_queue enable row level security;
+alter table public.cohost_queue enable row level security;
+alter table public.votes enable row level security;
+alter table public.payments enable row level security;
+alter table public.top5_leaderboard enable row level security;
+
+-- Public read for backdrop/control display. Writes go through Vercel API with service_role (bypasses RLS).
+do $$ begin
+  create policy "public read song_queue" on public.song_queue for select using (true);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create policy "public read cohost_queue" on public.cohost_queue for select using (true);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create policy "public read votes" on public.votes for select using (true);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create policy "public read top5" on public.top5_leaderboard for select using (true);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create policy "public insert votes" on public.votes for insert with check (score in (0,6,8,10));
+exception when duplicate_object then null; end $$;
+-- payments/hosts/sessions: no anon policy = service_role only.
+
+insert into public.hosts(slug,display_name) values ('mercy','Mercy') on conflict (slug) do nothing;
+insert into public.sessions(slug) values ('midnight-outlaw-gospels') on conflict (slug) do nothing;
+
+-- Realtime (ignore error if already added)
+do $$ begin
+  alter publication supabase_realtime add table public.song_queue;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter publication supabase_realtime add table public.cohost_queue;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter publication supabase_realtime add table public.votes;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter publication supabase_realtime add table public.top5_leaderboard;
+exception when duplicate_object then null; end $$;
