@@ -597,6 +597,21 @@ body.show-mode.seller-live #cardFeedPreview,body.show-mode.seller-live #cardChat
 #showBar button{flex:1 1 30%;min-width:0;white-space:normal}
 @media(max-width:800px){.front-queue-btns{grid-template-columns:1fr 1fr}.front-queue-btns button{min-height:36px;font-size:12.5px}}
 </style>
+<style id="fit-width-fix">
+html,body{max-width:100%;overflow-x:hidden!important}
+body{width:100%}
+header{flex-wrap:wrap!important;max-width:100%;box-sizing:border-box}
+header>*{min-width:0!important}
+header button{flex:0 1 auto!important;white-space:normal}
+main{width:100%!important;max-width:100%!important;box-sizing:border-box}
+main>*{min-width:0!important;max-width:100%}
+.card,section{min-width:0!important;max-width:100%}
+img,video,canvas{max-width:100%}
+body.show-mode main{grid-template-columns:minmax(190px,232px) minmax(0,1fr) minmax(240px,332px)!important}
+@media(max-width:1250px){body.show-mode main{grid-template-columns:minmax(180px,210px) minmax(0,1fr) minmax(220px,280px)!important}}
+@media(max-width:1050px){body.show-mode main{grid-template-columns:minmax(180px,220px) minmax(0,1fr)!important}body.show-mode #cardChat{grid-column:1/span 2;grid-row:2}}
+@media(max-width:800px){body.show-mode main{grid-template-columns:minmax(0,1fr)!important}body.show-mode #cardChat{grid-column:1;grid-row:3}header button{flex:1 1 30%!important}}
+</style>
 </head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
