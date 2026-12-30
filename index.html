@@ -116,7 +116,7 @@ label{font-size:12px;color:var(--muted)}
 <select id="sqTier"><option value="free">FREE</option><option value="boost">BANDIT BOOST — Paid Skip</option><option value="throne">TAKE THE THRONE — #1</option></select>
 <div class="row"><button id="addSong">Add / Submit</button><button class="primary" id="playNext">Play Next</button></div>
 <div class="row" style="margin-top:8px"><button id="markPlayed">Mark Played → Encore</button><button id="skipSong">Skip</button></div>
-<small>Local test-drive logic. Automated pay-to-skip needs Supabase + payment webhook live and tested — not claimed yet.</small>
+<small id="liveSync">Connecting to live queue… Local fallback stays on if the API is unreachable.</small>
 <div id="qrBox" style="margin-top:8px"></div></div>
 
 <div class="card"><h2>Co-Host / On-Mic Queue</h2>
@@ -171,8 +171,9 @@ label{font-size:12px;color:var(--muted)}
 <button class="primary" id="backdropBtn2" style="width:100%">Open Live Backdrop</button>
 <small>Add ?backdrop=1 to this page address in your Browser Source.</small></div>
 
-<div class="card"><h2>Supabase Automation (Prepared, Not Live Yet)</h2>
-<small>Architecture ready to wire: tables hosts/sessions, song_queue, cohost_queue, votes, payments, top5_leaderboard; Vercel API /api/queue, /api/checkout, /api/webhook/payment; Stripe Connect preferred so money goes straight to host. Do not claim automated pay-to-skip until webhook is live and tested.</small></div>
+<div class="card"><h2>Live Queue Sync</h2>
+<small>Queues, Outlaw Jury votes, Top 5 and Backdrop poll the live API every 1.5 seconds. Paid tiers create a pending checkout tied to the submission; the webhook confirms payment and auto-bumps. Local fallback remains if offline. Founding Host payment link held until Mercy approves.</small>
+<label style="margin-top:8px;display:block">Host token (only for Play Next / Played / Skip; stays on this device)</label><input id="hostToken" type="password" placeholder="Optional host token"></div>
 </section>
 </main></div>
 
@@ -229,6 +230,13 @@ label{font-size:12px;color:var(--muted)}
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/</g,'&lt;');
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+// Live API layer (Vercel + Supabase). Local state below is the offline fallback.
+const API_BASE=(location.hostname.endsWith('vercel.app')||location.hostname==='localhost')?'':'https://creator-hub-test-drive.vercel.app';
+let live={ok:false,now:null,up:[],cohost:[],top5:[],votes:[]};
+async function api(path,opts={}){const r=await fetch(API_BASE+path,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});
+ const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||('API '+r.status));return d}
+const apiTier=t=>t==='boost'?'bandit_boost':t;
+const localTier=t=>t==='bandit_boost'?'boost':t;
 // skins
 const SKINS=['midnight','daylight','ember','royal'];
 $('skins').innerHTML=SKINS.map(s=>'<button data-skin="'+s+'">'+s+'</button>').join('');
@@ -324,7 +332,7 @@ $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.pre
 let points=LS.get('hub2.points',{});
 function addPoints(name,pts,action){if(!name)return;const p=points[name]||{pts:0,last:'',t:0};p.pts+=pts;p.last=action;p.t=Date.now();points[name]=p;LS.set('hub2.points',points);renderTop()}
 function topList(){return Object.entries(points).map(([n,p])=>({n,...p})).sort((a,b)=>b.pts-a.pts||b.t-a.t).slice(0,5)}
-function renderTop(){const t=topList();const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small></div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
+function renderTop(){const t=(live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList();const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small></div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
  $('top5').innerHTML=html;$('bdTop5').innerHTML=t.map((x,i)=>'#'+(i+1)+' '+esc(x.n)+' · '+x.pts).join('<br>')||'—'}
 renderTop();
 // alerts + TTS + SFX hook (defined below, hoisted function)
@@ -332,7 +340,11 @@ function showAlert(text,speak=true){$('alertText').textContent=text;$('alert').c
  setTimeout(()=>$('alert').classList.remove('show'),2600);
  if(speak&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(text.replace(/[👑🌹🎙️🤠⚡]/g,''));u.volume=$('volTts').value/100;speechSynthesis.speak(u)}}
 // drops
-document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const name=$('dropName').value.trim()||'A supporter';const d=b.dataset.drop;
+const dropKind={'Velvet Rose':'velvet_rose','Gold Mic':'gold_mic','Outlaw Salute':'outlaw_salute','Bandit Boost':'bandit_boost','Take the Throne':'throne'};
+document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{const name=$('dropName').value.trim()||'A supporter';const d=b.dataset.drop;
+ const kind=dropKind[d],amount=kind==='throne'?+$('priceThrone').value:kind==='bandit_boost'?+$('priceBoost').value:+($('priceTips').value.split(',')[0]||1);
+ try{const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind,payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:live.now?live.now.id:null})});
+  showAlert(d+' checkout created for '+name+' — points land after webhook confirms.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener');pollLive();return}catch(e){}
  const pts=d==='Take the Throne'?10:d==='Bandit Boost'?3:1;addPoints(name,pts,d);
  showAlert((d==='Take the Throne'?'👑 Take the Throne — '+name+' is #1!':d+' from '+name+'!'));
  playSfx(d==='Take the Throne'?'fanfare':d==='Bandit Boost'?'whoosh':'chime')});
@@ -341,7 +353,12 @@ let songs=LS.get('hub2.songs',{now:null,list:[],encore:[]});
 const tierRank={throne:0,boost:1,free:2},tierLabel={throne:'👑 Take the Throne #1',boost:'⚡ Bandit Boost',free:'Free'};
 function sortedSongs(){return [...songs.list].sort((a,b)=>tierRank[a.tier]-tierRank[b.tier]||a.t-b.t)}
 function saveSongs(){LS.set('hub2.songs',songs);renderSongs()}
-function renderSongs(){const s=sortedSongs();
+function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,title:x.title,link:x.link_notes||'',tier:localTier(x.tier),code:x.submission_code}));
+ $('nowPlaying').textContent=live.now?(live.now.artist_name+' — '+live.now.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
+ $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
+ $('songList').innerHTML=s.map(x=>'<div class="qitem"><span class="tier">'+tierLabel[x.tier]+'</span><br><b>'+esc(x.name)+'</b> — '+esc(x.title)+'<br><small>'+esc(x.link)+(x.code?' · Code '+esc(x.code):'')+'</small></div>').join('')||'<small>Queue empty.</small>';
+ $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
+ const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
@@ -352,38 +369,59 @@ function renderSongs(){const s=sortedSongs();
  document.querySelectorAll('[data-encdel]').forEach(b=>b.onclick=()=>{songs.encore.splice(+b.dataset.encdel,1);saveSongs()});
  document.querySelectorAll('[data-encore]').forEach(b=>b.onclick=()=>{const x=songs.encore[+b.dataset.encore];
   showAlert((x.star?'⭐ FEATURED ARTIST — ':'🎵 ENCORE REPLAY — ')+x.name+' — '+x.title);if(x.link&&/\.(mp3|wav|ogg)/i.test(x.link)){$('bedAudio').src=x.link;$('bedAudio').play().catch(()=>{})}})}
-$('addSong').onclick=()=>{const name=$('sqName').value.trim(),title=$('sqTitle').value.trim();if(!name||!title)return;
- const tier=$('sqTier').value;songs.list.push({name,title,link:$('sqLink').value.trim(),tier,t:Date.now(),status:'UP NEXT'});
+$('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTitle').value.trim();if(!name||!title)return;
+ const tier=$('sqTier').value,link=$('sqLink').value.trim();
+ try{const d=await api('/api/queue',{method:'POST',body:JSON.stringify({artist_name:name,title,link_notes:link,tier:apiTier(tier)})});
+  $('sqName').value=$('sqTitle').value=$('sqLink').value='';
+  if(tier!=='free'){const amount=tier==='throne'?+$('priceThrone').value:+$('priceBoost').value;
+   const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind:apiTier(tier),payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:d.entry.id,submission_code:d.submission_code})});
+   showAlert('Code '+d.submission_code+' — finish checkout; webhook auto-bumps you.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener')}
+  else showAlert('Queued live — code '+d.submission_code);
+  await pollLive();return}catch(e){showAlert('Live API unreachable — saved locally instead.',false)}
+ songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
  if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');playSfx('fanfare')}
  if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');playSfx('whoosh')}
  $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
-function resetJury(){votes=[];LS.set('hub2.votes',votes);renderJury()}
-$('playNext').onclick=()=>{const s=sortedSongs();if(!s.length)return;songs.now=s[0];
+function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
+async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(!token)throw new Error('host token needed');
+ localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:{'x-host-token':token},body:JSON.stringify({id,status})})}
+$('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now)await hostPatch(live.now.id,'played');await hostPatch(live.up[0].id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+live.now.artist_name);return}catch(e){showAlert('Live Play Next needs the host token below.',false);return}}
+ const s=sortedSongs();if(!s.length)return;songs.now=s[0];
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
-$('markPlayed').onclick=()=>{if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
-$('skipSong').onclick=()=>{if(songs.now){songs.now=null;playSfx('click')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
+$('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
+$('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');playSfx('click');await pollLive();return}catch(e){showAlert('Live Skip needs the host token below.',false);return}}if(songs.now){songs.now=null;playSfx('click')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
 renderSongs();
 // cohost queue
 let q=LS.get('hub2.cohost',{chair:'',list:[]});
 function saveQ(){LS.set('hub2.cohost',q);renderQ()}
-function renderQ(){$('inChair').textContent=q.chair||'—';$('bdChair').textContent=q.chair||'—';
+function renderQ(){if(live.ok){const chair=live.cohost.find(x=>x.status==='on_mic'||x.role==='on_mic'),wait=live.cohost.filter(x=>x!==chair);
+ $('inChair').textContent=chair?chair.name:'—';$('bdChair').textContent=$('inChair').textContent;
+ $('upNext').textContent=wait[0]?.name||'—';
+ $('queueList').innerHTML=wait.map(x=>'<li>'+esc(x.name)+' <small>('+esc(x.role)+')</small></li>').join('');return}
+ $('inChair').textContent=q.chair||'—';$('bdChair').textContent=q.chair||'—';
  $('upNext').textContent=q.list[0]?.name||'—';
  $('queueList').innerHTML=q.list.map(x=>'<li>'+esc(x.name)+' <small>('+esc(x.role)+')</small></li>').join('')}
-$('addGuest').onclick=()=>{const v=$('guest').value.trim();if(v){q.list.push({name:v,role:$('guestRole').value});$('guest').value='';saveQ()}};
+$('addGuest').onclick=async()=>{const v=$('guest').value.trim();if(!v)return;
+ const role={'Co-Host':'cohost','Guest':'guest','On Mic':'on_mic','Waiting':'waiting'}[$('guestRole').value]||'waiting';
+ try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'cohost',name:v,role})});$('guest').value='';await pollLive();return}catch(e){}
+ q.list.push({name:v,role:$('guestRole').value});$('guest').value='';saveQ()};
 $('nextGuest').onclick=()=>{q.chair=q.list.shift()?.name||'';saveQ()};
 $('skipGuest').onclick=()=>{q.chair=q.list.shift()?.name||'';playSfx('click');saveQ()};
 $('resetQueue').onclick=()=>{q={chair:'',list:[]};saveQ()};
 renderQ();
 // jury voting
-let votes=LS.get('hub2.votes',[]);
-function renderJury(){if(!votes.length){$('juryText').textContent='No votes yet';$('bdJury').textContent='No votes yet';$('juryMeter').style.width='0%';return}
+let votes=LS.get('hub2.votes',[]);window.__localVotes=votes;
+function renderJury(){const votes=(live.ok&&live.votes.length)?live.votes.map(v=>v.score):window.__localVotes||[];if(!votes.length){$('juryText').textContent='No votes yet';$('bdJury').textContent='No votes yet';$('juryMeter').style.width='0%';return}
  const avg=votes.reduce((a,b)=>a+b,0)/votes.length;const spread=Math.max(...votes)-Math.min(...votes);
  const label=avg>=9?'👑 CROWNED '+avg.toFixed(1)+'/10':spread>=6?'JURY SPLIT — '+avg.toFixed(1)+'/10':avg.toFixed(1)+'/10';
  $('juryText').textContent=label+' · '+votes.length+' votes';$('bdJury').textContent=label+' · '+votes.length+' votes';
  $('juryMeter').style.width=(avg*10)+'%'}
-document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{const v=+b.dataset.vote;votes.push(v);LS.set('hub2.votes',votes);renderJury();
+document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=+b.dataset.vote;
+ const label={10:'crown_it',8:'fire',6:'smooth',0:'next_pass'}[v];
+ try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:$('dropName').value.trim()})});await pollLive()}
+ catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
- const avg=votes.reduce((a,x)=>a+x,0)/votes.length;if(avg>=9&&votes.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
+ const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
 $('juryVerdict').onclick=async()=>{addMsg('AI Crew','Jury verdict coming…');
  try{addMsg('AI Crew Verdict',await callAI($('aiTarget').value,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
  catch(e){addMsg('AI Crew','Verdict unavailable: '+e.message)}};
@@ -475,6 +513,12 @@ window.addEventListener('storage',e=>{
  if(e.key==='hub2.settings'){settings=LS.get('hub2.settings',settings);applySettings()}
  if(e.key==='hub2.brb'){brb=LS.get('hub2.brb',false);renderBrb()}
  if(e.key==='hub.timer'){secs=+e.newValue||0;renderT()}});
+async function pollLive(){try{const d=await api('/api/queue');
+  live={ok:true,now:d.now_playing,up:d.up_next||[],cohost:d.cohost||[],top5:d.top5||[],votes:d.votes||[]};
+  const el=$('liveSync');if(el)el.textContent='Live sync on — queues, Jury, Top 5 and Backdrop update every 1.5 seconds. Paid bump lands after webhook confirms.';
+ }catch(e){live.ok=false;const el=$('liveSync');if(el)el.textContent='Live API unreachable — local fallback on. Nothing is lost on this device.'}
+ renderSongs();renderQ();renderTop();renderJury()}
+pollLive();setInterval(()=>{if(!document.hidden)pollLive()},1500);
 addMsg('AI Crew','Welcome to Outlaw Gospels Live — Founding Host Free Test-Drive. Dock your AIs, add songs, open the backdrop.');
 </script>
 </body></html>

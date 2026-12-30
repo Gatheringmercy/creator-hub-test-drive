@@ -7,12 +7,14 @@ module.exports = async (req, res) => {
       const songs = await sb(`song_queue?session_slug=eq.${encodeURIComponent(session)}&status=in.(now_playing,up_next)&order=created_at.asc`);
       const cohost = await sb(`cohost_queue?session_slug=eq.${encodeURIComponent(session)}&order=created_at.asc`);
       const top5 = await sb(`top5_leaderboard?session_slug=eq.${encodeURIComponent(session)}&order=points.desc,updated_at.desc&limit=5`);
-      return json(res, 200, { ok: true, now_playing: songs.find(s => s.status === 'now_playing') || null, up_next: sortQueue(songs.filter(s => s.status === 'up_next')), cohost, top5 });
+      const now = songs.find(s => s.status === 'now_playing') || null;
+      const votes = now ? await sb(`votes?session_slug=eq.${encodeURIComponent(session)}&song_queue_id=eq.${now.id}&order=created_at.asc&limit=500`) : [];
+      return json(res, 200, { ok: true, now_playing: now, up_next: sortQueue(songs.filter(s => s.status === 'up_next')), cohost, top5, votes });
     }
     if (req.method === 'POST') {
       const b = req.body || {};
       if (b.type === 'cohost') {
-        const rows = await sb('cohost_queue', { method: 'POST', body: JSON.stringify({ session_slug: session, name: String(b.name || '').slice(0, 80), role: b.role || 'waiting' }) });
+        const rows = await sb('cohost_queue', { method: 'POST', body: JSON.stringify({ session_slug: session, name: String(b.name || '').slice(0, 80), role: ['cohost','guest','on_mic','waiting'].includes(b.role) ? b.role : 'waiting', status: b.role === 'on_mic' ? 'on_mic' : 'waiting' }) });
         return json(res, 201, { ok: true, entry: rows[0] });
       }
       if (b.type === 'vote') {

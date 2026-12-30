@@ -109,6 +109,13 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 -- payments/hosts/sessions: no anon policy = service_role only.
 
+-- GRANTs (RLS policies above still apply to anon/authenticated; service_role bypasses RLS)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.song_queue, public.cohost_queue, public.votes, public.top5_leaderboard to anon, authenticated;
+grant insert on public.votes to anon, authenticated;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+
 insert into public.hosts(slug,display_name) values ('mercy','Mercy') on conflict (slug) do nothing;
 insert into public.sessions(slug) values ('midnight-outlaw-gospels') on conflict (slug) do nothing;
 
