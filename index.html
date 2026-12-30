@@ -56,23 +56,27 @@ label{font-size:12px;color:var(--muted)}
 <div class="row" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
 <main>
 <section>
-<div class="card"><h2>Dock Your AIs</h2>
+<div class="card"><h2>Dock Your AIs</h2><p><b>Paste each key once.</b> It saves on this device and stays saved when you close and reopen the Hub — you do not paste it every time.</p>
 <label><span class="dot" id="dotGemini"></span>Gemini API Key</label>
-<input id="key" type="password" placeholder="Paste your Gemini API key" autocomplete="off">
-<div class="row"><button class="primary" id="saveKey">Save</button><button id="clearKey">Remove</button></div>
+<input id="key" type="password" placeholder="Paste your Gemini API key once" autocomplete="off">
+<small id="statusGemini"></small>
+<div class="row"><button class="primary" id="saveKey">Save Gemini Key</button><button id="clearKey">Disconnect Gemini</button></div>
 <label><span class="dot" id="dotDeepseek"></span>DeepSeek API Key</label>
-<input id="dsKey" type="password" placeholder="Paste your DeepSeek API key" autocomplete="off">
-<button id="saveDs" style="width:100%">Save DeepSeek</button>
+<input id="dsKey" type="password" placeholder="Paste your DeepSeek API key once" autocomplete="off">
+<small id="statusDeepseek"></small>
+<div class="row"><button class="primary" id="saveDs">Save DeepSeek Key</button><button id="clearDs">Disconnect DeepSeek</button></div>
 <label><span class="dot" id="dotLocal"></span>Local Model (Ollama / LM Studio)</label>
 <input id="localUrl" placeholder="http://localhost:11434 or http://localhost:1234/v1">
 <input id="localModel" placeholder="Model name e.g. llama3.2">
-<button id="saveLocal" style="width:100%">Save Local Dock</button>
+<small id="statusLocal"></small>
+<div class="row"><button class="primary" id="saveLocal">Save Local Dock</button><button id="clearLocal">Disconnect Local</button></div>
 <label><span class="dot" id="dotGeneric"></span>Generic OpenAI-Compatible Dock</label>
 <input id="genBase" placeholder="Base URL e.g. https://openrouter.ai/api/v1">
-<input id="genKey" type="password" placeholder="API Key" autocomplete="off">
+<input id="genKey" type="password" placeholder="API Key (paste once)" autocomplete="off">
 <input id="genModel" placeholder="Model Name">
-<button id="saveGen" style="width:100%">Save Generic Dock</button>
-<small>Keys stay only in this browser localStorage. Never hardcoded, never on a server in this test-drive. One buyer, one hub.</small></div>
+<small id="statusGeneric"></small>
+<div class="row"><button class="primary" id="saveGen">Save Generic Dock</button><button id="clearGen">Disconnect Generic</button></div>
+<small>Saved keys stay only in this browser on this device, even after you close the Hub. They are removed only if you click Disconnect. Never hardcoded, never on a server in this test-drive. One buyer, one hub.</small></div>
 
 <div class="card"><h2>Host Settings</h2>
 <label>Show name</label><input id="showName" value="Midnight Outlaw Gospels">
@@ -183,12 +187,12 @@ label{font-size:12px;color:var(--muted)}
 <details open><summary>1) GEMINI (Google) — Easiest Cloud AI</summary><ol>
 <li>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a></li>
 <li>Sign in with a Google account</li><li>Click "Create API key" and copy it</li>
-<li>Paste it into the Hub's Gemini box and click Save</li></ol>
-<p>Free tier available; key stays on your device in this test-drive.</p></details>
+<li>Paste it into the Hub's Gemini box and click Save Gemini Key — <b>once only</b></li></ol>
+<p>Free tier available. The key is saved on your device, so next time you open the Hub it is already connected. You do not paste it every time.</p></details>
 <details><summary>2) DEEPSEEK — Cloud AI</summary><ol>
 <li>Go to <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a></li>
 <li>Create an account and add a small balance if needed</li>
-<li>Create an API key and paste it into the DeepSeek box in the Hub</li></ol></details>
+<li>Create an API key, paste it into the DeepSeek box in the Hub, and click Save DeepSeek Key — <b>once only</b>. It stays saved on your device.</li></ol></details>
 <details><summary>3) LOCAL AI — Ollama (Free &amp; Private)</summary><ol>
 <li>Download and install Ollama from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a></li>
 <li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li>
@@ -203,10 +207,10 @@ label{font-size:12px;color:var(--muted)}
 <details><summary>5) ANY OTHER AI — Generic OpenAI-Compatible Dock</summary><ul>
 <li>Any provider with OpenAI-compatible Base URL + API Key + Model Name (OpenRouter, Groq, Mistral, xAI, local servers, etc.)</li>
 <li>Buyers may dock their own OpenAI model if they choose; the Hub never requires or pushes OpenAI.</li>
-<li>Paste Base URL, API Key, Model Name into the Generic dock and Save.</li></ul></details>
+<li>Paste Base URL, API Key, Model Name into the Generic dock and Save — <b>once only</b>. They stay saved on your device.</li></ul></details>
 <details open><summary>6) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
-<li>Test-drive keys are stored only in your browser on your device.</li>
+<li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
 <li>One buyer, one hub.</li></ul></details>
 </div></div>
@@ -264,24 +268,47 @@ $('saveSettings').onclick=()=>{settings={show:$('showName').value||'Midnight Out
  LS.set('hub2.settings',settings);applySettings();addMsg('AI Crew','Settings saved on this device.')};
 $('showMode').onchange=()=>{settings.mode=$('showMode').value;applySettings()};
 applySettings();
-// docks
-function dots(){
- $('dotGemini').className='dot'+(localStorage.getItem('hub.geminiKey')?' green':'');
- $('dotDeepseek').className='dot'+(localStorage.getItem('hub.deepseekKey')?' green':'');
- $('dotLocal').className='dot'+(localStorage.getItem('hub.localUrl')?' green':'');
- $('dotGeneric').className='dot'+(localStorage.getItem('hub.genBase')?' green':'');
+// docks — paste once, saved on this device across reloads; removed only by Disconnect
+function maskKey(v){return v?'••••'+v.slice(-4):''}
+function dockStatus(){
+ const g=localStorage.getItem('hub.geminiKey'),d=localStorage.getItem('hub.deepseekKey'),
+ l=localStorage.getItem('hub.localUrl'),lm=localStorage.getItem('hub.localModel'),
+ gb=localStorage.getItem('hub.genBase'),gk=localStorage.getItem('hub.genKey'),gm=localStorage.getItem('hub.genModel');
+ $('dotGemini').className='dot'+(g?' green':'');
+ $('dotDeepseek').className='dot'+(d?' green':'');
+ $('dotLocal').className='dot'+(l?' green':'');
+ $('dotGeneric').className='dot'+(gb?' green':'');
+ $('statusGemini').textContent=g?('✓ Gemini saved on this device ('+maskKey(g)+') — no need to paste again.'):'Not connected yet. Paste once and Save.';
+ $('statusDeepseek').textContent=d?('✓ DeepSeek saved on this device ('+maskKey(d)+') — no need to paste again.'):'Not connected yet. Paste once and Save.';
+ $('statusLocal').textContent=l?('✓ Local Dock saved on this device: '+l+(lm?' · '+lm:'')):'Not saved yet.';
+ $('statusGeneric').textContent=gb?('✓ Generic Dock saved on this device: '+gb+(gm?' · '+gm:'')+(gk?' · key '+maskKey(gk):'')):'Not saved yet.';
+ $('key').placeholder=g?'Gemini key saved — paste a new one only to replace it':'Paste your Gemini API key once';
+ $('dsKey').placeholder=d?'DeepSeek key saved — paste a new one only to replace it':'Paste your DeepSeek API key once';
+ $('genKey').placeholder=gk?'Generic key saved — paste a new one only to replace it':'API Key (paste once)';
 }
-$('saveKey').onclick=()=>{const v=$('key').value.trim();if(v)localStorage.setItem('hub.geminiKey',v);$('key').value='';dots();addMsg('AI Crew','Gemini key saved on this device.')};
-$('key').addEventListener('change',()=>$('saveKey').click());
-$('clearKey').onclick=()=>{localStorage.removeItem('hub.geminiKey');dots()};
-function dockSave(btn,fields,label){$(btn).onclick=()=>{fields.forEach(([id,k])=>{const v=$(id).value.trim();if(v)localStorage.setItem(k,v);if($(id).type==='password')$(id).value=''});dots();addMsg('AI Crew',label+' saved on this device.')}}
-dockSave('saveDs',[['dsKey','hub.deepseekKey']],'DeepSeek');
-dockSave('saveLocal',[['localUrl','hub.localUrl'],['localModel','hub.localModel']],'Local Dock');
-dockSave('saveGen',[['genBase','hub.genBase'],['genKey','hub.genKey'],['genModel','hub.genModel']],'Generic Dock');
+function dots(){dockStatus()}
+function saveDock(fields,label){
+ let changed=false;
+ fields.forEach(([id,k])=>{const v=$(id).value.trim();if(v){localStorage.setItem(k,v);changed=true}if($(id).type==='password')$(id).value=''});
+ dockStatus();
+ addMsg('AI Crew',changed?(label+' saved on this device. You do not need to paste it again.'):(label+': nothing new pasted — your saved connection was left as-is.'));
+}
+function disconnect(keys,label){keys.forEach(k=>localStorage.removeItem(k));dockStatus();addMsg('AI Crew',label+' disconnected and removed from this device.')}
+$('saveKey').onclick=()=>saveDock([['key','hub.geminiKey']],'Gemini key');
+$('clearKey').onclick=()=>disconnect(['hub.geminiKey'],'Gemini');
+$('saveDs').onclick=()=>saveDock([['dsKey','hub.deepseekKey']],'DeepSeek key');
+$('clearDs').onclick=()=>disconnect(['hub.deepseekKey'],'DeepSeek');
+$('saveLocal').onclick=()=>saveDock([['localUrl','hub.localUrl'],['localModel','hub.localModel']],'Local Dock');
+$('clearLocal').onclick=()=>{$('localUrl').value='';$('localModel').value='';disconnect(['hub.localUrl','hub.localModel'],'Local Dock')};
+$('saveGen').onclick=()=>saveDock([['genBase','hub.genBase'],['genKey','hub.genKey'],['genModel','hub.genModel']],'Generic Dock');
+$('clearGen').onclick=()=>{$('genBase').value='';$('genModel').value='';disconnect(['hub.genBase','hub.genKey','hub.genModel'],'Generic Dock')};
+// Auto-save on paste/change too, so one paste is enough even without finding Save.
+[['key','saveKey'],['dsKey','saveDs'],['genKey','saveGen']].forEach(([id,btn])=>$(id).addEventListener('change',()=>{if($(id).value.trim())$(btn).click()}));
+// Auto-load saved non-secret dock fields on every open/reload.
 $('localUrl').value=localStorage.getItem('hub.localUrl')||'http://localhost:11434';
 $('localModel').value=localStorage.getItem('hub.localModel')||'llama3.2';
 $('genBase').value=localStorage.getItem('hub.genBase')||'';$('genModel').value=localStorage.getItem('hub.genModel')||'';
-dots();
+dockStatus();
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:''});
 $('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips').value=pay.tips;$('payLink').value=pay.link;
