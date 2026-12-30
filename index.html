@@ -238,6 +238,32 @@ details.mod .person-btns{position:absolute;right:0;top:22px;z-index:40;width:170
 details.mod .person-btns button{flex:none;text-align:left}
 .ai-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#2ecc71}
 .ai-dot.off{background:#c0392b}
+/* UI palette fix: modern high-end broadcast studio */
+:root{--bg:#08090C;--panel:#11141B;--panel2:#171B24;--line:rgba(255,255,255,.09);--text:#F8FAFC;--muted:#94A3B8;--accent:#D91E2A;--gold:#F5C451}
+body{background:#08090C;color:#F8FAFC;font-family:Inter,Montserrat,system-ui,sans-serif}
+header{background:#11141B;border-bottom:1px solid rgba(255,255,255,.09);padding:6px 12px}
+h1{color:#F5C451}
+h1::after{color:#D91E2A}
+.label,small,.who{color:#94A3B8}
+.card{background:#11141B;border:1px solid rgba(255,255,255,.09)}
+.qitem,.msg,.guide-box details{background:#171B24;border:1px solid rgba(255,255,255,.09);color:#F8FAFC}
+.msg.me{background:#171B24;border-left:3px solid #D91E2A}
+h2{color:#F5C451;border-bottom-color:rgba(245,196,81,.25)}
+button{background:#171B24;border:1px solid rgba(255,255,255,.09);color:#F8FAFC}
+button.primary,#tabs button.on{background:#D91E2A;border-color:#D91E2A;color:#fff}
+button.gold{background:transparent;border-color:rgba(245,196,81,.6);color:#F5C451}
+button.on{outline-color:#F5C451}
+input,textarea,select{background:#08090C;border:1px solid rgba(255,255,255,.09);color:#F8FAFC}
+#connStatus,#timerHead{color:#F5C451}
+#timerHead{border-color:rgba(245,196,81,.4)}
+body.show-mode #cardChat h2,body.show-mode #cardSongQueue h2{color:#F5C451}
+body.show-mode .tier{border-color:rgba(245,196,81,.45);color:#F5C451}
+body.show-mode #roles button.on{border-color:#F5C451;color:#F5C451}
+#backdrop{background:#08090C;--bd-accent:#F5C451}
+.bd-box{background:rgba(17,20,27,.92);border:1px solid rgba(255,255,255,.09)}
+.chat-input-row{display:flex;gap:8px;align-items:stretch}
+.chat-input-row textarea{flex:1;margin:0;resize:none}
+#send{flex:none;width:auto;padding:6px 16px;font-size:12px;white-space:nowrap}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -330,8 +356,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center"><h2 style="flex:none">AI Crew</h2><div id="crewDots"></div></div>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
-<textarea id="input" rows="2" placeholder="Message your whole AI crew…"></textarea>
-<div class="row"><button class="primary" id="send">Send to Crew</button></div></div>
+<div class="chat-input-row"><textarea id="input" rows="2" placeholder="Message your whole AI crew… (Enter to send)"></textarea><button class="primary" id="send">Send to Crew</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
 <div class="who">Now Playing</div><div class="big" id="nowPlaying">—</div>
