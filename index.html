@@ -344,6 +344,12 @@ code{background:#EFE6D8;color:#3E342A}
 #bdPreview{border-color:rgba(150,120,90,.35)}
 #avenueBar button{flex:1;padding:8px 4px;font-size:13px}
 #avenueBar button.on{outline:2px solid var(--gold,#A9825A);font-weight:600}
+.emoji-bar{display:none;flex-wrap:wrap;gap:4px;padding:6px;background:#FBF7EF;border:1px solid rgba(150,120,90,.3);border-radius:8px;margin:4px 0}
+.emoji-bar.open{display:flex}.emoji-bar button{font-size:18px;padding:3px 6px;background:transparent;border:0}
+.emoji-bar img.sticker{width:44px;height:44px;object-fit:contain;cursor:pointer;border-radius:6px}
+#audienceBar button{flex:1;padding:7px 4px;font-size:12.5px}#audienceBar button.on{outline:2px solid #A9825A;font-weight:600}
+.msg img.sticker{max-width:120px;max-height:120px;display:block}
+#stickerList img{width:52px;height:52px;object-fit:contain;margin:3px}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -365,6 +371,18 @@ code{background:#EFE6D8;color:#3E342A}
 <main>
 <section>
 <div class="card" data-tabs="settings"><h2>Show Assistant</h2><div class="who">Assistant style</div><div id="rolesHome"></div><small>One shared room: every connected AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button><details class="adv"><summary>Advanced — Assistant job instructions</summary><small>Every connected AI follows the job you pick above. Edit the words here if you want; they stay saved on this device.</small><div id="rolePromptEditors"></div><div class="row"><button class="primary" id="saveRolePrompts">Save Job Instructions</button><button id="resetRolePrompts">Reset to Defaults</button></div><small id="rolePromptStatus"></small></details></div>
+<div class="card" data-tabs="settings"><h2>Your Own Stuff</h2>
+<p><small>Upload your own stickers, pictures, sounds, and background. They stay saved on <b>this device only</b>. Only upload stuff you own or have permission to use.</small></p>
+<label style="display:block;margin-top:8px">😊 Your stickers / pictures</label>
+<input type="file" id="ownStickers" accept="image/*" multiple>
+<div id="stickerList"></div>
+<label style="display:block;margin-top:8px">🔊 Your sound (short MP3/WAV/OGG)</label>
+<input type="file" id="ownSound" accept="audio/*">
+<div id="ownSoundPads" class="row"></div>
+<label style="display:block;margin-top:8px">🖼️ Your background picture</label>
+<input type="file" id="ownBackground" accept="image/*">
+<small id="ownStuffStatus"></small></div>
+
 <div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
 <div class="step">Step 1: Choose an AI</div>
@@ -444,9 +462,13 @@ code{background:#EFE6D8;color:#3E342A}
 <div class="who">What kind of live are you running?</div>
 <div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
 <small id="avenueHint"></small>
+<div class="who">Who are you reaching?</div>
+<div class="row" id="audienceBar" role="group" aria-label="Choose who you are reaching"><button data-audience="buyers">🛒 Buyers</button><button data-audience="musicians">🎤 Musicians</button><button data-audience="followers">❤️ Followers</button></div>
+<small id="audienceHint"></small>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
-<div class="chat-input-row"><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
+<div class="emoji-bar" id="emojiChat"></div>
+<div class="chat-input-row"><button id="emojiChatBtn" title="Smiley faces and your stickers" aria-label="Smiley faces">😊</button><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
@@ -538,6 +560,8 @@ code{background:#EFE6D8;color:#3E342A}
 <div class="row"><h2 style="flex:3" id="whisperTitle">Whisper</h2><button id="whisperClose">Close</button></div>
 <small>Private — host and this person only. Not on the Backdrop.</small>
 <div id="whisperMsgs"></div>
+<div class="emoji-bar" id="emojiWhisper"></div>
+<div class="row"><button id="emojiWhisperBtn" title="Smiley faces and your stickers">😊 Smileys</button></div>
 <textarea id="whisperInput" rows="2" placeholder="You're next… / Payment confirmed, you're #1…"></textarea>
 <button class="primary" id="whisperSend" style="width:100%">Send Whisper</button>
 <div class="person-btns" id="whisperActions"></div>
@@ -546,6 +570,9 @@ code{background:#EFE6D8;color:#3E342A}
 <h2 id="thanksTitle">Send Thanks</h2>
 <div class="row"><button data-thanks="velvet_rose">🌹 Velvet Rose</button><button data-thanks="gold_mic">🎙️ Gold Mic</button></div>
 <div class="row" style="margin-top:8px"><button data-thanks="crown_salute">👑 Crown Salute</button></div>
+<div class="emoji-bar" id="emojiThanks"></div>
+<div class="row" style="margin-top:8px"><button id="emojiThanksBtn">😊 Add a smiley</button></div>
+<div id="thanksStickerPreview"></div>
 <input id="thanksNote" placeholder="Custom thank-you note (optional)" style="margin-top:10px">
 <div class="row"><button class="gold" data-thanks="custom">Send Custom Thanks</button><button id="thanksClose">Cancel</button></div>
 <small>Shows on the Backdrop, plays a chime, +1 Outlaw Top 5 point.</small>
@@ -734,6 +761,14 @@ seller:{label:'Seller Live',mode:'selling',hint:'Products, pricing and marketing
 prompt:"SELLER LIVE — this host sells products live. Help market their stuff: plain honest product talk, pricing help (affordable and profitable, a little below others, never higher), sizing/shipping/returns answers, gift ideas, bundle and live-only offers, and always point buyers to the host's own store link when it helps. Honest claims only: never invent prices, discounts, stock, scarcity, shipping cutoffs, delivery dates, order status, or tracking numbers. Order-specific issues go to email/DM support. Manager help: recap of what featured/sold, top supporters, captions, follow-up DMs."},
 creator:{label:'Creator Live',mode:'panel',hint:'Content, hooks and engagement — your assistant helps you grow the room.',queue:'Content Queue',add:'+ Add Idea',now:'On Now',up:'Up Next',play:'Next Up',name:'Creator / Guest',title:'Topic / Idea',ask:'Ask for hooks, captions, or engagement ideas… (Enter to send)',roles:['Content Helper','Engagement Helper','Manager'],
 prompt:"CREATOR LIVE — this host makes content and grows an audience. Help with scroll-stopping hooks, opening lines, captions, titles, topics, Q&A flow, polls, shout-outs, and keeping chat engaged and kind. Suggest simple repeatable segments the host can run every live. Never invent follower counts, earnings, or platform rules. Manager help: recap of topics/guests, top supporters, captions, clips to post, follow-up DMs."}};
+const AUDIENCES={
+buyers:{label:'Buyers',hint:'Reaching buyers — help sells honestly: clear prices, gift ideas, and your store link.',prompt:'AUDIENCE: BUYERS. The host is marketing to buyers. Help them sell honestly — clear prices, real benefits, gift angles, sizing/shipping/returns answers, and sending people to the host store link. Never invent prices, discounts, stock, order status, or delivery dates.'},
+musicians:{label:'Musicians',hint:'Reaching musicians — help with songs, queue, Jury scores, and getting artists heard.',prompt:'AUDIENCE: MUSICIANS. The host is reaching other musicians and songwriters. Help artists get heard — queue and paid-skip fairness, Jury scores, dedications, song feedback, hooks, and follow-up thank-yous. Never overwrite or claim a writer lyrics; the writer words stay theirs.'},
+followers:{label:'Followers',hint:'Reaching followers — help grow the room: hooks, shout-outs, thanks, and captions.',prompt:'AUDIENCE: FOLLOWERS. The host is growing and keeping followers. Help with hooks, shout-outs, thank-yous, polls, captions, and simple repeatable segments people come back for. Never invent follower counts, earnings, or platform rules.'}};
+let audience=LS.get('hub.audience','musicians');if(!AUDIENCES[audience])audience='musicians';
+function paintAudience(){document.querySelectorAll('#audienceBar button').forEach(b=>b.classList.toggle('on',b.dataset.audience===audience));const h=$('audienceHint');if(h)h.textContent=AUDIENCES[audience].hint}
+document.querySelectorAll('#audienceBar button').forEach(b=>b.onclick=()=>{audience=b.dataset.audience;LS.set('hub.audience',audience);paintAudience()});
+paintAudience();
 let avenue=LS.get('hub.avenue','music');if(!AVENUES[avenue])avenue='music';
 let avenuePrompts=LS.get('hub.avenuePrompts',{});
 const avenuePrompt=()=>avenuePrompts[avenue]||AVENUES[avenue].prompt;
@@ -772,7 +807,7 @@ function paintRoleEditors(){$('rolePromptEditors').innerHTML='<label>'+AVENUES[a
 paintRoleEditors();applyAvenue(false);
 $('saveRolePrompts').onclick=()=>{const ae=$('avenuePromptEdit');if(ae){avenuePrompts[avenue]=ae.value.trim()||AVENUES[avenue].prompt;LS.set('hub.avenuePrompts',avenuePrompts)}document.querySelectorAll('[data-role-prompt]').forEach(t=>{rolePrompts[t.dataset.rolePrompt]=t.value.trim()||ROLE_DEFAULTS[t.dataset.rolePrompt]});LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Saved on this device.'};
 $('resetRolePrompts').onclick=()=>{rolePrompts=Object.assign({},ROLE_DEFAULTS);avenuePrompts={};LS.set('hub.rolePrompts',rolePrompts);LS.set('hub.avenuePrompts',avenuePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Back to the default job instructions.'};
-const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" — '+AVENUES[avenue].label+'. House rules: '+settings.rules+'\n\n'+avenuePrompt()+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
+const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" — '+AVENUES[avenue].label+'. House rules: '+settings.rules+'\n\n'+avenuePrompt()+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+AUDIENCES[audience].prompt+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
 async function callAI(which,text,transcript){
  const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
  if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)throw new Error('Gemini: no key saved yet. Paste your Gemini API key in Settings / Docks and Save.');
@@ -1222,5 +1257,31 @@ $('saveLicense').onclick=()=>{const v=$('licenseKey').value.trim();
 $('clearLicense').onclick=()=>{localStorage.removeItem('hub.licenseKey');paintLicense()};
 paintLicense();
 if(!crewHistory.length)addMsg('Show Assistant','Welcome. Connect an AI in Settings, then talk here.');
+
+// Smileys, stickers, and your own uploads (saved on this device only)
+const EMOJIS=['😊','😂','❤️','🔥','👏','🙏','🌹','👑','🎵','🎤','⭐','💯','😍','🥰','👍','🎉','💃','🕺','😎','🤠','💖','✨','🎁','🛒'];
+let stickers=LS.get('hub.stickers',[]);
+function stickerImg(src,name){const i=document.createElement('img');i.className='sticker';i.src=src;i.alt=name||'sticker';i.title=name||'sticker';return i}
+function buildPicker(barId,targetId,kind){
+ const bar=$(barId);if(!bar)return;bar.innerHTML='';
+ EMOJIS.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{const t=$(targetId);t.value+=e;t.focus()};bar.appendChild(b)});
+ stickers.forEach(st=>{const i=stickerImg(st.src,st.name);i.onclick=()=>{
+   if(kind==='chat'){const d=document.createElement('div');d.className='msg me';d.innerHTML='<div class="who">You</div>';d.appendChild(stickerImg(st.src,st.name));$('chat').appendChild(d);$('chat').scrollTop=1e9}
+   else if(kind==='whisper'){const d=document.createElement('div');d.appendChild(stickerImg(st.src,st.name));$('whisperMsgs').appendChild(d);$('whisperInput').value+=' 💌 '}
+   else{const pv=$('thanksStickerPreview');pv.innerHTML='';pv.appendChild(stickerImg(st.src,st.name));$('thanksNote').value+=' 💌 '}
+ };bar.appendChild(i)});
+ if(!stickers.length){const sm=document.createElement('small');sm.textContent='Add your own stickers in Settings → Your Own Stuff.';bar.appendChild(sm)}
+}
+function paintPickers(){buildPicker('emojiChat','input','chat');buildPicker('emojiWhisper','whisperInput','whisper');buildPicker('emojiThanks','thanksNote','thanks')}
+[['emojiChatBtn','emojiChat'],['emojiWhisperBtn','emojiWhisper'],['emojiThanksBtn','emojiThanks']].forEach(([b,bar])=>{const el=$(b);if(el)el.onclick=()=>$(bar).classList.toggle('open')});
+function paintStickerList(){const el=$('stickerList');if(!el)return;el.innerHTML='';stickers.forEach((st,i)=>{const w=document.createElement('span');w.appendChild(stickerImg(st.src,st.name));const x=document.createElement('button');x.textContent='✕';x.title='Remove '+st.name;x.onclick=()=>{stickers.splice(i,1);LS.set('hub.stickers',stickers);paintStickerList();paintPickers()};w.appendChild(x);el.appendChild(w)})}
+paintPickers();paintStickerList();
+function ownStatus(m){const el=$('ownStuffStatus');if(el)el.textContent=m}
+const ownSt=$('ownStickers');if(ownSt)ownSt.onchange=e=>{[...e.target.files].slice(0,12).forEach(f=>{if(f.size>1500000){ownStatus('That picture is too big to save here — try a smaller one.');return}const r=new FileReader();r.onload=()=>{stickers.push({name:f.name,src:r.result});try{LS.set('hub.stickers',stickers);ownStatus('Sticker saved on this device. Tap 😊 in chat to use it.')}catch(err){ownStatus('No room left on this device for that sticker.')}paintStickerList();paintPickers()};r.readAsDataURL(f)});e.target.value=''};
+let ownSounds=LS.get('hub.ownSounds',[]);
+function paintOwnSounds(){const el=$('ownSoundPads');if(!el)return;el.innerHTML='';ownSounds.forEach((sd,i)=>{const b=document.createElement('button');b.textContent='🔊 '+sd.name.slice(0,18);b.onclick=()=>{new Audio(sd.src).play()};el.appendChild(b);const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{ownSounds.splice(i,1);LS.set('hub.ownSounds',ownSounds);paintOwnSounds()};el.appendChild(x)})}
+paintOwnSounds();
+const ownSo=$('ownSound');if(ownSo)ownSo.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2000000){ownStatus('That sound is too big to save here — keep it short, under 2 MB.');return}const r=new FileReader();r.onload=()=>{ownSounds.push({name:f.name,src:r.result});try{LS.set('hub.ownSounds',ownSounds);ownStatus('Sound saved on this device.')}catch(err){ownStatus('No room left on this device for that sound.')}paintOwnSounds()};r.readAsDataURL(f);e.target.value=''};
+const ownBg=$('ownBackground');if(ownBg)ownBg.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem('hub2.customBackdrop',r.result)}catch(err){ownStatus('That background is too big to save here — try a smaller picture.');return}if(window.bdState!==undefined){}bdState={...bdState,type:'upload',scrim:.55};LS.set('hub2.backdrop',bdState);applyBackdrop();ownStatus('Background saved on this device and showing on the Backdrop.')};r.readAsDataURL(f);e.target.value=''};
 </script>
 </body></html>
