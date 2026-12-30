@@ -684,6 +684,11 @@ body.seller-live #feedShowcase.on,body.seller-live #feedReview.on{display:block}
 #bdReview{font-size:22px;font-style:italic;margin-top:8px}
 #bdReview .rv-stars{color:#F5C451;font-style:normal}
 @media(max-width:800px){#feedShowcase{width:52%}#feedReview{width:56%;bottom:50px}}
+/* Settings top: compact single row, drawer fits width */
+body:not(.show-mode) #tabs{width:min(640px,100vw);box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:4px;padding:8px}
+body:not(.show-mode) #tabs button{flex:1 1 0;min-width:0;height:32px;padding:4px 2px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-top:56px}
+@media(max-width:480px){body:not(.show-mode) #tabs button{font-size:11px}}
 </style>
 </head>
 
@@ -696,12 +701,12 @@ body.seller-live #feedShowcase.on,body.seller-live #feedReview.on{display:block}
 <div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="hubMatchBtn" title="Choose how your Hub looks">🎨 Match My Backdrop</button><button id="settingsBtn">⚙️ Settings</button></div></header>
 <div id="showBar"><button class="primary" id="showPlayNext">▶ Done — Next Song</button><button id="showSkip">Remove Song</button><button class="gold" id="showBrb">BRB / Pause Show</button></div>
 <nav id="tabs" aria-label="Settings sections">
-<button data-tab="control">Control Room / Queue</button>
-<button data-tab="jury">Outlaw Jury + Top 5</button>
-<button data-tab="audio">Audio + Encore + BRB</button>
-<button data-tab="drops">Drops + Soundboard</button>
-<button data-tab="settings">Settings / Connect / Guide</button>
-<button id="guideBtn2">How to Connect Your AIs</button><button id="closeDrawer">✕ Close</button>
+<button data-tab="control">Queue</button>
+<button data-tab="jury">Jury</button>
+<button data-tab="audio">Audio</button>
+<button data-tab="drops">Drops</button>
+<button data-tab="settings">Settings</button>
+<button id="guideBtn2">Guide</button><button id="closeDrawer">✕ Close</button>
 </nav>
 <div id="drawerScrim"></div>
 <main>
