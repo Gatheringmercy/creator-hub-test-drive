@@ -90,6 +90,8 @@ body.show-mode .timer{font-size:34px}
 #crewMutes button{flex:1;min-width:110px;font-size:12px;padding:6px 4px}
 #crewMutes button.muted{opacity:.55;text-decoration:line-through}
 #crewMutes button.undocked{opacity:.45}
+.member-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a8a8a;margin-right:6px;vertical-align:1px}.member-dot.online{background:#2ecc71}.member-dot.offline{background:#c0392b}
+#aiLog{font-size:11px;color:var(--muted);max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 #copyrightBar{padding:6px 14px;font-size:11px;color:var(--muted);text-align:center}
 @media(max-width:1100px){body.show-mode main{grid-template-columns:1fr}#settingsBtn{flex:1!important}}
 /* Sleek professional broadcast console */
@@ -222,7 +224,7 @@ body:not(.show-mode) main>section{overflow:visible}
 <input id="localModel" placeholder="Model name e.g. llama3.2">
 <div id="localHttpsNotice" style="display:none;border:1px solid #c9a227;border-radius:8px;padding:8px;margin:6px 0">
 <b>Local model on this https page:</b> Browsers block https pages from calling localhost. Open the Hub locally (localhost) or use the local proxy.<br>
-<small>Fastest way: download the tiny local proxy, run it, then open <code>http://localhost:8787</code> and set Local Dock URL to <code>http://localhost:8787/ollama</code> (model <code>llama3.2</code>). Keep Ollama running.<br>
+<small><b>Local Offline</b> until the proxy is running. Fastest way: download the tiny local proxy, run it, keep Ollama running, then click Use Local Proxy — the Hub will try <code>http://localhost:8787/ollama</code>. If your browser still blocks https→localhost, open <code>http://localhost:8787</code> (same Hub, local) instead.<br><button type="button" id="useLocalProxy">Use Local Proxy (localhost:8787/ollama)</button> <button type="button" id="checkLocal">Check Local</button><br>
 Download: <a href="local-hub-proxy.ps1" download>Windows PowerShell proxy</a> ·
 <a href="local-hub-proxy.py" download>Python proxy</a> ·
 <a href="local-hub-proxy.js" download>Node proxy</a> ·
@@ -272,13 +274,14 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <div class="row"><button class="primary" id="saveLicense">Save License Key</button><button id="clearLicense">Remove</button></div>
 <small id="licenseStatus"></small>
 <p><small>Free Test-Drive: no license key needed yet, and this box does not lock anything. Before selling, paid builds verify a per-buyer license key on the server (one buyer, one hub, revocable if resold/shared) and paid backdrop/sound packs unlock from hosted, license-checked files — raw paid assets are never shipped in this page or the public repo. Premium previews stay watermarked PREVIEW until licensed.</small></p></div>
+<div class="card" data-tabs="settings"><h2>AI Logs</h2><small>Technical AI error details live here, not in chat.</small><div id="aiLog">No AI errors logged.</div><button id="clearAiLog" style="margin-top:8px">Clear Logs</button></div>
 </section>
 
 <section>
 <div class="card" id="cardChat" data-tabs="show"><h2>AI Crew Room — Shared</h2>
 <div class="row" id="roles"></div>
-<small>One shared room: every docked AI sees the same labeled history and <b>all of them answer</b> — that is just how it works, no relay button. Tap an AI below to mute/unmute it.</small>
-<div id="crewMutes"></div>
+<small>One shared room: every docked AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small>
+<div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div>
 <div id="chat"></div>
 <textarea id="input" rows="2" placeholder="Message your whole AI crew…"></textarea>
 <div class="row"><button class="primary" id="send">Send to Crew</button><button id="clearCrew">Clear Room History</button></div></div>
@@ -397,7 +400,7 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 <li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li>
 <li>Set OLLAMA_ORIGINS=* before starting Ollama (Windows: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama)</li>
 <li>Keep Ollama running. Hub Local Dock: URL <code>http://localhost:11434</code><button class="copy" data-copy="http://localhost:11434">Copy</button> Model <code>llama3.2</code><button class="copy" data-copy="llama3.2">Copy</button></li></ol>
-<p><b>Important:</b> Browsers block https pages from calling localhost, so Local Ollama cannot answer from the live https Hub URL ("Failed to fetch"). Open the Hub locally (localhost) or use the local proxy:</p><ol>
+<p><b>Important:</b> Browsers block https pages from calling localhost, so Local shows Offline on the live https Hub until the local proxy is running; some browsers still block https→localhost even via the proxy, then open the Hub locally at http://localhost:8787:</p><ol>
 <li>Download the tiny local proxy: <a href="local-hub-proxy.ps1" download>Windows PowerShell</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>LOCAL-OLLAMA.md steps</a></li>
 <li>Windows: <code>powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1</code><button class="copy" data-copy="powershell -ExecutionPolicy Bypass -File .\local-hub-proxy.ps1">Copy</button> &nbsp;or&nbsp; <code>python local-hub-proxy.py</code><button class="copy" data-copy="python local-hub-proxy.py">Copy</button></li>
 <li>Open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> in your browser — that is the same Hub, running locally.</li>
@@ -472,7 +475,7 @@ function applySettings(){
 $('unlockRules').onclick=()=>{$('houseRules').disabled=false;$('houseRules').focus()};
 $('saveSettings').onclick=()=>{settings={show:$('showName').value||'Midnight Outlaw Gospels',mode:$('showMode').value,rules:$('houseRules').value,lowFx:$('lowFx').checked,
  custQueue:$('custQueue').value,custField:$('custField').value,custVote:$('custVote').value,custTop:$('custTop').value};
- LS.set('hub2.settings',settings);applySettings();addMsg('AI Crew','Settings saved on this device.')};
+ LS.set('hub2.settings',settings);applySettings()};
 $('showMode').onchange=()=>{settings.mode=$('showMode').value;applySettings()};
 applySettings();
 // docks — paste once, saved on this device across reloads; removed only by Disconnect
@@ -487,7 +490,7 @@ function dockStatus(){
  $('dotGeneric').className='dot'+(gb?' green':'');
  $('statusGemini').textContent=g?('✓ Gemini saved on this device ('+maskKey(g)+') — no need to paste again.'):'Not connected yet. Paste once and Save.';
  $('statusDeepseek').textContent=d?('✓ DeepSeek saved on this device ('+maskKey(d)+') — no need to paste again.'):'Not connected yet. Paste once and Save.';
- $('statusLocal').textContent=l?('✓ Local Dock saved on this device: '+l+(lm?' · '+lm:'')):'Not saved yet.';
+ $('statusLocal').textContent=l?('✓ Local Dock saved: '+l+(lm?' · '+lm:'')+(location.protocol==='https:'?' · Local Offline until proxy is running (see notice above).':'')):'Not saved yet.';
  $('statusGeneric').textContent=gb?('✓ Generic Dock saved on this device: '+gb+(gm?' · '+gm:'')+(gk?' · key '+maskKey(gk):'')):'Not saved yet.';
  $('key').placeholder=g?'Gemini key saved — paste a new one only to replace it':'Paste your Gemini API key once';
  $('dsKey').placeholder=d?'DeepSeek key saved — paste a new one only to replace it':'Paste your DeepSeek API key once';
@@ -498,15 +501,17 @@ function dockStatus(){
 function localHttpsBlocked(url){return location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(url||'')}
 function paintLocalNotice(){const el=$('localHttpsNotice');if(!el)return;
  const url=($('localUrl').value||localStorage.getItem('hub.localUrl')||'http://localhost:11434').trim();
- el.style.display=localHttpsBlocked(url)?'':'none'}
+ el.style.display=(location.protocol==='https:'&&/localhost|127\.0\.0\.1/i.test(url))?'':'none'}
+function effectiveLocalBase(base){ // https Hub: auto-try the local proxy; browser may still block it (honest Local Offline then)
+ if(location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1):11434/i.test(base))return 'http://localhost:8787/ollama';
+ return base}
 function dots(){dockStatus()}
 function saveDock(fields,label){
  let changed=false;
  fields.forEach(([id,k])=>{const v=$(id).value.trim();if(v){localStorage.setItem(k,v);changed=true}if($(id).type==='password')$(id).value=''});
  dockStatus();
- addMsg('AI Crew',changed?(label+' saved on this device. You do not need to paste it again.'):(label+': nothing new pasted — your saved connection was left as-is.'));
 }
-function disconnect(keys,label){keys.forEach(k=>localStorage.removeItem(k));dockStatus();addMsg('AI Crew',label+' disconnected and removed from this device.')}
+function disconnect(keys,label){keys.forEach(k=>localStorage.removeItem(k));dockStatus()}
 $('saveKey').onclick=()=>saveDock([['key','hub.geminiKey']],'Gemini key');
 $('clearKey').onclick=()=>disconnect(['hub.geminiKey'],'Gemini');
 $('saveDs').onclick=()=>saveDock([['dsKey','hub.deepseekKey']],'DeepSeek key');
@@ -523,10 +528,19 @@ $('localModel').value=localStorage.getItem('hub.localModel')||'llama3.2';
 $('genBase').value=localStorage.getItem('hub.genBase')||'';$('genModel').value=localStorage.getItem('hub.genModel')||'';
 $('localUrl').addEventListener('input',paintLocalNotice);
 dockStatus();
+const up=$('useLocalProxy');if(up)up.onclick=()=>{$('localUrl').value='http://localhost:8787/ollama';localStorage.setItem('hub.localUrl','http://localhost:8787/ollama');dockStatus();checkLocal()};
+const cl=$('checkLocal');if(cl)cl.onclick=()=>checkLocal();
+const cal=$('clearAiLog');if(cal)cal.onclick=()=>{aiLogs=[];LS.set('hub.aiLog',aiLogs);paintAiLog()};
+async function checkLocal(){const saved=(localStorage.getItem('hub.localUrl')||'http://localhost:11434').trim().replace(/\/$/,'');const base=effectiveLocalBase(saved);
+ try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch(base+(base.endsWith('/v1')?'/models':'/api/tags'),{signal:ctl.signal});clearTimeout(t);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  crewOnline.local=true;$('statusLocal').textContent='● Local Online — '+base;}catch(e){crewOnline.local=false;logAI('Local Model','Local Offline check failed at '+base+': '+e.message+' Proxy/Ollama may not be running, or the browser blocked https→localhost. Open http://localhost:8787 if blocked.');$('statusLocal').textContent='● Local Offline — start the proxy + Ollama, or open http://localhost:8787.'}
+ if(window.__paintCrew)window.__paintCrew()}
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:''});
 $('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips').value=pay.tips;$('payLink').value=pay.link;
-$('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone').value,tips:$('priceTips').value,link:$('payLink').value.trim()};LS.set('hub2.pay',pay);renderQR();addMsg('AI Crew','Payment settings saved. Money goes directly to you.')};
+$('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone').value,tips:$('priceTips').value,link:$('payLink').value.trim()};LS.set('hub2.pay',pay);renderQR()};
 function renderQR(){const url=pay.link||location.href;$('qrBox').innerHTML='<small>Viewer submit / pay QR (your link):</small><br><img alt="QR code" width="140" height="140" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(url)+'">'}
 renderQR();
 // shared Crew Room: all docked, unmuted AIs see same labeled history and all answer
@@ -540,9 +554,9 @@ function addMsg(who,text){const d=document.createElement('div');d.className='msg
 const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+' Be helpful, brief, and practical. User says: ';
 async function callAI(which,text,transcript){
  const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
- if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)return 'Gemini: no key saved yet. Paste your Gemini API key above and click Save Key.';
+ if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)throw new Error('Gemini: no key saved yet. Paste your Gemini API key in Settings / Docks and Save.');
   let lastErr='';
-  for(const model of ['gemini-3.8-flash','gemini-flash-latest','gemini-2.5-flash']){
+  for(const model of ['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite']){
    try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);
     const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
      {method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
@@ -553,35 +567,40 @@ async function callAI(which,text,transcript){
     if(r.status===400||r.status===401||r.status===403)break;
    }catch(e){lastErr='Gemini could not be reached ('+model+'): '+(e.name==='AbortError'?'timed out after 25 seconds — check connection and try again':e.message)}
   }
-  return lastErr||'Gemini error: no reply.';}
- if(which==='deepseek'){const key=localStorage.getItem('hub.deepseekKey');if(!key)return 'DeepSeek: no key docked yet.';
+  throw new Error(lastErr||'Gemini error: no reply.');}
+ if(which==='deepseek'){const key=localStorage.getItem('hub.deepseekKey');if(!key)throw new Error('DeepSeek: no key docked yet.');
   const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
    body:JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:prompt}]})});
-  const j=await r.json();return j.choices?.[0]?.message?.content||('DeepSeek error: '+(j.error?.message||r.status));}
- if(which==='local'){const base=(localStorage.getItem('hub.localUrl')||'').trim().replace(/\/$/,'');const model=localStorage.getItem('hub.localModel')||'llama3.2';
-  if(!base)return 'Local Model: no URL docked yet. Save a Local Dock URL first. (Gemini was NOT used.)';
-  if(localHttpsBlocked(base))return 'Local Model failed: Failed to fetch — browsers block https pages from calling '+base+' (mixed content / private-network block). This page is https, your model is http://localhost, so the browser stops the call before it reaches Ollama. Gemini was NOT used. Fix: run the local proxy (Settings / Guide download), open http://localhost:8787, set Local Dock URL to http://localhost:8787/ollama, keep Ollama running with OLLAMA_ORIGINS=*.';
+  const j=await r.json().catch(()=>({}));const t=j.choices?.[0]?.message?.content;if(t)return t;throw new Error('DeepSeek error: '+(j.error?.message||('HTTP '+r.status)));}
+ if(which==='local'){const saved=(localStorage.getItem('hub.localUrl')||'').trim().replace(/\/$/,'');const model=localStorage.getItem('hub.localModel')||'llama3.2';
+  if(!saved)throw new Error('Local Model: no URL docked yet. Save a Local Dock URL first. Gemini was NOT used.');
+  const base=effectiveLocalBase(saved);
   try{
    const isV1=base.endsWith('/v1');
-   const r=await fetch(base+(isV1?'/chat/completions':'/api/chat'),{method:'POST',headers:{'Content-Type':'application/json'},
+   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),20000);
+   const r=await fetch(base+(isV1?'/chat/completions':'/api/chat'),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
     body:JSON.stringify(isV1?{model,messages:[{role:'user',content:prompt}]}:{model,stream:false,messages:[{role:'user',content:prompt}]})});
+   clearTimeout(timer);
    const j=await r.json().catch(()=>({}));
    const txt=isV1?j.choices?.[0]?.message?.content:j.message?.content;
    if(txt)return txt;
-   return 'Local Model error ('+base+', HTTP '+r.status+'): '+(j.error?.message||j.error||'empty reply — is the model name right? Try: ollama pull '+model)+' (Gemini was NOT used.)';
+   throw new Error('Local Model error ('+base+', HTTP '+r.status+'): '+(j.error?.message||j.error||'empty reply — is the model name right? Try: ollama pull '+model)+' Gemini was NOT used.');
   }catch(e){
-   return 'Local Model failed: '+e.message+' — could not reach '+base+'. Exact checks: 1) Ollama is running (ollama serve / app open), 2) model pulled (ollama pull '+model+'), 3) OLLAMA_ORIGINS=* set before starting Ollama, 4) on the https Hub use the local proxy at http://localhost:8787 instead. Gemini was NOT used.';
+   if(e.message&&e.message.startsWith('Local Model error'))throw e;
+   throw new Error('Local Offline: could not reach '+base+' ('+(e.name==='AbortError'?'timed out':e.message)+'). Checks: 1) local proxy running (download in Settings / Guide), 2) Ollama running, 3) model pulled (ollama pull '+model+'), 4) OLLAMA_ORIGINS=* before starting Ollama. Browsers may block https pages from calling localhost even via the proxy — if so open http://localhost:8787 (same Hub, local). Gemini was NOT used.');
   }}
  const base=(localStorage.getItem('hub.genBase')||'').replace(/\/$/,''),key=localStorage.getItem('hub.genKey'),model=localStorage.getItem('hub.genModel');
- if(!base||!model)return 'Generic: dock Base URL + Model first.';
+ if(!base||!model)throw new Error('Generic: dock Base URL + Model first.');
  const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',...(key?{'Authorization':'Bearer '+key}:{})},
-  body:JSON.stringify({model,messages:[{role:'user',content:prompt}]})});const j=await r.json();
- return j.choices?.[0]?.message?.content||('Generic error: '+(j.error?.message||r.status));
+  body:JSON.stringify({model,messages:[{role:'user',content:prompt}]})});const j=await r.json().catch(()=>({}));const t=j.choices?.[0]?.message?.content;if(t)return t;throw new Error('Generic error: '+(j.error?.message||('HTTP '+r.status)));
 }
 const NAMES={gemini:'Gemini',deepseek:'DeepSeek',local:'Local Model',generic:'Generic Dock'};
 const CREW_ORDER=['gemini','deepseek','local','generic'];
 let crewHistory=LS.get('hub.crewHistory',[]); // shared, labeled: [{who,text}]
-let crewMuted=LS.get('hub.crewMuted',{});
+let crewMuted=LS.get('hub.crewMuted',{});let crewOnline={};let aiLogs=LS.get('hub.aiLog',[]);
+function logAI(name,detail){aiLogs.unshift(new Date().toLocaleTimeString()+' — '+name+': '+detail);aiLogs=aiLogs.slice(0,30);LS.set('hub.aiLog',aiLogs);paintAiLog()}
+function paintAiLog(){const el=$('aiLog');if(el)el.textContent=aiLogs.length?aiLogs.join('\n\n'):'No AI errors logged.'}
+function setOnline(w,ok){crewOnline[w]=ok;paintCrewMutes()}
 function isDocked(w){
  if(w==='gemini')return !!(localStorage.getItem('hub.geminiKey')||'').trim();
  if(w==='deepseek')return !!(localStorage.getItem('hub.deepseekKey')||'').trim();
@@ -590,27 +609,28 @@ function isDocked(w){
 function paintCrewMutes(){
  $('crewMutes').innerHTML=CREW_ORDER.map(w=>{
   const docked=isDocked(w),muted=!!crewMuted[w];
-  const label=(muted?'🔇 ':'🔊 ')+NAMES[w]+(docked?'':' (not docked)')+(muted?' — muted':'');
+  const online=docked&&!muted&&crewOnline[w]!==false;
+  const status=!docked?'Offline':muted?'Muted':online?'Online':'Offline';
+  const label='<span class="member-dot '+(online?'online':'offline')+'"></span>'+NAMES[w]+' · '+status;
   return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
  document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
-  const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();
-  addMsg('AI Crew',NAMES[w]+(crewMuted[w]?' muted — it will not answer until you unmute it.':' unmuted — it answers with the crew again.'));});}
+  const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
 crewHistory.forEach(m=>addMsg(m.who,m.text)); // restore shared room on reopen
-$('clearCrew').onclick=()=>{crewHistory=[];LS.set('hub.crewHistory',crewHistory);$('chat').innerHTML='';addMsg('AI Crew','Crew Room history cleared on this device.')};
+$('clearCrew').onclick=()=>{crewHistory=[];LS.set('hub.crewHistory',crewHistory);$('chat').innerHTML=''};
 let crewBusy=false;
 async function sendCrew(text){
  if(crewBusy)return;crewBusy=true;
  addMsg('You',text);crewRecord('You (Host)',text);
  const targets=CREW_ORDER.filter(w=>isDocked(w)&&!crewMuted[w]);
- if(!targets.length){addMsg('AI Crew','No AI can answer yet: dock at least one AI in Settings / Docks (paste its key once) and make sure it is not muted above.');crewBusy=false;return}
+ if(!targets.length){addMsg('AI Crew','No AI online yet — dock one in Settings.');crewBusy=false;return}
  for(const w of targets){ // each sees the same history, including replies just given
   const wait=addMsg(NAMES[w],'Thinking…');
-  try{const reply=await callAI(w,text,crewTranscript());wait.remove();
-   const label=NAMES[w]+' · '+role;addMsg(label,reply||'No reply returned. Try again.');crewRecord(label,reply||'No reply returned.')}
-  catch(e){wait.remove();addMsg(NAMES[w],'Could not reach it: '+e.message);crewRecord(NAMES[w],'Could not be reached: '+e.message)}}
+  try{const reply=await callAI(w,text,crewTranscript());wait.remove();setOnline(w,true);
+   const label=NAMES[w]+' · '+role;addMsg(label,reply);crewRecord(label,reply)}
+  catch(e){wait.remove();setOnline(w,false);logAI(NAMES[w],e.message);addMsg(NAMES[w],NAMES[w]+' is offline');crewRecord(NAMES[w],NAMES[w]+' is offline')}}
  crewBusy=false;}
 $('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';await sendCrew(t)};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
@@ -733,9 +753,9 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
  const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
 $('juryVerdict').onclick=async()=>{addMsg('AI Crew','Jury verdict coming…');
- try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('AI Crew','Dock an AI first (Settings / Docks) for a Jury verdict.');return}
+ try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('AI Crew','No AI online yet — dock one in Settings.');return}
   addMsg('AI Crew Verdict',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
- catch(e){addMsg('AI Crew','Verdict unavailable: '+e.message)}};
+ catch(e){logAI('AI Crew Verdict',e.message);addMsg('AI Crew','Verdict unavailable.')}};
 renderJury();
 // backdrop vault 12 themes
 const THEMES=[['Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)'],['Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)'],
@@ -856,13 +876,13 @@ async function openWhisper(name,code){
  $('whisperActions').innerHTML=personBtns(name,code);
  $('whisperPanel').classList.add('open');$('whisperMsgs').innerHTML='<small>Opening private chat…</small>';
  try{const d=await socialPost({action:'host_open',name,submission_code:code||null});social._panelMsgs=d.messages||[]}
- catch(e){social._panelMsgs=[];$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+'</small>';addMsg('AI Crew','⚠️ Whisper did not save: '+e.message)}
+ catch(e){social._panelMsgs=[];$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+'</small>';logAI('Hub','Whisper did not save: '+e.message);addMsg('AI Crew','⚠️ Whisper did not save. Try again.')}
  renderSocial();$('whisperInput').focus();
 }
 $('whisperClose').onclick=()=>{$('whisperPanel').classList.remove('open');whisperWith=null};
 $('whisperSend').onclick=async()=>{if(!whisperWith)return;const body=$('whisperInput').value.trim();if(!body)return;$('whisperInput').value='';
  try{const d=await socialPost({action:'host_send',name:whisperWith.name,submission_code:whisperWith.code||null,body});social._panelMsgs=d.messages||[]}
- catch(e){$('whisperInput').value=body;addMsg('AI Crew','⚠️ Whisper did not save: '+e.message);$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+' — your text is back in the box, try Send again.</small>';return}
+ catch(e){$('whisperInput').value=body;logAI('Hub','Whisper did not save: '+e.message);addMsg('AI Crew','⚠️ Whisper did not save. Try again.');$('whisperMsgs').innerHTML='<small>⚠️ Whisper did not save: '+esc(e.message)+' — your text is back in the box, try Send again.</small>';return}
  renderSocial()};
 $('whisperInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('whisperSend').click()}});
 async function blockPerson(name,code,action){
@@ -872,7 +892,7 @@ async function blockPerson(name,code,action){
  songs.list=songs.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.songs',songs);
  q.list=q.list.filter(x=>x.name.toLowerCase()!==name.toLowerCase());if(q.chair.toLowerCase()===name.toLowerCase())q.chair='';LS.set('hub2.cohost',q);
  if(whisperWith&&whisperWith.name===name)$('whisperClose').click();
- try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){addMsg('AI Crew','⚠️ '+(action==='mute'?'Mute':'Block')+' did not save live: '+e.message)}
+ try{await socialPost({action,name,submission_code:code||null,reason:action})}catch(e){logAI('Hub',(action==='mute'?'Mute':'Block')+' did not save: '+e.message);addMsg('AI Crew','⚠️ '+(action==='mute'?'Mute':'Block')+' did not save. Try again.')}
  showAlert(name+(action==='mute'?' muted.':' blocked.'),false);await pollLive();
 }
 document.addEventListener('click',async e=>{
@@ -882,9 +902,9 @@ document.addEventListener('click',async e=>{
  else if(act==='thanks'){thanksFor={name,code};$('thanksTitle').textContent='Send Thanks to '+name;$('thanksMenu').classList.add('open')}
  else if(act==='mute'||act==='block'||act==='report_ban')blockPerson(name,code,act);
  else if(act==='accept')openWhisper(name,code);
- else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){addMsg('AI Crew','⚠️ Decline did not save: '+err.message)}await pollLive()}
+ else if(act==='decline'){try{await socialPost({action:'decline',name,submission_code:code||null})}catch(err){logAI('Hub','Decline did not save: '+err.message);addMsg('AI Crew','⚠️ Decline did not save. Try again.')}await pollLive()}
  else if(act==='unblock'){localBlocked=localBlocked.filter(x=>x.name.toLowerCase()!==name.toLowerCase());LS.set('hub2.blocked',localBlocked);
-  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){addMsg('AI Crew','⚠️ Unblock did not save: '+err.message)}await pollLive()}
+  try{await socialPost({action:'unblock',name,submission_code:code||null})}catch(err){logAI('Hub','Unblock did not save: '+err.message);addMsg('AI Crew','⚠️ Unblock did not save. Try again.')}await pollLive()}
 });
 $('thanksClose').onclick=()=>$('thanksMenu').classList.remove('open');
 document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
@@ -893,12 +913,12 @@ document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
  $('thanksMenu').classList.remove('open');$('thanksNote').value='';
  LS.set('hub2.thanks',{name:thanksFor.name,label,note,t:Date.now()});
  try{await socialPost({action:'thanks',name:thanksFor.name,kind,note})}
- catch(e){addMsg('AI Crew','⚠️ Thanks did not save live: '+e.message)}
+ catch(e){logAI('Hub','Thanks did not save: '+e.message);addMsg('AI Crew','⚠️ Thanks did not save. Try again.')}
  showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);playSfx('chime');await pollLive();
 });
 $('sideChatMode').onchange=async()=>{social.mode=$('sideChatMode').value;LS.set('hub2.sideChatMode',social.mode);
- try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){addMsg('AI Crew','⚠️ Side-chat mode did not save: '+e.message)}
- addMsg('AI Crew','Side-chat mode: '+$('sideChatMode').selectedOptions[0].textContent)};
+ try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){logAI('Hub','Side-chat mode did not save: '+e.message);addMsg('AI Crew','⚠️ Side-chat mode did not save. Try again.')}
+ };
 // viewer tracking / reply
 $('myName').value=localStorage.getItem('hub2.myName')||'';$('myCode').value=localStorage.getItem('hub2.myCode')||'';
 $('myCheck').onclick=async()=>{localStorage.setItem('hub2.myName',$('myName').value.trim());localStorage.setItem('hub2.myCode',$('myCode').value.trim());await pollLive()};
