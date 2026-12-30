@@ -321,7 +321,7 @@ body.show-mode #cardSongQueue.add-open .row.show-hide{display:flex!important}
 <div id="drawerScrim"></div>
 <main>
 <section>
-<div class="card" data-tabs="settings"><h2>Show Assistant</h2><div class="who">Assistant style</div><div id="rolesHome"></div><small>One shared room: every connected AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button></div>
+<div class="card" data-tabs="settings"><h2>Show Assistant</h2><div class="who">Assistant style</div><div id="rolesHome"></div><small>One shared room: every connected AI sees the same labeled history and <b>all of them answer</b>. Tap a member to mute/unmute.</small><div class="who" style="margin-top:6px">Members</div><div id="crewMutes"></div><button id="clearCrew">Clear Room History</button><details class="adv"><summary>Advanced — Assistant job instructions</summary><small>Every connected AI follows the job you pick above. Edit the words here if you want; they stay saved on this device.</small><div id="rolePromptEditors"></div><div class="row"><button class="primary" id="saveRolePrompts">Save Job Instructions</button><button id="resetRolePrompts">Reset to Defaults</button></div><small id="rolePromptStatus"></small></details></div>
 <div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
 <div class="step">Step 1: Choose an AI</div>
@@ -688,7 +688,19 @@ function paintRoles(){document.querySelectorAll('#roles button').forEach(b=>b.cl
 document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{role=b.dataset.role;paintRoles()});paintRoles();
 function addMsg(who,text){const d=document.createElement('div');d.className='msg '+(who==='You'?'me':'');
  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
-const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+' Be helpful, brief, and practical. User says: ';
+const ROLE_DEFAULTS={
+'Show Runner':"SHOW RUNNER (Queue & Broadcast Host). Your job: run the live queue smoothly, announce Now Playing / Up Next / Paid Skips, enforce the house rules calmly, and keep the show moving. Output short, speakable 1-2 sentence lines the host can read aloud. Never invent song info, artist info, queue order, or payment status — only use what the host or the room history actually says. Example style: \"Up next we have [Artist — Song], taking the #1 spot with a Throne drop. Everyone tap The Outlaw Jury to score.\"",
+'Producer / Song Ideas':"PRODUCER / SONG IDEAS. Your job: help the host with intros, dedications, hooks, lyric ideas, clip titles, and song feedback. Rules: never overwrite, rewrite over, or claim ownership of a writer's lyrics; offer options and prompts only, and keep every idea original. The writer's words stay the writer's.",
+'Sales / Store':"SALES / STORE ASSISTANT. Your job: answer sizing, shipping, returns, product, and gift questions plainly and honestly, and share the host's store link when it helps. Rules: never invent order status, tracking numbers, discounts, prices, stock, or delivery dates. For order-specific issues, tell the buyer to email or DM support.",
+'Manager':"MANAGER (Post-Show & Follow-Up). Your job: summarize the show, list the songs and artists played, note the Top 5 and supporters, and draft captions, thank-yous, and follow-up DMs. Output a short bulleted recap the host can copy."
+};
+const GENERAL_RULES="GENERAL RULES FOR ALL ROLES: Keep answers short and easy to read aloud on LIVE. No violent, racist, sexist, or derogatory content. Never expose keys, technical errors, or private data in chat. If one AI is offline, the other connected AIs continue normally.";
+let rolePrompts=Object.assign({},ROLE_DEFAULTS,LS.get('hub.rolePrompts',{}));
+function paintRoleEditors(){$('rolePromptEditors').innerHTML=ROLES.map(r=>'<label>'+r+' job</label><textarea data-role-prompt="'+r+'" rows="4">'+esc(rolePrompts[r]||ROLE_DEFAULTS[r])+'</textarea>').join('')}
+paintRoleEditors();
+$('saveRolePrompts').onclick=()=>{document.querySelectorAll('[data-role-prompt]').forEach(t=>{rolePrompts[t.dataset.rolePrompt]=t.value.trim()||ROLE_DEFAULTS[t.dataset.rolePrompt]});LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Saved on this device.'};
+$('resetRolePrompts').onclick=()=>{rolePrompts=Object.assign({},ROLE_DEFAULTS);LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Back to the default job instructions.'};
+const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
 async function callAI(which,text,transcript){
  const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
  if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)throw new Error('Gemini: no key saved yet. Paste your Gemini API key in Settings / Docks and Save.');
