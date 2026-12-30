@@ -639,7 +639,26 @@ body.show-mode main{grid-template-columns:minmax(190px,232px) minmax(0,1fr) minm
 #bdApplied{font-size:11.5px;color:#9fd8a8}
 #themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:6px!important}
 </style>
+<style>
+/* Consistent buttons — one size everywhere, primary / secondary / danger only */
+button:not(.bdp-tile){box-sizing:border-box;min-height:32px!important;padding:5px 10px!important;border-radius:7px!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;line-height:1.15!important;letter-spacing:.01em!important;text-transform:none!important;background:#1E293B!important;border:1px solid rgba(148,163,184,.28)!important;color:#E5EDF7!important;cursor:pointer;vertical-align:middle}
+button:not(.bdp-tile):hover{background:#263449!important;border-color:rgba(148,163,184,.5)!important}
+button:focus-visible{outline:2px solid #94A3B8!important;outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary,#send,#tabs button.on{background:#3B4A63!important;border-color:#5B6B85!important;color:#F8FAFC!important}
+button.primary:hover,#send:hover{background:#465873!important}
+button.gold{background:#1E293B!important;border-color:rgba(148,163,184,.28)!important;color:#E5EDF7!important}
+button.danger,#frontSkip,#showSkip,#skipSong,[id^="clear"],[id*="Block"],[id*="block"]{background:transparent!important;border-color:rgba(190,90,90,.55)!important;color:#E8A0A0!important}
+button.danger:hover,#frontSkip:hover,#showSkip:hover,#skipSong:hover,[id^="clear"]:hover{background:rgba(140,58,58,.18)!important;border-color:rgba(190,90,90,.8)!important}
+button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!important;background:#263449!important;color:#F8FAFC!important}
+#emojiChatBtn{width:36px;font-size:15px!important;padding:5px 0!important}
+.emoji-bar button{width:32px;height:32px;padding:0!important;font-size:16px!important;background:transparent!important;border:0!important}
+.pad{min-height:32px!important}
+.bdp-tile{border-radius:7px!important;font-family:inherit!important}
+@media(max-width:800px){button:not(.bdp-tile){min-height:36px!important}}
+</style>
 </head>
+
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
