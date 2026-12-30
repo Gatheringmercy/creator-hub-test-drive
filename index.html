@@ -342,6 +342,8 @@ code{background:#EFE6D8;color:#3E342A}
 .bd-box{background:rgba(251,247,239,.94);border-color:rgba(150,120,90,.3);color:#3E342A}
 .bd-box h3{color:#8A6D4B}
 #bdPreview{border-color:rgba(150,120,90,.35)}
+#avenueBar button{flex:1;padding:8px 4px;font-size:13px}
+#avenueBar button.on{outline:2px solid var(--gold,#A9825A);font-weight:600}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -439,13 +441,16 @@ code{background:#EFE6D8;color:#3E342A}
 
 <section>
 <div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
+<div class="who">What kind of live are you running?</div>
+<div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
+<small id="avenueHint"></small>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
 <div class="chat-input-row"><textarea id="input" rows="2" placeholder="Message your Show Assistant… (Enter to send)"></textarea><button class="primary" id="send">Send</button></div></div>
 
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
-<div class="who">Now Playing</div><div class="big" id="nowPlaying">—</div>
-<div class="who">Up Next</div><div id="upNextSong">—</div>
+<div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
+<div class="who" id="upLabel">Up Next</div><div id="upNextSong">—</div>
 <div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Play Next</button><button id="frontSkip">Skip</button></div>
 <input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
@@ -722,26 +727,52 @@ $('savePay').onclick=()=>{pay={boost:$('priceBoost').value,throne:$('priceThrone
 function renderQR(){const url=pay.link||location.href;$('qrBox').innerHTML='<small>Viewer submit / pay QR (your link):</small><br><img alt="QR code" width="140" height="140" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(url)+'">'}
 renderQR();
 // shared Crew Room: all docked, unmuted AIs see same labeled history and all answer
-let role='Show Runner';
-const ROLES=['Show Runner','Producer / Song Ideas','Sales / Store','Manager'];
-$('roles').innerHTML=ROLES.map(r=>'<button data-role="'+r+'">'+r+'</button>').join('');
-function paintRoles(){document.querySelectorAll('#roles button').forEach(b=>b.classList.toggle('on',b.dataset.role===role))}
-document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{role=b.dataset.role;paintRoles()});paintRoles();
+const AVENUES={
+music:{label:'Music Live',mode:'music',hint:'Songs, queue, Outlaw Jury scoring and Top 5 — your assistant knows the music show.',queue:'Song Queue',add:'+ Add Song',now:'Now Playing',up:'Up Next',play:'Play Next',name:'Artist / Requester Name',title:'Song Title',ask:'Ask about your queue, songs, or the Jury… (Enter to send)',roles:['Show Runner','Producer / Song Ideas','Manager'],
+prompt:"MUSIC LIVE — this is a music show, the biggest part of the Hub. Help run the song queue (Now Playing / Up Next / Paid Skips / Throne #1), announce artists and songs, work The Outlaw Jury scoring (Crown It 10, Fire 8, Smooth 6, Next/Pass) and The Outlaw Top 5, and keep energy up between songs. Producer help: intros, dedications, hooks, clip titles, honest song feedback. Manager help: recap of songs/artists played, Top 5 and supporters, captions and thank-yous. Never invent song info, queue order, Jury scores, or payment status."},
+seller:{label:'Seller Live',mode:'selling',hint:'Products, pricing and marketing — your assistant helps you sell honestly.',queue:'Product Lineup',add:'+ Add Product',now:'Showing Now',up:'Coming Up',play:'Feature Next',name:'Seller / Brand',title:'Product',ask:'Ask about products, pricing, or marketing… (Enter to send)',roles:['Sales / Store','Marketing Helper','Manager'],
+prompt:"SELLER LIVE — this host sells products live. Help market their stuff: plain honest product talk, pricing help (affordable and profitable, a little below others, never higher), sizing/shipping/returns answers, gift ideas, bundle and live-only offers, and always point buyers to the host's own store link when it helps. Honest claims only: never invent prices, discounts, stock, scarcity, shipping cutoffs, delivery dates, order status, or tracking numbers. Order-specific issues go to email/DM support. Manager help: recap of what featured/sold, top supporters, captions, follow-up DMs."},
+creator:{label:'Creator Live',mode:'panel',hint:'Content, hooks and engagement — your assistant helps you grow the room.',queue:'Content Queue',add:'+ Add Idea',now:'On Now',up:'Up Next',play:'Next Up',name:'Creator / Guest',title:'Topic / Idea',ask:'Ask for hooks, captions, or engagement ideas… (Enter to send)',roles:['Content Helper','Engagement Helper','Manager'],
+prompt:"CREATOR LIVE — this host makes content and grows an audience. Help with scroll-stopping hooks, opening lines, captions, titles, topics, Q&A flow, polls, shout-outs, and keeping chat engaged and kind. Suggest simple repeatable segments the host can run every live. Never invent follower counts, earnings, or platform rules. Manager help: recap of topics/guests, top supporters, captions, clips to post, follow-up DMs."}};
+let avenue=LS.get('hub.avenue','music');if(!AVENUES[avenue])avenue='music';
+let avenuePrompts=LS.get('hub.avenuePrompts',{});
+const avenuePrompt=()=>avenuePrompts[avenue]||AVENUES[avenue].prompt;
+let role=AVENUES[avenue].roles[0];
+function paintRoles(){const rs=AVENUES[avenue].roles;if(!rs.includes(role))role=rs[0];
+ $('roles').innerHTML=rs.map(r=>'<button data-role="'+r+'" class="'+(r===role?'on':'')+'">'+r+'</button>').join('');
+ document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{role=b.dataset.role;paintRoles()})}
+function applyAvenue(save){
+ const a=AVENUES[avenue];
+ document.querySelectorAll('#avenueBar button').forEach(b=>b.classList.toggle('on',b.dataset.avenue===avenue));
+ $('avenueHint').textContent=a.hint;
+ $('songQueueTitle').textContent=a.queue;$('addSongTop').textContent=a.add;
+ $('nowLabel').textContent=a.now;$('upLabel').textContent=a.up;
+ $('frontPlayNext').textContent=a.play;$('playNext').textContent=a.play;
+ $('sqName').placeholder=a.name;$('sqTitle').placeholder=a.title;
+ $('input').placeholder=a.ask;
+ settings.mode=a.mode;LS.set('hub2.settings',settings);applySettings();
+ $('songQueueTitle').textContent=a.queue;$('sqName').placeholder=a.name;$('sqTitle').placeholder=a.title;
+ paintRoles();if(window.paintRoleEditors)paintRoleEditors();
+ if(save)LS.set('hub.avenue',avenue);}
+document.querySelectorAll('#avenueBar button').forEach(b=>b.onclick=()=>{avenue=b.dataset.avenue;applyAvenue(true)});
 function addMsg(who,text){const d=document.createElement('div');d.className='msg '+(who==='You'?'me':'');
  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
 const ROLE_DEFAULTS={
 'Show Runner':"SHOW RUNNER (Queue & Broadcast Host). Your job: run the live queue smoothly, announce Now Playing / Up Next / Paid Skips, enforce the house rules calmly, and keep the show moving. Output short, speakable 1-2 sentence lines the host can read aloud. Never invent song info, artist info, queue order, or payment status — only use what the host or the room history actually says. Example style: \"Up next we have [Artist — Song], taking the #1 spot with a Throne drop. Everyone tap The Outlaw Jury to score.\"",
 'Producer / Song Ideas':"PRODUCER / SONG IDEAS. Your job: help the host with intros, dedications, hooks, lyric ideas, clip titles, and song feedback. Rules: never overwrite, rewrite over, or claim ownership of a writer's lyrics; offer options and prompts only, and keep every idea original. The writer's words stay the writer's.",
 'Sales / Store':"SALES / STORE ASSISTANT. Your job: answer sizing, shipping, returns, product, and gift questions plainly and honestly, and share the host's store link when it helps. Rules: never invent order status, tracking numbers, discounts, prices, stock, or delivery dates. For order-specific issues, tell the buyer to email or DM support.",
+'Marketing Helper':"MARKETING HELPER (Seller Live). Your job: help the host market their products — short speakable pitches, honest benefit lines, bundle ideas, gift angles, and simple captions/posts that send people to the host's store link. Pricing help: affordable and profitable, a little below others, never higher; one clear price, no price ranges. Honest claims only: never invent discounts, stock, scarcity, shipping cutoffs, or delivery dates.",
+'Content Helper':"CONTENT HELPER (Creator Live). Your job: hooks, opening lines, captions, titles, topics, and simple repeatable live segments. Keep every idea original and easy to say out loud. Offer options, never take over the creator's voice or claim their content as yours.",
+'Engagement Helper':"ENGAGEMENT HELPER (Creator Live). Your job: keep chat lively and kind — questions to ask the room, poll ideas, shout-out lines for supporters, gentle ways to handle trolls, and smooth topic changes. Short speakable lines only. Never invent follower counts, earnings, or platform rules.",
 'Manager':"MANAGER (Post-Show & Follow-Up). Your job: summarize the show, list the songs and artists played, note the Top 5 and supporters, and draft captions, thank-yous, and follow-up DMs. Output a short bulleted recap the host can copy."
 };
 const GENERAL_RULES="GENERAL RULES FOR ALL ROLES: Keep answers short and easy to read aloud on LIVE. No violent, racist, sexist, or derogatory content. Never expose keys, technical errors, or private data in chat. If one AI is offline, the other connected AIs continue normally.";
 let rolePrompts=Object.assign({},ROLE_DEFAULTS,LS.get('hub.rolePrompts',{}));
-function paintRoleEditors(){$('rolePromptEditors').innerHTML=ROLES.map(r=>'<label>'+r+' job</label><textarea data-role-prompt="'+r+'" rows="4">'+esc(rolePrompts[r]||ROLE_DEFAULTS[r])+'</textarea>').join('')}
-paintRoleEditors();
-$('saveRolePrompts').onclick=()=>{document.querySelectorAll('[data-role-prompt]').forEach(t=>{rolePrompts[t.dataset.rolePrompt]=t.value.trim()||ROLE_DEFAULTS[t.dataset.rolePrompt]});LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Saved on this device.'};
-$('resetRolePrompts').onclick=()=>{rolePrompts=Object.assign({},ROLE_DEFAULTS);LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Back to the default job instructions.'};
-const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" ('+settings.mode+' mode). House rules: '+settings.rules+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
+function paintRoleEditors(){$('rolePromptEditors').innerHTML='<label>'+AVENUES[avenue].label+' instructions</label><textarea id="avenuePromptEdit" rows="5">'+esc(avenuePrompt())+'</textarea>'+AVENUES[avenue].roles.map(r=>'<label>'+r+' job</label><textarea data-role-prompt="'+r+'" rows="4">'+esc(rolePrompts[r]||ROLE_DEFAULTS[r])+'</textarea>').join('')}
+paintRoleEditors();applyAvenue(false);
+$('saveRolePrompts').onclick=()=>{const ae=$('avenuePromptEdit');if(ae){avenuePrompts[avenue]=ae.value.trim()||AVENUES[avenue].prompt;LS.set('hub.avenuePrompts',avenuePrompts)}document.querySelectorAll('[data-role-prompt]').forEach(t=>{rolePrompts[t.dataset.rolePrompt]=t.value.trim()||ROLE_DEFAULTS[t.dataset.rolePrompt]});LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Saved on this device.'};
+$('resetRolePrompts').onclick=()=>{rolePrompts=Object.assign({},ROLE_DEFAULTS);avenuePrompts={};LS.set('hub.rolePrompts',rolePrompts);LS.set('hub.avenuePrompts',avenuePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Back to the default job instructions.'};
+const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" — '+AVENUES[avenue].label+'. House rules: '+settings.rules+'\n\n'+avenuePrompt()+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
 async function callAI(which,text,transcript){
  const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
  if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)throw new Error('Gemini: no key saved yet. Paste your Gemini API key in Settings / Docks and Save.');
@@ -881,13 +912,13 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  const nowClean=(live.now&&!isTestEntry(live.now.artist_name,live.now.title))?live.now:null;
  $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>No songs in line yet. Tap + Add Song.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>No songs in line yet. Tap + Add Song.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{songs.encore[+b.dataset.star].star=true;saveSongs()});
