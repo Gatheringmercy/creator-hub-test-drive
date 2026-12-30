@@ -660,6 +660,31 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 .input-emoji-row{display:flex;gap:6px;align-items:stretch;margin-top:6px}.input-emoji-row textarea,.input-emoji-row input{flex:1;min-width:0;margin:0}
 #juryReview{width:100%;margin-top:6px}
 </style>
+
+<style>
+/* Seller showroom + host-approved customer reviews */
+#feedShowcase,#feedReview{display:none;position:absolute;z-index:4;background:rgba(8,11,16,.82);border:1px solid rgba(194,161,92,.55);border-radius:9px;color:#E8EDF3;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+body.seller-live #feedShowcase.on,body.seller-live #feedReview.on{display:block}
+#feedShowcase{left:9px;top:38px;width:min(44%,230px);padding:8px}
+#feedShowcase .sc-kicker{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#C2A15C}
+#feedShowcase img{width:100%;height:86px;object-fit:cover;border-radius:6px;margin:5px 0;display:none}
+#feedShowcase .sc-name{font-size:14px;font-weight:800;line-height:1.2}
+#feedShowcase .sc-price{font-size:16px;font-weight:900;color:#7ee787}
+#feedShowcase .sc-meta{font-size:11px;color:#CBD5E1;line-height:1.35}
+#feedShowcase .sc-shelf{font-size:10.5px;color:#E8EDF3;border-top:1px solid rgba(148,163,184,.3);margin-top:6px;padding-top:5px;line-height:1.45}
+#feedReview{right:9px;bottom:54px;width:min(48%,270px);padding:7px 9px}
+#feedReview .rv-stars{color:#F5C451;font-size:13px;letter-spacing:.08em}
+#feedReview .rv-text{font-size:12px;font-style:italic;line-height:1.35}
+#feedReview .rv-who{font-size:10.5px;color:#B6C2D2;margin-top:2px}
+.shelf-item,.review-item{display:flex;gap:6px;align-items:center;background:rgba(30,41,59,.82);border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:6px 8px;margin:5px 0;font-size:12px}
+.shelf-item span,.review-item span{flex:1;min-width:0}
+.review-item.pending{border-color:rgba(240,180,41,.55)}
+#bdMerchPhoto{width:min(320px,80%);max-height:240px;object-fit:cover;border-radius:10px;display:none;margin:8px 0}
+#bdShelf{font-size:20px;line-height:1.5}
+#bdReview{font-size:22px;font-style:italic;margin-top:8px}
+#bdReview .rv-stars{color:#F5C451;font-style:normal}
+@media(max-width:800px){#feedShowcase{width:52%}#feedReview{width:56%;bottom:50px}}
+</style>
 </head>
 
 <body data-skin="midnight">
@@ -787,6 +812,8 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
+<div id="feedShowcase"><div class="sc-kicker">🛍️ SHOWROOM SPOTLIGHT</div><img id="feedShowPhoto" alt="Product photo"><div class="sc-name" id="feedShowName"></div><div class="sc-price" id="feedShowPrice"></div><div class="sc-meta" id="feedShowMeta"></div><div class="sc-shelf" id="feedShelf"></div></div>
+<div id="feedReview"><div class="rv-stars" id="feedRvStars"></div><div class="rv-text" id="feedRvText"></div><div class="rv-who" id="feedRvWho"></div></div>
 <div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
 <div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
@@ -825,7 +852,23 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <input id="sellColors" placeholder="Colors">
 </div>
 <input id="sellNote" placeholder="One honest line about it (optional)" style="margin-top:6px">
+<label style="display:block;margin-top:8px">Product photo for the showroom (optional)</label>
+<input type="file" id="sellPhoto" accept="image/*">
 <div class="row"><button class="primary" id="pinProduct">📌 Pin Product</button><button id="unpinProduct">Unpin</button></div>
+<h2 style="margin-top:12px">🛍️ Product Showroom</h2>
+<small>Build tonight's shelf. Fill in a product above, tap <b>Add to Showroom</b>, repeat. Tap <b>Show</b> on any shelf item and it becomes the spotlight in your feed and on the Backdrop. The shelf shows beside you so buyers see what is coming.</small>
+<div class="row" style="margin-top:6px"><button class="primary" id="addToShowroom">Add to Showroom</button><button id="clearShowroom">Clear Shelf</button></div>
+<div id="shelfList"><small>Your showroom shelf is empty.</small></div>
+<h2 style="margin-top:12px">⭐ Customer Reviews</h2>
+<small>Real reviews only — never invent one. A review shows on your live feed <b>only after you approve it</b>. Approved reviews rotate in the feed and on the Backdrop.</small>
+<div class="seller-grid" style="margin-top:6px">
+<input id="rvName" placeholder="Customer name">
+<select id="rvStars" aria-label="Stars"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select>
+</div>
+<textarea id="rvText" rows="2" placeholder="What the customer said, in their words" style="margin-top:6px"></textarea>
+<label style="display:flex;gap:6px;align-items:flex-start;margin-top:6px"><input type="checkbox" id="rvReal" style="margin-top:2px"> This is a real customer review and I have permission to show it.</label>
+<div class="row" style="margin-top:6px"><button class="primary" id="addReview">Add Review</button><button id="toggleReviews">Reviews: On</button></div>
+<div id="reviewList"><small>No reviews yet.</small></div>
 <div class="row" style="margin-top:6px"><button id="soldOne">Sold One (−1 stock)</button><button id="soldOut">Sold Out</button></div>
 <h2 style="margin-top:12px">⚡ Flash Sale</h2>
 <small>Only for a real sale: sale price must be lower than the regular price. No fake countdowns, no fake “only 2 left”.</small>
@@ -1008,6 +1051,8 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 <li><b>Quick Answers:</b> buyers always ask price, sizes, colors, how many left, shipping, and returns. Tap the question, read the answer out loud, or copy it into chat. Write your shipping and returns notes once — plain and true, no invented delivery dates.</li>
 <li><b>Honest claims only:</b> real prices, real stock, real discounts. Never invent order status, tracking numbers, or shipping cutoffs. Order questions go to email or DM support.</li>
 <li><b>TikTok rule:</b> no QR codes, no “scan to pay”, no payment links, and no “DM to buy” on the Backdrop or LIVE screen. Buy links stay in your bio or private chat.</li>
+<li><b>Product Showroom:</b> fill in a product, tap <b>Add to Showroom</b> to build tonight's shelf, add a product photo if you have one. Tap <b>Show</b> on a shelf item and it spotlights in your feed preview and on the Backdrop, with the rest of the shelf listed beside it.</li>
+<li><b>Customer reviews:</b> type a real customer's words, tick the permission box, tap <b>Add Review</b>. Nothing shows until you tap <b>Approve &amp; Show</b> — then approved reviews rotate on your live feed and Backdrop. Never invent a review.</li>
 <li><b>After the live:</b> tap <b>Make Follow-Up Post</b> for a ready caption listing what you showed, then copy and post it. Thank your buyers by name.</li></ol></details>
 <details open><summary>16) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
@@ -1041,7 +1086,7 @@ button.on,#avenueBar button.on,#audienceBar button.on{outline:1px solid #94A3B8!
 </div>
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
-<div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>📌 Pinned Product</h3><div class="bd-name" id="bdMerchName" style="font-size:30px">🛍️ Merch spot</div><div id="bdMerchInfo" style="font-size:22px"></div><div id="bdFlash" style="font-size:24px;font-weight:800"></div></div>
+<div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>🛍️ Product Showroom</h3><img id="bdMerchPhoto" alt="Product photo"><div class="bd-name" id="bdMerchName" style="font-size:30px">🛍️ Merch spot</div><div id="bdMerchInfo" style="font-size:22px"></div><div id="bdFlash" style="font-size:24px;font-weight:800"></div><div id="bdShelf"></div><div id="bdReview"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>Show Assistant</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
 </div></div>
 
@@ -1804,7 +1849,7 @@ const ownSo=$('ownSound');if(ownSo)ownSo.onchange=e=>{const f=e.target.files[0];
 const ownBg=$('ownBackground');if(ownBg)ownBg.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem('hub2.customBackdrop',r.result)}catch(err){ownStatus('That background is too big to save here — try a smaller picture.');return}if(window.bdState!==undefined){}bdState={...bdState,type:'upload',scrim:.55};LS.set('hub2.backdrop',bdState);applyBackdrop();ownStatus('Background saved on this device and showing on the Backdrop.')};r.readAsDataURL(f);e.target.value=''};
 
 // ===== Seller Live completeness: pinned product, flash sale, Q&A, follow-up =====
-let seller=LS.get('hub.seller',{pinned:null,flashEnds:0,ship:'',returns:'',shown:[]});
+let seller=LS.get('hub.seller',{pinned:null,flashEnds:0,ship:'',returns:'',shown:[],showroom:[],reviews:[],reviewsOn:true});seller.showroom=seller.showroom||[];seller.reviews=seller.reviews||[];if(seller.reviewsOn===undefined)seller.reviewsOn=true;let sellPhotoData='';
 const money=v=>{const n=parseFloat(v);return isNaN(n)?'':'$'+n.toFixed(2).replace(/\.00$/,'')};
 function sellerMsg(m){const el=$('sellerMsg');if(el)el.textContent=m||''}
 function pinLine(p){if(!p)return '';const bits=[];if(p.sizes)bits.push('Sizes: '+p.sizes);if(p.colors)bits.push('Colors: '+p.colors);
@@ -1822,7 +1867,61 @@ function paintSeller(){
  if(mi)mi.textContent=p?pinLine(p):'';
  if($('shipNote')&&document.activeElement!==$('shipNote'))$('shipNote').value=seller.ship||'';
  if($('returnNote')&&document.activeElement!==$('returnNote'))$('returnNote').value=seller.returns||'';
+ paintShowroom();paintReviews();
  paintFlash()}
+
+const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+let rvIdx=0;
+function approvedReviews(){return seller.reviews.filter(r=>r.approved)}
+function paintShowroom(){
+ const p=seller.pinned,sc=$('feedShowcase');
+ if(sc){sc.classList.toggle('on',!!p);
+  if(p){$('feedShowName').textContent=p.name;$('feedShowPrice').textContent=money(p.price)+(p.was&&parseFloat(p.price)<parseFloat(p.was)?'  (was '+money(p.was)+')':'');
+   $('feedShowMeta').textContent=[pinLine(p),p.note].filter(Boolean).join(' · ');
+   const im=$('feedShowPhoto');if(p.photo){im.src=p.photo;im.style.display='block'}else im.style.display='none';
+   const shelf=seller.showroom.filter(x=>x.name!==p.name);
+   $('feedShelf').innerHTML=shelf.length?('<b>Also in the showroom:</b><br>'+shelf.map(x=>esc(x.name)+' — '+esc(money(x.price))).join('<br>')):''}}
+ const bp=$('bdMerchPhoto');if(bp){if(p&&p.photo){bp.src=p.photo;bp.style.display='block'}else bp.style.display='none'}
+ const bs=$('bdShelf');if(bs){const shelf=seller.showroom.filter(x=>!p||x.name!==p.name);
+  bs.innerHTML=shelf.length?('<b>Also in the showroom:</b> '+shelf.map(x=>esc(x.name)+' — '+esc(money(x.price))).join(' · ')):''}
+ const sl=$('shelfList');if(sl){sl.innerHTML=seller.showroom.length?'':'<small>Your showroom shelf is empty.</small>';
+  seller.showroom.forEach((x,i)=>{const d=document.createElement('div');d.className='shelf-item';
+   const sp=document.createElement('span');sp.textContent=(p&&p.name===x.name?'📌 ':'')+x.name+' — '+money(x.price)+(x.stock===0?' · Sold out':x.stock!=null?' · '+x.stock+' left':'');
+   const show=document.createElement('button');show.className='primary';show.textContent='Show';
+   show.onclick=()=>{seller.pinned={...x,pinnedAt:Date.now()};if(!seller.shown.includes(x.name))seller.shown.push(x.name);saveSeller();sellerMsg('Showing '+x.name+' in the showroom spotlight.')};
+   const del=document.createElement('button');del.textContent='✕';del.title='Remove from shelf';
+   del.onclick=()=>{seller.showroom.splice(i,1);saveSeller()};
+   d.append(sp,show,del);sl.appendChild(d)})}}
+function paintReviews(){
+ const list=$('reviewList'),ap=approvedReviews();
+ const tg=$('toggleReviews');if(tg)tg.textContent='Reviews: '+(seller.reviewsOn?'On':'Off');
+ if(list){list.innerHTML=seller.reviews.length?'':'<small>No reviews yet.</small>';
+  seller.reviews.forEach((r,i)=>{const d=document.createElement('div');d.className='review-item'+(r.approved?'':' pending');
+   const sp=document.createElement('span');sp.textContent=stars(r.stars)+' “'+r.text+'” — '+r.name+(r.product?' · '+r.product:'')+(r.approved?'':' · waiting for your approval');
+   d.appendChild(sp);
+   if(!r.approved){const ok=document.createElement('button');ok.className='primary';ok.textContent='Approve & Show';
+    ok.onclick=()=>{r.approved=true;saveSeller();sellerMsg('Review approved — it now shows on your feed.')};d.appendChild(ok)}
+   else{const hide=document.createElement('button');hide.textContent='Hide';
+    hide.onclick=()=>{r.approved=false;saveSeller()};d.appendChild(hide)}
+   const del=document.createElement('button');del.textContent='✕';del.title='Delete review';
+   del.onclick=()=>{seller.reviews.splice(i,1);saveSeller()};d.appendChild(del);list.appendChild(d)})}
+ paintReviewTicker()}
+function paintReviewTicker(){
+ const ap=approvedReviews(),show=seller.reviewsOn&&ap.length>0;
+ const fr=$('feedReview');if(fr)fr.classList.toggle('on',!!show);
+ const br=$('bdReview');
+ if(show){const r=ap[rvIdx%ap.length];
+  $('feedRvStars').textContent=stars(r.stars);$('feedRvText').textContent='“'+r.text+'”';
+  $('feedRvWho').textContent='— '+r.name+(r.product?' · '+r.product:'');
+  if(br)br.innerHTML='<span class="rv-stars">'+stars(r.stars)+'</span> “'+esc(r.text)+'” — '+esc(r.name)}
+ else if(br)br.innerHTML=''}
+setInterval(()=>{if(approvedReviews().length>1){rvIdx++;paintReviewTicker()}},6000);
+function formProduct(){const name=$('sellName').value.trim(),price=$('sellPrice').value;
+ if(!name){sellerMsg('Type the product name first.');return null}
+ if(price===''||parseFloat(price)<0){sellerMsg('Type the real price first — one clear price.');return null}
+ return{name,price,was:$('sellWas').value,sizes:$('sellSizes').value.trim(),colors:$('sellColors').value.trim(),
+  stock:$('sellStock').value===''?null:Math.max(0,parseInt($('sellStock').value)||0),
+  note:$('sellNote').value.trim(),photo:sellPhotoData||''}}
 function paintFlash(){
  const left=seller.flashEnds?Math.max(0,seller.flashEnds-Date.now()):0;
  const mm=String(Math.floor(left/60000)).padStart(2,'0'),ss=String(Math.floor(left%60000/1000)).padStart(2,'0');
@@ -1840,9 +1939,7 @@ $('pinProduct').onclick=()=>{const name=$('sellName').value.trim(),price=$('sell
  const was=$('sellWas').value;
  if(was!==''&&parseFloat(price)>=parseFloat(was))sellerMsg('Heads up: that is not a sale price. Fix the regular price or clear it — honest claims only.');
  else sellerMsg('');
- seller.pinned={name,price,was,sizes:$('sellSizes').value.trim(),colors:$('sellColors').value.trim(),
-  stock:$('sellStock').value===''?null:Math.max(0,parseInt($('sellStock').value)||0),
-  note:$('sellNote').value.trim(),pinnedAt:Date.now()};
+ seller.pinned={...formProduct(),pinnedAt:Date.now()};
  if(!seller.shown.includes(name))seller.shown.push(name);
  saveSeller()};
 $('unpinProduct').onclick=()=>{seller.pinned=null;seller.flashEnds=0;saveSeller();sellerMsg('Unpinned.')};
@@ -1869,6 +1966,25 @@ $('makeFollowUp').onclick=()=>{const items=seller.shown.length?seller.shown.map(
  $('followUp').value='Thank you for hanging out on the live tonight! 🙏\nHere is what we showed:\n'+items+'\nMissed something? Check the link in my bio. See you on the next live! ❤️';
  sellerMsg('Follow-up post ready — copy it and post it.')};
 $('copyFollowUp').onclick=async()=>{try{await navigator.clipboard.writeText($('followUp').value);sellerMsg('Post copied.')}catch(e){sellerMsg('Copy did not work here — select the text and copy it.')}};
+
+const spIn=$('sellPhoto');if(spIn)spIn.onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>1500000){sellerMsg('That photo is too big to save here — try a smaller picture.');e.target.value='';return}
+ const r=new FileReader();r.onload=()=>{sellPhotoData=r.result;sellerMsg('Photo ready — tap Pin Product or Add to Showroom.')};r.readAsDataURL(f)};
+$('addToShowroom').onclick=()=>{const prod=formProduct();if(!prod)return;
+ const i=seller.showroom.findIndex(x=>x.name===prod.name);
+ if(i>=0)seller.showroom[i]=prod;else{if(seller.showroom.length>=6){sellerMsg('Shelf holds 6 products — remove one first.');return}seller.showroom.push(prod)}
+ if(!seller.pinned)seller.pinned={...prod,pinnedAt:Date.now()};
+ if(!seller.shown.includes(prod.name))seller.shown.push(prod.name);
+ saveSeller();sellerMsg(prod.name+' is on the showroom shelf.')};
+$('clearShowroom').onclick=()=>{seller.showroom=[];saveSeller();sellerMsg('Showroom shelf cleared.')};
+$('addReview').onclick=()=>{const name=$('rvName').value.trim(),text=$('rvText').value.trim();
+ if(!name||!text){sellerMsg('Type the customer name and their words first.');return}
+ if(!$('rvReal').checked){sellerMsg('Tick the box only if it is a real review with permission — never invent one.');return}
+ seller.reviews.push({name,text,stars:parseInt($('rvStars').value)||5,product:seller.pinned?seller.pinned.name:'',approved:false,at:Date.now()});
+ $('rvName').value='';$('rvText').value='';$('rvReal').checked=false;saveSeller();
+ sellerMsg('Review added. Tap Approve & Show when you are ready for it on your feed.')};
+$('toggleReviews').onclick=()=>{seller.reviewsOn=!seller.reviewsOn;saveSeller();
+ sellerMsg(seller.reviewsOn?'Approved reviews show on your feed.':'Reviews hidden from your feed.')};
 document.querySelectorAll('#avenueBar button').forEach(b=>b.addEventListener('click',()=>setTimeout(paintSeller,0)));
 window.addEventListener('storage',e=>{if(e.key==='hub.seller'){seller=LS.get('hub.seller',seller);paintSeller()}
  if(e.key==='hub.avenue'){avenue=LS.get('hub.avenue',avenue);paintSeller()}});
