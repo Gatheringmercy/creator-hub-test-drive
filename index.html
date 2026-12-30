@@ -68,15 +68,35 @@ button{padding:7px 10px}input,textarea,select{padding:8px;margin-bottom:6px}
 #thanksMenu.open{display:flex}
 #thanksMenu .box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:18px;width:min(380px,92vw)}
 @media(max-width:1100px){body:not(.backdrop-mode){overflow:auto}#app{height:auto}main>section{overflow:visible}}
+/* Clean Show Screen: default mid-show view. Everything else behind Settings. */
+#showBar{display:flex;gap:10px;padding:10px 14px 0;align-items:stretch}
+#showBar button{flex:1;font-size:19px;font-weight:800;padding:14px 10px;border-radius:14px}
+#settingsBtn{flex:0 0 190px!important;background:var(--panel2)}
+body:not(.show-mode) #showBar{display:none}
+body.show-mode #tabs,body.show-mode #headerActions{display:none}
+body.show-mode main{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr)}
+body.show-mode main>section:first-child{display:none}
+body.show-mode main>section{display:flex;flex-direction:column}
+body.show-mode #cardSongQueue{order:1}body.show-mode #cardChat{order:2}
+body.show-mode #chat{height:150px}
+body.show-mode #songList{max-height:32vh;overflow:auto}
+body.show-mode .show-hide{display:none!important}
+body.show-mode .timer{font-size:34px}
+#modeBar{display:flex;gap:8px;padding:8px 14px 0}
+#modeBar button{font-size:16px;font-weight:800;padding:10px 16px}
+#modeBar #showBtn{flex:1}
+@media(max-width:1100px){body.show-mode main{grid-template-columns:1fr}#settingsBtn{flex:1!important}}
 </style></head>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
 <header><h1>🎙️ Outlaw Gospels Live</h1>
 <div class="label">Founding Host Free Test-Drive — not for sale yet. Working room + queue + backdrop + bring-your-own AI keys stored on your device. Preset: <b id="presetName">Midnight Outlaw Gospels</b></div>
-<div class="row" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
-<nav id="tabs">
-<button data-tab="control" class="on">Control Room / Queue</button>
+<div class="row" id="headerActions" style="margin-top:10px;max-width:760px"><button class="gold" id="guideBtn">How to Connect Your AIs</button><button id="brbBtn">BRB / Pause Show</button><button id="backdropBtn">Open Live Backdrop</button></div></header>
+<div id="modeBar"><button class="primary" id="showBtn">▶ Show Screen</button><button id="settingsBtn">⚙️ Settings</button></div>
+<div id="showBar"><button class="primary" id="showPlayNext">▶ Play Next</button><button id="showSkip">⏭️ Skip</button><button class="gold" id="showBrb">BRB / Pause Show</button></div>
+<nav id="tabs" aria-label="Settings sections">
+<button data-tab="control">Control Room / Queue</button>
 <button data-tab="jury">Outlaw Jury + Top 5</button>
 <button data-tab="audio">Audio + Encore + BRB</button>
 <button data-tab="drops">Drops + Soundboard</button>
@@ -144,25 +164,25 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 </section>
 
 <section>
-<div class="card" data-tabs="always"><h2>AI Crew Chat</h2>
+<div class="card" id="cardChat" data-tabs="show control jury audio drops settings"><h2>AI Crew Chat</h2>
 <div class="row" id="roles"></div>
 <label>Talk to</label><select id="aiTarget"><option value="gemini" selected>Gemini</option><option value="deepseek">DeepSeek</option><option value="local">Local Model</option><option value="generic">Generic Dock</option></select>
 <div id="chat"></div>
 <textarea id="input" rows="2" placeholder="Message your AI crew…"></textarea>
 <div class="row"><button class="primary" id="send">Send</button><button class="gold" id="askAll">ASK ALL</button></div></div>
 
-<div class="card" data-tabs="control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
+<div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song / Featured Queue</h2>
 <div class="who">Now Playing — never interrupted</div><div class="big" id="nowPlaying">—</div>
 <div class="who">Up Next (auto: Throne → Bandit Boost → Free FIFO)</div><div id="upNextSong">—</div>
 <div id="songList"></div>
-<input id="sqName" placeholder="Artist / Requester Name">
-<input id="sqTitle" placeholder="Song / Item Title">
-<input id="sqLink" placeholder="Link / Notes">
-<select id="sqTier"><option value="free">FREE</option><option value="boost">BANDIT BOOST — Paid Skip</option><option value="throne">TAKE THE THRONE — #1</option></select>
-<div class="row"><button id="addSong">Add / Submit</button><button class="primary" id="playNext">Play Next</button></div>
-<div class="row" style="margin-top:8px"><button id="markPlayed">Mark Played → Encore</button><button id="skipSong">Skip</button></div>
-<small id="liveSync">Connecting to live queue… Local fallback stays on if the API is unreachable.</small>
-<div id="qrBox" style="margin-top:8px"></div></div>
+<input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
+<input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
+<input class="show-hide" id="sqLink" placeholder="Link / Notes">
+<select class="show-hide" id="sqTier"><option value="free">FREE</option><option value="boost">BANDIT BOOST — Paid Skip</option><option value="throne">TAKE THE THRONE — #1</option></select>
+<div class="row show-hide"><button id="addSong">Add / Submit</button><button class="primary" id="playNext">Play Next</button></div>
+<div class="row show-hide" style="margin-top:8px"><button id="markPlayed">Mark Played → Encore</button><button id="skipSong">Skip</button></div>
+<small class="show-hide" id="liveSync">Connecting to live queue… Local fallback stays on if the API is unreachable.</small>
+<div class="show-hide" id="qrBox" style="margin-top:8px"></div></div>
 
 <div class="card" data-tabs="control"><h2>Co-Host / On-Mic Queue</h2>
 <div class="who">In Chair</div><div class="big" id="inChair">—</div>
@@ -192,20 +212,20 @@ Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small><
 </section>
 
 <section>
-<div class="card" data-tabs="jury"><h2 id="juryTitle">The Outlaw Jury</h2>
+<div class="card" id="cardJury" data-tabs="show jury"><h2 id="juryTitle">The Outlaw Jury</h2>
 <div class="row"><button data-vote="10">👑 Crown It (10)</button><button data-vote="8">🔥 Fire (8)</button></div>
 <div class="row" style="margin-top:8px"><button data-vote="6">🎙️ Smooth (6)</button><button data-vote="0">⏭️ Next / Pass</button></div>
 <div class="meter" style="margin-top:10px"><div id="juryMeter"></div></div>
 <div id="juryText" class="big" style="font-size:20px;margin-top:8px">No votes yet</div>
-<button id="juryVerdict">AI Crew Verdict</button></div>
+<button class="show-hide" id="juryVerdict">AI Crew Verdict</button></div>
 
-<div class="card" data-tabs="jury drops"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
-<input id="dropName" placeholder="Supporter name for drops">
-<div class="row"><button data-drop="Velvet Rose">🌹 Velvet Rose</button><button data-drop="Gold Mic">🎙️ Gold Mic</button></div>
-<div class="row" style="margin-top:8px"><button data-drop="Outlaw Salute">🤠 Outlaw Salute</button><button data-drop="Bandit Boost">⚡ Bandit Boost</button></div>
-<button class="gold" data-drop="Take the Throne" style="width:100%;margin-top:8px">👑 Take the Throne / Crown Drop</button></div>
+<div class="card" id="cardTop" data-tabs="show jury drops"><h2 id="topTitle">The Outlaw Top 5</h2><div id="top5"></div>
+<input class="show-hide" id="dropName" placeholder="Supporter name for drops">
+<div class="row show-hide"><button data-drop="Velvet Rose">🌹 Velvet Rose</button><button data-drop="Gold Mic">🎙️ Gold Mic</button></div>
+<div class="row show-hide" style="margin-top:8px"><button data-drop="Outlaw Salute">🤠 Outlaw Salute</button><button data-drop="Bandit Boost">⚡ Bandit Boost</button></div>
+<button class="gold show-hide" data-drop="Take the Throne" style="width:100%;margin-top:8px">👑 Take the Throne / Crown Drop</button></div>
 
-<div class="card" data-tabs="control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
+<div class="card" id="cardTimer" data-tabs="show control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
 
 <div class="card" data-tabs="audio settings"><h2>Backdrop Vault — 12 Starter Themes</h2><div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
@@ -451,12 +471,21 @@ $('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('inpu
 $('askAll').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';addMsg('You',t);
  for(const w of ['gemini','deepseek','local','generic'])await sendOne(w,t)};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
-// compact tabs: chat always visible, other cards by tab; no page scroll
-function setTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
- document.querySelectorAll('[data-tabs]').forEach(c=>{c.style.display=(c.dataset.tabs==='always'||c.dataset.tabs.split(' ').includes(t))?'':'none'});
- localStorage.setItem('hub.tab',t)}
+// Clean Show Screen default; everything else behind one Settings button (tabs secondary).
+function setTab(t){const show=t==='show';
+ document.body.classList.toggle('show-mode',show);
+ $('showBtn').classList.toggle('on',show);$('settingsBtn').classList.toggle('on',!show);
+ $('settingsBtn').textContent=show?'⚙️ Settings':'⚙️ Settings — tap Show Screen to go back';
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('[data-tabs]').forEach(c=>{c.style.display=c.dataset.tabs.split(' ').includes(t)?'':'none'})}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-setTab(localStorage.getItem('hub.tab')||'control');
+$('showBtn').onclick=()=>setTab('show');
+$('settingsBtn').onclick=()=>setTab(document.body.classList.contains('show-mode')?'settings':'show');
+$('showPlayNext').onclick=()=>$('playNext').click();
+$('showSkip').onclick=()=>$('skipSong').click();
+$('showBrb').onclick=()=>$('brbBtn').click();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('show-mode')&&!document.body.classList.contains('backdrop-mode'))setTab('show')});
+setTab('show');
 // person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
@@ -629,7 +658,8 @@ $('timerReset').onclick=()=>{secs=0;renderT()};renderT();
 // BRB
 let brb=LS.get('hub2.brb',false);
 function renderBrb(){$('bdBrb').style.display=brb?'block':'none';$('bdGrid').style.display=brb?'none':'grid';
- $('brbBtn').textContent=brb?"I'm Back / Resume Live":'BRB / Pause Show'}
+ $('brbBtn').textContent=brb?"I'm Back / Resume Live":'BRB / Pause Show';
+ const sb=$('showBrb');if(sb)sb.textContent=brb?"▶ I'm Back / Resume Live":'BRB / Pause Show'}
 $('brbBtn').onclick=()=>{brb=!brb;LS.set('hub2.brb',brb);renderBrb();
  if(brb){showAlert('Be Right Back — '+settings.show,false);if($('bedAudio').src)$('bedAudio').play().catch(()=>{})}};
 renderBrb();
