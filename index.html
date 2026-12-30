@@ -119,7 +119,7 @@ function renderQ(){
 }
 $('addGuest').onclick=()=>{const v=$('guest').value.trim();if(v){q.list.push(v);$('guest').value='';saveQ()}};
 $('nextGuest').onclick=()=>{q.chair=q.list.shift()||'';saveQ()};
-$('skipGuest').onclick=()=>{q.list.shift();saveQ()};
+$('skipGuest').onclick=()=>{q.chair=q.list.shift()||'';saveQ()};
 $('resetQueue').onclick=()=>{q={chair:'',list:[]};saveQ()};
 window.addEventListener('storage',e=>{if(e.key==='hub.queue'){q=JSON.parse(e.newValue||'{"chair":"","list":[]}');renderQ()}});
 renderQ();
