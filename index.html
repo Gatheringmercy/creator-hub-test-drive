@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="host-vibe-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="premium-backdrops-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -717,6 +717,27 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 </style>
 </head>
 
+
+<style>
+/* Premium backdrops: broadcast-studio sets, glass overlay, glowing guest boxes */
+#bdBg{filter:saturate(1.12) contrast(1.05)}
+#bdScrim{background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 30%,transparent 62%,rgba(0,0,0,.5))!important}
+#backdrop h1{color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.75);border-bottom:2px solid var(--bd-accent)}
+#backdrop .label{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.bd-box{background:rgba(8,10,16,.72)!important;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)!important;border-left:4px solid var(--bd-accent)!important;border-radius:10px!important;box-shadow:0 14px 36px rgba(0,0,0,.45);color:#F8FAFC}
+.bd-box h3{color:var(--bd-accent)!important}
+.guest-box{border-color:var(--bd-accent);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 34px rgba(0,0,0,.5),0 0 26px -6px var(--bd-accent)}
+.guest-box.host-box{box-shadow:0 0 0 2px rgba(255,255,255,.2),0 18px 44px rgba(0,0,0,.55),0 0 44px -8px var(--bd-accent)}
+#feedStage{box-shadow:0 18px 44px rgba(0,0,0,.45)}
+#feedBg{filter:saturate(1.12) contrast(1.05)}
+.feed-guest{box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 16px -4px #C2A15C}
+.bdp-panel{max-width:860px}
+.bdp-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.bdp-thumb{aspect-ratio:16/9}
+.bdp-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.5));pointer-events:none}
+.bdp-tile:hover{transform:translateY(-1px)}
+#themes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+</style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
@@ -1007,7 +1028,7 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <label>Style preset</label><select id="bdPreset"><option>Outlaw</option><option>Neon DJ</option><option>Country</option><option>Psychedelic</option><option>Boutique</option><option>Minimal</option><option>Street / Hip-Hop</option></select>
 <div id="bdPreview"></div><button class="gold" id="bdGenerate" style="width:100%">Generate / Apply Backdrop</button>
 <h2 style="margin-top:14px">Backdrop Vault — Starter Sets</h2>
-<small><b>Pick a set. Guests match automatically.</b> Every backdrop below comes with a matching guest version: when guests join, their boxes show the same set behind them — not their apartment. You stay big in the center, guests sit in neat rows around you, each with a name label. Music sets frame the song queue, Seller sets leave a merch/product spot, Guest Speaker sets frame the talk.</small>
+<small><b>Pick a premium set. Guests match automatically.</b> Music, Hip-Hop/R&amp;B, Indie, Gospel/Outlaw, Seller Showroom, Guest Speaker, Creator, Neon DJ, Country, Psychedelic, Boutique, Graffiti and Minimal — every backdrop below comes with a matching guest version: when guests join, their boxes show the same set behind them — not their apartment. You stay big in the center, guests sit in neat rows around you, each with a name label. Music sets frame the song queue, Seller sets leave a merch/product spot, Guest Speaker sets frame the talk.</small>
 <div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
 <button id="guestStageBtn" style="width:100%;margin-top:8px">👥 Preview Guest Stage (host center + guest boxes)</button>
 <label style="margin-top:10px;display:block">Upload Own Background (image, stays on this device; overlay contrast adjusts automatically)</label>
@@ -1153,7 +1174,7 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 
 <div id="bdPicker" role="dialog" aria-label="Pick your backdrop set"><div class="bdp-panel">
 <div class="bdp-head"><h2>🎬 Pick Your Backdrop Set</h2><button id="bdPickerClose">✕ Close</button></div>
-<p class="bdp-note">Tap a set — it applies right away behind you <b>and</b> behind every guest box, matching. That's the set your live crowd sees.</p>
+<p class="bdp-note">Premium broadcast sets — stage lights, marquee, skyline, showroom. Tap a set: it applies right away behind you <b>and</b> behind every guest box, matching. You stay clear in the center; queue, Jury and Top 5 stay readable. No QR codes or pay links on the live screen, ever.</p>
 <div id="bdPickerGrid"></div>
 <div class="bdp-foot"><button id="bdOpenLive">Open Live Backdrop Screen</button><span id="bdApplied"></span></div>
 </div></div>
@@ -1677,20 +1698,30 @@ $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming�
  catch(e){logAI('Show Assistant',e.message);addMsg('Show Assistant','Verdict unavailable.')}};
 renderJury();
 // Backdrop system: Background Layer (#bdBg) + contrast scrim + Overlay Layer (#bdOverlay queue/timer/Jury/Top5/rules)
-const THEMES=[['🎵 Outlaw Crimson & Gold','linear-gradient(135deg,#4a0e1c,#d4af37)','Music Live'],
-['🎵 Midnight Neon DJ','linear-gradient(135deg,#0b0033,#00e5ff)','Music Live'],
-['🎵 Psychedelic Soul Stage','linear-gradient(135deg,#ff00a8,#7c00ff,#00c2ff)','Music Live'],
-['🎵 Country Sunset / Barn','linear-gradient(135deg,#ff8c42,#7a2e1d)','Music Live'],
-['🛍️ Luxe Black & Gold Boutique','linear-gradient(135deg,#050505,#8a6d1f)','Seller Merch'],
-['🛍️ Clean Modern White / Gold','linear-gradient(135deg,#ffffff,#d4af37)','Seller Merch'],
-['🛍️ Neon Flash Sale','linear-gradient(135deg,#120024,#ff2e88)','Seller Merch'],
-['🔥 Graffiti Street / Hip-Hop','repeating-linear-gradient(45deg,#111827 0 46px,#0a0a12 46px 92px),linear-gradient(135deg,#f59e0b,#dc2626)','Creator / Guests'],
-['🎙️ Late-Night Talk Studio','linear-gradient(135deg,#101827,#334155)','Guest Speaker'],
-['🎙️ Minimal Radio Booth','linear-gradient(135deg,#1f2937,#111827)','Guest Speaker'],
-['✨ Minimal Dark','linear-gradient(135deg,#111,#222)','Any Live'],
-['🖼️ Blank Custom Frame','linear-gradient(135deg,#333,#555)','Any Live'],
-['🇺🇸 American Flag','linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat,repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)','Any Live']];
-const THEME_ACCENTS=['#D4AF37','#00E5FF','#FF00A8','#FF8C42','#D4AF37','#B8860B','#FF2E88','#F59E0B','#94A3B8','#94A3B8','#CCCCCC','#999999','#B22234'];
+// Premium broadcast-studio sets: layered original scenes (stage lights, marquee,
+// skyline, shelving, ring light) with a clear dark center so the host pops.
+// Every host set has a matching guest-box version: same scene behind guests.
+const BDV='radial-gradient(ellipse 64% 66% at 50% 42%,transparent 40%,rgba(0,0,0,.60) 100%)';
+const BDFLOOR=c=>'linear-gradient(180deg,transparent 70%,'+c+' 70.4%,rgba(0,0,0,.82) 100%)';
+const BDBEAMS=(a,b)=>'conic-gradient(from 202deg at 12% -6%,transparent 0deg,'+a+' 14deg,transparent 30deg),conic-gradient(from 128deg at 88% -6%,transparent 0deg,'+b+' 14deg,transparent 30deg)';
+const BDBULBS=c=>'radial-gradient(circle,'+c+' 2.6px,transparent 3.8px) 0 6px/44px 20px repeat-x,radial-gradient(circle,'+c+' 2.6px,transparent 3.8px) 22px 26px/44px 20px repeat-x';
+const BDCURTAIN=c=>'linear-gradient(90deg,'+c+' 0%,transparent 13%,transparent 87%,'+c+' 100%)';
+const THEMES=[
+['🎙️ Midnight Outlaw Studio',[BDV,BDBULBS('rgba(255,214,140,.95)'),BDBEAMS('rgba(255,190,90,.20)','rgba(255,90,90,.16)'),BDCURTAIN('rgba(74,10,22,.92)'),BDFLOOR('rgba(212,175,55,.35)'),'radial-gradient(ellipse 70% 55% at 50% 30%,#7a1626 0%,#2a0a12 58%,#12060a 100%)'].join(','),'Music Live'],
+['🎵 Concert Stage — Music Live',[BDV,BDBEAMS('rgba(0,229,255,.22)','rgba(150,90,255,.22)'),'radial-gradient(circle at 50% 108%,rgba(0,0,0,.95) 0 26%,transparent 27%)','radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.6px) 0 88%/34px 22px repeat-x',BDFLOOR('rgba(0,229,255,.28)'),'linear-gradient(180deg,#0a1030 0%,#1b1050 55%,#070714 100%)'].join(','),'Music Live'],
+['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
+['🎸 Indie Artist Loft',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
+['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
+['🤠 Country Sunset Stage',[BDV,'radial-gradient(circle at 50% 62%,rgba(255,214,140,.95) 0 9%,rgba(255,140,66,.55) 16%,transparent 34%)','repeating-linear-gradient(90deg,rgba(40,18,8,.85) 0 10px,transparent 10px 92px) 0 100%/100% 20% no-repeat','linear-gradient(180deg,transparent 76%,rgba(58,28,12,.9) 76.4%,#1a0f08 100%)','linear-gradient(180deg,#2b1a4a 0%,#8a3b2e 48%,#d97a3a 72%,#3a1c0c 100%)'].join(','),'Music Live'],
+['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
+['🛍️ Seller Merch Showroom',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
+['✨ Luxe Boutique',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
+['🎙️ Late-Night Talk Studio',[BDV,'radial-gradient(circle,rgba(190,220,255,.85) 1.7px,transparent 2.7px) 4px 10%/42px 30px repeat','repeating-linear-gradient(90deg,rgba(148,184,230,.16) 0 3px,transparent 3px 84px)','repeating-linear-gradient(0deg,rgba(148,184,230,.13) 0 3px,transparent 3px 64px)','linear-gradient(180deg,transparent 74%,rgba(8,12,22,.95) 74.4%,#05080f 100%)','radial-gradient(ellipse 65% 55% at 50% 26%,#24365a 0%,#101827 60%,#070b14 100%)'].join(','),'Guest Speaker'],
+['📸 Creator Studio — Ring Light',[BDV,'radial-gradient(circle at 50% 42%,transparent 30%,rgba(255,255,255,.85) 31.5%,rgba(190,220,255,.35) 34%,transparent 38%)','radial-gradient(ellipse 26% 60% at 6% 45%,rgba(190,220,255,.30),transparent 70%)','radial-gradient(ellipse 26% 60% at 94% 45%,rgba(255,190,230,.28),transparent 70%)',BDFLOOR('rgba(150,140,255,.3)'),'linear-gradient(160deg,#1d1b4b 0%,#111827 58%,#070b14 100%)'].join(','),'Creator / Guests'],
+['🎨 Graffiti Street',[BDV,'radial-gradient(circle at 14% 24%,rgba(245,158,11,.55) 0 4%,transparent 9%)','radial-gradient(circle at 86% 20%,rgba(0,229,255,.5) 0 4%,transparent 9%)','radial-gradient(circle at 90% 72%,rgba(255,46,136,.5) 0 5%,transparent 11%)','radial-gradient(circle at 8% 78%,rgba(124,58,237,.55) 0 5%,transparent 11%)','repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 30px)','repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 72px)','linear-gradient(155deg,#26262e 0%,#101016 62%,#08080c 100%)'].join(','),'Creator / Guests'],
+['◐ Minimal Studio',[BDV,'radial-gradient(ellipse 58% 62% at 50% 40%,rgba(255,255,255,.20),transparent 68%)',BDFLOOR('rgba(255,255,255,.22)'),'linear-gradient(180deg,#23272f 0%,#14171d 60%,#0b0d11 100%)'].join(','),'Any Live'],
+['🇺🇸 American Flag',[BDV,'linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat','repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)'].join(','),'Any Live']];
+const THEME_ACCENTS=['#D4AF37','#00E5FF','#F59E0B','#2DD4BF','#FF00A8','#FF8C42','#FF00A8','#D4AF37','#D4AF37','#94B8E6','#A5B4FC','#F59E0B','#CCCCCC','#B22234'];
 // Every host backdrop has a matching guest-box version: guest boxes reuse the exact same background.
 function bdTile([n,g,k],i){return '<button class="bdp-tile" data-theme="'+i+'" title="Apply '+n+' — host + matching guest boxes"><div class="bdp-thumb" style="background:'+g+'"><span class="bdp-host">🎙️</span><span class="bdp-guest l"></span><span class="bdp-guest r"></span><span class="bdp-check">✓ On</span></div><div class="bdp-name">'+n+'</div><div class="bdp-kind">'+k+' · guests match</div></button>'}
 $('themes').innerHTML=THEMES.map(bdTile).join('');

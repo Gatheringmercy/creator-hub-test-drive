@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="host-vibe-1">', 'build version marker');
+has('<meta name="hub-build" content="premium-backdrops-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -95,6 +95,21 @@ for (const id of ['hostVibe','vibeEnergy','vibeStyle','vibeSlang','vibeCuss','vi
 has("vibePrompt()+'\\n\\n'+GENERAL_RULES", 'vibe injected into AI prompt');
 has('Never imitate a racial', 'vibe anti-stereotype guardrail');
 has('HOST VIBE — MAKE THE AI SOUND LIKE YOU', 'guide Host Vibe section');
+
+
+// 8c) Premium backdrop sets: full roster, matching guests, no Christmas/QR.
+for (const name of ['Midnight Outlaw Studio','Concert Stage','Hip-Hop / R&B City Nights',
+  'Indie Artist Loft','Neon DJ Club','Country Sunset Stage','Psychedelic Soul Stage',
+  'Seller Merch Showroom','Luxe Boutique','Late-Night Talk Studio','Creator Studio',
+  'Graffiti Street','Minimal Studio']) {
+  has(name, `premium backdrop set: ${name}`);
+}
+has('Premium broadcast sets', 'picker explains premium sets');
+has('--guest-bg', 'guest boxes match host backdrop');
+check(!/Christmas|Warm Holiday/i.test(html.split('const THEMES=')[1].split('];')[0]),
+  'no Christmas backdrop set');
+check(!/scan to pay/i.test(html.split('id="backdrop"')[1].split('<script>')[0]),
+  'no scan-to-pay on backdrop overlay');
 
 // 9) No published payment links.
 check(!/square\.link|buy\.stripe\.com|checkout\.stripe\.com/i.test(html),
