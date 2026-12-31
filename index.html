@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="release-safety-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="host-vibe-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -758,6 +758,21 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <small id="audienceHint"></small>
 <p><small>Choose once here in Settings. The front screen stays clean for your show.</small></p></div>
 
+<div class="card" data-tabs="settings" id="hostVibe"><h2>🎙️ Host Vibe — Sound Like You</h2>
+<p><small>Every host has a different vibe. Pick yours here and every connected AI matches <b>your</b> show — your words lead. The AI never copies a stereotype; it follows the choices and phrases you give it.</small></p>
+<label>Your energy</label><select id="vibeEnergy"><option value="calm">Calm and steady</option><option value="warm">Warm and friendly</option><option value="hype">Hype — high energy</option><option value="late-night">Late-night smooth</option></select>
+<label>Your style</label><select id="vibeStyle"><option value="hip-hop-rnb">Hip-Hop / R&amp;B</option><option value="country">Country</option><option value="rock">Rock</option><option value="gospel">Gospel / Faith</option><option value="seller">Seller / Shopping</option><option value="comedy">Comedy / Funny</option><option value="late-night">Late-Night Talk</option><option value="plain">Plain and simple</option></select>
+<label>Slang</label><select id="vibeSlang"><option value="none">None — keep it clean and plain</option><option value="light">Light — a little here and there</option><option value="heavy">Heavy — talk like my room talks</option></select>
+<label>Cussing</label><select id="vibeCuss"><option value="none">None</option><option value="natural">Natural — like I talk, kept controlled</option></select>
+<label>Your name on the show</label><input id="vibeHostName" placeholder="e.g. DJ Marcus">
+<label>Your show name</label><input id="vibeShowName" placeholder="e.g. Midnight Outlaw Gospels">
+<label>Who is in your room?</label><input id="vibeAudience" placeholder="e.g. independent artists, night owls, shoppers">
+<label>Your own phrases (one per line — the AI learns from these)</label><textarea id="vibePhrases" rows="3" placeholder="e.g. Let's run it up&#10;Y'all know what time it is"></textarea>
+<div class="row"><button class="primary" id="saveVibe">Save My Vibe</button><button id="previewVibe">▶ Preview Sample Line</button></div>
+<small id="vibeStatus" aria-live="polite"></small>
+<div id="vibePreview" class="msg" style="display:none;margin-top:8px"></div>
+<p><small>Saved on this device only. Change it anytime — the AI follows the new vibe right away.</small></p></div>
+
 <div class="card" data-tabs="settings" id="connectCard"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
 <div class="step">Step 1: Tap to choose another AI</div><div class="connect-hint">Tap the box below and pick from the list — Gemini, DeepSeek, Local AI, and more.</div>
@@ -1122,7 +1137,12 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <li><b>Local AI stuck on Testing:</b> it must answer within 10 seconds. Keep Ollama open and keep the black helper window open. On this computer open <b>http://localhost:8787</b>, then Settings → Connect Your AIs → Local Ollama → <b>Test Local AI</b>. Green Connected means chat uses that same Local AI and model.</li>
 <li><b>Local AI Offline in chat:</b> Local needs no key. Reopen Ollama and the helper, tap Test Local AI until green, then send hello again.</li>
 <li><b>Still red in Self-Check:</b> screenshot the red line exactly. That line names the one thing to fix; do not paste keys or passwords in chat.</li></ul></details>
-<details open><summary>18) HONEST NOTES</summary><ul>
+<details open><summary>18) HOST VIBE — MAKE THE AI SOUND LIKE YOU</summary><ul>
+<li>Go to <b>Settings → Host Vibe</b>. Pick your energy (calm, warm, hype, late-night), your style (Hip-Hop / R&amp;B, country, rock, gospel, seller, comedy, late-night, plain), slang (none / light / heavy), and cussing (none / natural).</li>
+<li>Type your name on the show, your show name, who is in your room, and <b>your own phrases</b> — one per line. That is how the AI knows your vibe: from what <b>you</b> choose and say, never from guessing who you are.</li>
+<li>Tap <b>▶ Preview Sample Line</b> to hear how it sounds. Tap <b>Save My Vibe</b> — saved on this device, every connected AI follows it right away.</li>
+<li>The AI matches your energy and your words respectfully. It never does a stereotype, a fake accent, or a caricature of anybody.</li></ul></details>
+<details open><summary>19) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -1382,7 +1402,25 @@ function paintRoleEditors(){$('rolePromptEditors').innerHTML='<label>'+AVENUES[a
 paintRoleEditors();applyAvenue(false);
 $('saveRolePrompts').onclick=()=>{const ae=$('avenuePromptEdit');if(ae){avenuePrompts[avenue]=ae.value.trim()||AVENUES[avenue].prompt;LS.set('hub.avenuePrompts',avenuePrompts)}document.querySelectorAll('[data-role-prompt]').forEach(t=>{rolePrompts[t.dataset.rolePrompt]=t.value.trim()||ROLE_DEFAULTS[t.dataset.rolePrompt]});LS.set('hub.rolePrompts',rolePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Saved on this device.'};
 $('resetRolePrompts').onclick=()=>{rolePrompts=Object.assign({},ROLE_DEFAULTS);avenuePrompts={};LS.set('hub.rolePrompts',rolePrompts);LS.set('hub.avenuePrompts',avenuePrompts);paintRoleEditors();$('rolePromptStatus').textContent='Back to the default job instructions.'};
-const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" — '+AVENUES[avenue].label+'. House rules: '+settings.rules+'\n\n'+avenuePrompt()+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+AUDIENCES[audience].prompt+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
+
+// Host Vibe: AI matches this host/show. Host words lead; never a stereotype.
+const VIBE_STYLES={'hip-hop-rnb':'Hip-Hop / R&B show energy: confident, rhythmic, call-and-response with the room, shout-outs and run-it-back moments','country':'Country show warmth: plainspoken, story-first, front-porch friendly','rock':'Rock show drive: bold, loud-hearted, keep the crowd fired up','gospel':'Gospel / faith warmth: uplifting, encouraging, testimony-friendly, respectful of faith','seller':'Seller show clarity: friendly, clear prices and benefits, honest urgency only','comedy':'Comedy show timing: playful, quick, kind jokes never at a guest expense','late-night':'Late-night talk smoothness: relaxed, conversational, one-on-one with the room','plain':'Plain and simple: clear, short, easy to follow'};
+const VIBE_ENERGY={calm:'calm and steady',warm:'warm and friendly',hype:'hype, high energy', 'late-night':'late-night smooth and relaxed'};
+let vibe=Object.assign({energy:'warm',style:'plain',slang:'light',cuss:'none',host:'',show:'',audience:'',phrases:''},LS.get('hub.vibe',{}));
+function paintVibe(){$('vibeEnergy').value=vibe.energy;$('vibeStyle').value=vibe.style;$('vibeSlang').value=vibe.slang;$('vibeCuss').value=vibe.cuss;$('vibeHostName').value=vibe.host||'';$('vibeShowName').value=vibe.show||settings.show||'';$('vibeAudience').value=vibe.audience||'';$('vibePhrases').value=vibe.phrases||''}
+function readVibe(){vibe={energy:$('vibeEnergy').value,style:$('vibeStyle').value,slang:$('vibeSlang').value,cuss:$('vibeCuss').value,host:$('vibeHostName').value.trim(),show:$('vibeShowName').value.trim(),audience:$('vibeAudience').value.trim(),phrases:$('vibePhrases').value.trim()};LS.set('hub.vibe',vibe);return vibe}
+function vibePrompt(){const v=vibe;const phrases=v.phrases.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);
+ return 'HOST VIBE — match this host and this show. Energy: '+(VIBE_ENERGY[v.energy]||v.energy)+'. Style: '+(VIBE_STYLES[v.style]||v.style)+'. Slang: '+(v.slang==='none'?'none, keep it clean and plain':v.slang==='heavy'?'heavy, talk the way this room talks, using the host own phrases below':'light, a little here and there')+'. Cussing: '+(v.cuss==='natural'?'natural like the host talks, kept controlled, never at a person':'none')+'.'+(v.host?' Host name on the show: '+v.host+'.':'')+(v.show?' Show name: "'+v.show+'".':'')+(v.audience?' The room is: '+v.audience+'.':'')+(phrases.length?' The host own phrases — echo this voice, do not overuse: '+phrases.map(x=>'"'+x+'"').join(' ')+'.':'')+' HARD RULE: the host words lead. Never imitate a racial, ethnic, gender, or regional stereotype or caricature, never do a fake accent or dialect, and never guess how someone talks from who they are. Match only the energy, style, slang level, and phrases the host chose here. If unsure, keep it plain and respectful.'}
+function vibeSample(){const v=readVibe();const show=v.show||settings.show||'the show';const host=v.host?(' It is '+v.host+'.'):'';
+ const open={calm:'Welcome in, everybody.',warm:'Hey family, welcome in!',hype:'LET\'S GO — we are LIVE!', 'late-night':'Alright now, settle in with me.'}[v.energy]||'Welcome in!';
+ const mid={'hip-hop-rnb':'We got heat in the queue tonight, shout-out to everybody tapping in — run it up and show some love.','country':'Good songs, good people, and a story behind every one of them tonight.',rock:'Turn it up — tonight we go loud and we go honest.',gospel:'We are here to lift somebody up tonight, one song at a time.',seller:'I got good pieces at honest prices tonight — when it is gone, it is gone.',comedy:'Bring your requests and your sense of humor — we are having fun tonight.','late-night':'Good music, real talk, and nobody rushing anywhere.',plain:'Here is what is coming up next on the show.'}[v.style]||'';
+ const phrase=v.phrases.split('\n').map(s=>s.trim()).filter(Boolean)[0];
+ return open+host+' This is '+show+'. '+mid+(phrase?' '+phrase:'')+(v.slang==='heavy'?' Y\'all already know what time it is.':v.slang==='light'?' Let\'s get into it.':'')}
+paintVibe();
+['vibeEnergy','vibeStyle','vibeSlang','vibeCuss'].forEach(id=>$(id).onchange=()=>{readVibe();$('vibeStatus').textContent='✓ Vibe saved on this device. The AI follows it right away.'});
+$('saveVibe').onclick=()=>{readVibe();$('vibeStatus').textContent='✓ Vibe saved on this device. The AI follows it right away.'};
+$('previewVibe').onclick=()=>{const box=$('vibePreview');box.style.display='';box.innerHTML='<b>Sample line in your vibe:</b><br>'+esc(vibeSample())};
+const rolePrompt=()=> 'You are the '+role+' for Outlaw Gospels Live, show "'+settings.show+'" — '+AVENUES[avenue].label+'. House rules: '+settings.rules+'\n\n'+avenuePrompt()+'\n\n'+(rolePrompts[role]||ROLE_DEFAULTS[role]||'')+'\n\n'+AUDIENCES[audience].prompt+'\n\n'+vibePrompt()+'\n\n'+GENERAL_RULES+'\n\nHost says: ';
 async function callAI(which,text,transcript){
  const prompt=rolePrompt()+(transcript?('You are in the shared AI Crew Room. Every docked AI sees this same labeled history and all of you answer the host. Respond as yourself only, in your own voice; you may agree, disagree, or build on what the others said, but do not repeat them word for word and do not speak for them.\n\nCREW ROOM HISTORY:\n'+transcript+'\n\nNow answer the host\'s latest message.') : text);
  if(which==='gemini'){const key=(localStorage.getItem('hub.geminiKey')||'').trim();if(!key)throw new Error('Gemini: no key saved yet. Paste your Gemini API key in Settings / Docks and Save.');

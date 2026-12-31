@@ -80,13 +80,21 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="release-safety-1">', 'build version marker');
+has('<meta name="hub-build" content="host-vibe-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
 const headerText = JSON.stringify(vercel.headers || []);
 check(headerText.includes('no-cache, no-store, must-revalidate'),
   'Vercel no-cache headers for fresh version');
+
+// 8b) Host Vibe present and wired into every AI prompt.
+for (const id of ['hostVibe','vibeEnergy','vibeStyle','vibeSlang','vibeCuss','vibeHostName','vibeShowName','vibeAudience','vibePhrases','saveVibe','previewVibe']) {
+  check(ids.includes(id), `#${id} exists`);
+}
+has("vibePrompt()+'\\n\\n'+GENERAL_RULES", 'vibe injected into AI prompt');
+has('Never imitate a racial', 'vibe anti-stereotype guardrail');
+has('HOST VIBE — MAKE THE AI SOUND LIKE YOU', 'guide Host Vibe section');
 
 // 9) No published payment links.
 check(!/square\.link|buy\.stripe\.com|checkout\.stripe\.com/i.test(html),
