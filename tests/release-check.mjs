@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexO
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('front-clean-2','host-pip build marker');
+has('real-visuals-1','host-pip build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','front-clean-2'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','real-visuals-1'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -241,7 +241,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','front-clean-2'])
+  'browsers never share a camera between tabs','real-visuals-1'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -258,8 +258,8 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="country"','🤠 Country','data-stage-style="gospel"','🙏 Gospel','data-stage-style="rnb"','🌙 R&amp;B',
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
-  'You overrode Auto-Detect','Auto-Detect picked','electric guitar, lightning, amp glow, crowd silhouettes, beat shake',
-  'Genre + your own song visuals ready','front-clean-2'])
+  'You overrode Auto-Detect','Auto-Detect picked','photorealistic, premium real-looking stages',
+  'Genre + your own song visuals ready','real-visuals-1'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
 check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
@@ -273,7 +273,7 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','front-clean-2'])
+  'plays behind the song in the preview and on the Backdrop','real-visuals-1'])
   has(s, `own visual: ${s}`);
 check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
@@ -291,7 +291,24 @@ console.log('OWN VISUAL CHECKS PASSED.');
     check(front.includes(s),`front declutter: ${s} stays front`);
   check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
   check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
-  check(html.includes('front-clean-2'),'front-clean build marker');
+  check(html.includes('real-visuals-1'),'front-clean build marker');
   if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
   console.log('FRONT DECLUTTER CHECKS PASSED.');
+}
+
+
+// Photorealistic genre visuals: real scenes in visuals.js, no cartoon genre art.
+{
+  const visPath=path.join(root,'visuals.js');
+  check(fs.existsSync(visPath),'visuals.js exists');
+  const vis=fs.existsSync(visPath)?fs.readFileSync(visPath,'utf8'):'';
+  for(const g of ['rock','hiphop','country','gospel','rnb','indie','dj'])
+    check(vis.includes(g+':"data:image/webp;base64,'),`photoreal visual embedded: ${g}`);
+  check(vis.length>200000,'visuals.js carries real photo scenes');
+  for(const s of ['ensureGenreVisuals','genreImg','visuals.js','Photorealistic premium genre stage','subtle beat glow'])
+    has(s,`real visuals: ${s}`);
+  check(!html.includes('function bolt(')&&!html.includes('function guitar('),'cartoon genre drawings removed');
+  check(!/square\.link|buy\.stripe\.com/i.test(html+vis),'real visuals add no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (real visuals): ${failures.length}`);process.exit(1)}
+  console.log('REAL VISUALS CHECKS PASSED.');
 }
