@@ -1456,7 +1456,7 @@ function setTab(t){const show=t==='show';
  $('settingsBtn').textContent=show?'⚙️ Settings':'⚙️ Settings — tap Show Screen to go back';
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  document.querySelectorAll('[data-tabs]').forEach(c=>{c.style.display=c.dataset.tabs.split(' ').includes(t)?'':'none'})}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('showBtn').onclick=()=>setTab('show');
 $('settingsBtn').onclick=()=>setTab(document.body.classList.contains('show-mode')?'settings':'show');
 $('closeDrawer').onclick=()=>setTab('show');$('drawerScrim').onclick=()=>setTab('show');$('guideBtn2').onclick=()=>$('guideBtn').click();
@@ -2099,5 +2099,37 @@ document.querySelectorAll('#avenueBar button').forEach(b=>b.addEventListener('cl
 window.addEventListener('storage',e=>{if(e.key==='hub.seller'){seller=LS.get('hub.seller',seller);paintSeller()}
  if(e.key==='hub.avenue'){avenue=LS.get('hub.avenue',avenue);paintSeller()}});
 paintSeller();
+</script>
+<style>
+/* Drawer close failsafe: Close always visible/clickable, toast feedback */
+body:not(.show-mode) #tabs{z-index:90!important}
+#closeDrawer{background:#7E2B2B!important;color:#fff!important;font-weight:700!important;cursor:pointer!important}
+#closeDrawer:active{transform:scale(.96)}
+#drawerToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:#12351f;color:#d9ffe2;border:1px solid #2ecc71;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;display:none;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+<div id="drawerToast" role="status"></div>
+<script>
+/* Standalone drawer-close failsafe: runs even if main script hits an error.
+   Close button, Esc, scrim click, and Show Screen all return to Show Screen. */
+(function(){
+ function toast(){var t=document.getElementById('drawerToast');if(!t)return;
+  t.textContent='\u2713 Back to Show Screen';t.style.display='block';
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},1800)}
+ function closeToShow(){
+  if(document.body.classList.contains('backdrop-mode'))return;
+  var wasOpen=!document.body.classList.contains('show-mode');
+  document.body.classList.add('show-mode');
+  var sb=document.getElementById('settingsBtn');
+  if(sb){sb.classList.remove('on');sb.textContent='\u2699\uFE0F Settings'}
+  var sh=document.getElementById('showBtn');if(sh)sh.classList.add('on');
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.remove('on')});
+  if(wasOpen)toast();
+ }
+ function bind(id){var el=document.getElementById(id);if(!el)return;
+  el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();closeToShow()},true)}
+ bind('closeDrawer');bind('drawerScrim');bind('showBtn');
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!document.body.classList.contains('show-mode')){e.preventDefault();closeToShow()}},true);
+})();
 </script>
 </body></html>
