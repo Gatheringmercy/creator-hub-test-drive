@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="now-playing-stage-1">', 'build version marker');
+has('<meta name="hub-build" content="dj-sound-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -117,6 +117,17 @@ for (const s of ['id="npStage"','id="npEq"','id="bdEq"','id="npTestBtn"','🎵 T
   'NOW PLAYING STAGE — TEST WITH A SONG','Now Playing stage ready',
   'Your song stays on this device']) has(s, `now playing stage: ${s}`);
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'stage adds no payment link');
+
+// DJ Sound: easy presets front+Audio, advanced sliders, mixer graph, honest limits.
+for (const s of ['🎛 DJ Sound — Easy Presets','data-dj-preset="dj"','data-dj-preset="singer"',
+  'data-dj-preset="talk"','data-dj-preset="seller"','data-dj-preset="plain"','id="djTest"','▶ Test Sound',
+  'Advanced sliders','id="djBass"','id="djMid"','id="djTreble"','id="djEcho"','id="djReverb"',
+  'id="djXfade"','id="djXfadeBtn"','id="djMic"','id="djMicBtn"','id="djMusic"','id="djSfx"',
+  'id="djLimiter"','createDynamicsCompressor','createConvolver','lowshelf','highshelf',
+  'hub2.djSound','DJ SOUND — EASY PRESETS','DJ Sound presets ready',
+  'TikTok only hears what your phone/computer sends it','headphones']) has(s, `dj sound: ${s}`);
+check((html.match(/data-dj-preset=/g)||[]).length>=10,'DJ presets on front and in Audio');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'dj sound adds no payment link');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);

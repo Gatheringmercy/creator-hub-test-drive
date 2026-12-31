@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="now-playing-stage-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="dj-sound-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -960,6 +960,7 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok.</small></div>
 <small id="feedMsg"></small>
+<div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="npControls"><b>🎵 Test With A Song</b>
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
@@ -1085,6 +1086,28 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 
 <div class="card" id="cardTimer" data-tabs="control jury"><h2>Show Timer</h2><div class="timer" id="timer">00:00</div>
 <div class="row"><button id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div></div>
+
+<div class="card" data-tabs="audio settings"><h2>🎛 DJ Sound — Easy Presets</h2>
+<p><small>One tap makes your show sound better. Pick a preset, tap <b>Test Sound</b>, done. Experienced? Open <b>Advanced sliders</b> and tune it yourself. Settings save on this device.</small></p>
+<div class="row"><button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button></div>
+<div class="row" style="margin-top:8px"><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain / Off</button><button class="primary" id="djTest">▶ Test Sound</button></div>
+<p id="djMsg" aria-live="polite" style="min-height:20px;font-weight:600"></p>
+<details><summary><b>Advanced sliders — adjust it yourself</b></summary>
+<label>Bass <span id="djBassV"></span></label><input type="range" id="djBass" min="-12" max="12" step="1" style="width:100%">
+<label>Mid (voice) <span id="djMidV"></span></label><input type="range" id="djMid" min="-12" max="12" step="1" style="width:100%">
+<label>Treble (brightness) <span id="djTrebleV"></span></label><input type="range" id="djTreble" min="-12" max="12" step="1" style="width:100%">
+<label>Echo <span id="djEchoV"></span></label><input type="range" id="djEcho" min="0" max="80" step="1" style="width:100%">
+<label>Reverb (room) <span id="djReverbV"></span></label><input type="range" id="djReverb" min="0" max="80" step="1" style="width:100%">
+<label>Crossfade time <span id="djXfadeV"></span></label><input type="range" id="djXfade" min="0" max="10" step="0.5" style="width:100%">
+<div class="row"><button id="djXfadeBtn">⇄ Crossfade Song ⇄ Background</button></div>
+<label>🎤 Mic level <span id="djMicV"></span></label><input type="range" id="djMic" min="0" max="100" step="1" style="width:100%">
+<div class="row"><button id="djMicBtn">🎤 Turn On Mic Monitor (headphones!)</button></div>
+<label>🎵 Music level <span id="djMusicV"></span></label><input type="range" id="djMusic" min="0" max="100" step="1" style="width:100%">
+<label>🔊 Sound effects level <span id="djSfxV"></span></label><input type="range" id="djSfx" min="0" max="100" step="1" style="width:100%">
+<label style="display:block;margin-top:8px"><input type="checkbox" id="djLimiter"> Limiter — stops loud peaks distorting (recommended)</label>
+<label>Limiter strength <span id="djLimitV"></span></label><input type="range" id="djLimit" min="0" max="100" step="1" style="width:100%">
+</details>
+<p><small><b>Honest limits:</b> this shapes sound made inside the Hub (sound pads, test sound, uploaded songs, and same-site song links). It cannot change music playing in another app, and TikTok only hears what your phone/computer sends it — for TikTok to hear Hub sound, route this computer's audio into TikTok Live Studio / OBS as an audio source, or play it out loud near your mic. Mic monitor can squeal through speakers — wear headphones. Some song links from other websites block browser processing; those still play, just without EQ.</small></p></div>
 
 <div class="card" data-tabs="audio settings"><h2>Backdrop Builder / Auto-Theme</h2>
 <p><small><b>How should your Hub look?</b></small></p>
@@ -1256,6 +1279,12 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <li><b>Auto sounds</b> play on their own: Throne fanfare, Jury 10 drumroll + bell + applause, Top 5 guitar sting, Skip record scratch. Uncheck any you do not want.</li>
 <li>Upload <b>your own sounds</b> (short MP3/WAV/OGG you own or have rights to) and they become pads too.</li>
 <li>Every included sound is original/generated by the Hub — safe for livestreams. Never use the TikTok Sounds library on LIVE. Extra packs and custom stingers are paid extras, previewed in Settings only.</li></ul></details>
+<details open><summary>20) DJ SOUND — EASY PRESETS + ADVANCED SLIDERS</summary><ul>
+<li><b>Easy:</b> tap 🎧 DJ, 🎤 Singer, 🗣 Talk, 🛍 Seller, or Plain — on the front screen under Live Feed Preview, or in Settings → Audio. Then tap <b>Test Sound</b> to hear it.</li>
+<li><b>Experienced:</b> Settings → Audio → 🎛 DJ Sound → Advanced sliders: bass / mid / treble EQ, echo, reverb, crossfade time, mic / music / sound-effects balance, and a limiter that stops loud peaks distorting. Everything saves on this device.</li>
+<li><b>Crossfade:</b> set the time, tap ⇄ Crossfade to fade smoothly between the featured song and the background bed.</li>
+<li><b>Mic:</b> Turn On Mic Monitor lets you hear your mic through the mixer — headphones only, or it will squeal.</li>
+<li><b>Honest limits:</b> the mixer shapes Hub sound (pads, test, uploaded songs). It cannot change another app's music. TikTok hears only what you send it — route this computer's audio into TikTok Live Studio / OBS, or play Hub sound near your mic.</li></ul></details>
 <details open><summary>21) NOW PLAYING STAGE — TEST WITH A SONG</summary><ul>
 <li>On the front screen, under Live Feed Preview, tap <b>🎵 Test With A Song</b> and pick an MP3 from your device. The stage lights up: spotlight, dancing equalizer, big artist and song name, and the Outlaw Jury meter. Your song stays on this device — nothing is uploaded.</li>
 <li>No song handy? Tap <b>▶ Play Demo Beat</b> to see the stage move. Tap <b>⏹ Stop</b> to end the test.</li>
@@ -1263,7 +1292,7 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
-<details open><summary>22) HONEST NOTES</summary><ul>
+<details open><summary>23) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -1930,13 +1959,13 @@ function tone(freq,dur,type='sine',gain=.25,slideTo=null,delay=0){if(muted)retur
  const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
  if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t+dur);
  g.gain.setValueAtTime(gain*sfxVol(),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
- o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+ o.connect(g).connect(djIn());o.start(t);o.stop(t+dur+.05)}
 function noise(dur=.3,gain=.2,delay=0,filterFreq=0){if(muted)return;const c=ac(),t=c.currentTime+delay;
  const buf=c.createBuffer(1,Math.max(1,c.sampleRate*dur),c.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
  const s=c.createBufferSource();s.buffer=buf;const g=c.createGain();g.gain.value=gain*sfxVol();
  let node=s;if(filterFreq){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filterFreq;f.Q.value=.8;s.connect(f);node=f}
- node.connect(g).connect(c.destination);s.start(t)}
+ node.connect(g).connect(djIn());s.start(t)}
 function claps(n=26,span=1.1){for(let i=0;i<n;i++)noise(.06,.22,Math.random()*span,1800+Math.random()*1200)}
 function crowdVoices(base=300,n=8){for(let i=0;i<n;i++){const f=base+Math.random()*220;tone(f,.55,'sawtooth',.035,f*1.35,Math.random()*.25)}}
 function playSfx(kind){const seq=(notes,gap=140,type='triangle')=>notes.forEach((n,i)=>tone(n,.35,type,.3,null,i*gap/1000));
@@ -1990,6 +2019,84 @@ $('customSound').onchange=e=>{const f=e.target.files[0];if(!f||customSounds.leng
  const url=URL.createObjectURL(f);customSounds.push({name:f.name,url});
  $('customPads').innerHTML=customSounds.map((s,i)=>'<button data-custom="'+i+'" style="min-height:48px">▶ '+esc(s.name.slice(0,18))+'</button>').join('');
  document.querySelectorAll('[data-custom]').forEach(b=>b.onclick=()=>{if(muted)return;const a=new Audio(customSounds[+b.dataset.custom].url);a.volume=sfxVol();a.play()})};
+
+// DJ Sound: easy presets + advanced WebAudio mixer (EQ/echo/reverb/limiter)
+const DJ_PRESETS={dj:{label:'🎧 DJ',bass:6,mid:1,treble:4,echo:18,reverb:22,xfade:4,mic:70,music:95,sfx:85,limiter:1,limit:70},
+singer:{label:'🎤 Singer',bass:2,mid:4,treble:3,echo:12,reverb:38,xfade:2,mic:95,music:75,sfx:60,limiter:1,limit:60},
+talk:{label:'🗣 Talk',bass:-2,mid:6,treble:2,echo:0,reverb:8,xfade:1,mic:100,music:35,sfx:50,limiter:1,limit:75},
+seller:{label:'🛍 Seller',bass:0,mid:5,treble:3,echo:0,reverb:10,xfade:1,mic:100,music:45,sfx:70,limiter:1,limit:70},
+plain:{label:'Plain',bass:0,mid:0,treble:0,echo:0,reverb:0,xfade:2,mic:80,music:90,sfx:80,limiter:0,limit:50}};
+let djState={preset:'plain',...DJ_PRESETS.plain};
+try{const s=JSON.parse(localStorage.getItem('hub2.djSound')||'null');if(s)djState={...djState,...s}}catch(e){}
+let djNodes=null,djMicStream=null,djMicGain=null;const djRouted=new WeakSet();
+function djSave(){try{localStorage.setItem('hub2.djSound',JSON.stringify(djState))}catch(e){}}
+function djIR(c,secs=1.8){const len=c.sampleRate*secs,buf=c.createBuffer(2,len,c.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}return buf}
+function djGraph(){const c=ac();if(djNodes)return djNodes;
+ const input=c.createGain(),bass=c.createBiquadFilter(),mid=c.createBiquadFilter(),treble=c.createBiquadFilter();
+ bass.type='lowshelf';bass.frequency.value=200;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.9;
+ treble.type='highshelf';treble.frequency.value=4000;
+ const dry=c.createGain(),echo=c.createDelay(1),echoFb=c.createGain(),echoWet=c.createGain();
+ echo.delayTime.value=.28;echoFb.gain.value=.32;
+ const verb=c.createConvolver();verb.buffer=djIR(c);const verbWet=c.createGain();
+ const comp=c.createDynamicsCompressor(),out=c.createGain();
+ input.connect(bass);bass.connect(mid);mid.connect(treble);treble.connect(dry);dry.connect(comp);
+ treble.connect(echo);echo.connect(echoFb);echoFb.connect(echo);echo.connect(echoWet);echoWet.connect(comp);
+ treble.connect(verb);verb.connect(verbWet);verbWet.connect(comp);
+ comp.connect(out);out.connect(c.destination);
+ djNodes={input,bass,mid,treble,echoWet,verbWet,comp,out};djApply(false);return djNodes}
+function djIn(){try{return djGraph().input}catch(e){return ac().destination}}
+function djApply(save=true){const s=djState;
+ if(djNodes){const t=actx.currentTime;djNodes.bass.gain.setTargetAtTime(s.bass,t,.03);
+  djNodes.mid.gain.setTargetAtTime(s.mid,t,.03);djNodes.treble.gain.setTargetAtTime(s.treble,t,.03);
+  djNodes.echoWet.gain.setTargetAtTime(s.echo/100*.7,t,.03);djNodes.verbWet.gain.setTargetAtTime(s.reverb/100*.8,t,.03);
+  djNodes.comp.threshold.setTargetAtTime(s.limiter?-(6+s.limit*.3):0,t,.03);
+  djNodes.comp.ratio.setTargetAtTime(s.limiter?12:1,t,.03);djNodes.comp.knee.setTargetAtTime(s.limiter?6:30,t,.03)}
+ if(djMicGain)djMicGain.gain.value=s.mic/100;
+ const g=$('guestAudio');if(g)g.volume=s.music/100;const vg=$('volGuest');if(vg)vg.value=s.music;
+ if(typeof syncSfxVol==='function')syncSfxVol(s.sfx);
+ const map={djBass:s.bass+' dB',djMid:s.mid+' dB',djTreble:s.treble+' dB',djEcho:s.echo+'%',djReverb:s.reverb+'%',
+  djXfade:s.xfade+'s',djMic:s.mic+'%',djMusic:s.music+'%',djSfx:s.sfx+'%',djLimit:s.limit+'%'};
+ Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el)el.value=djState[id.slice(2).toLowerCase()]??el.value;
+  const lab=$(id+'V');if(lab)lab.textContent=v});
+ const lim=$('djLimiter');if(lim)lim.checked=!!s.limiter;
+ document.querySelectorAll('[data-dj-preset]').forEach(b=>b.classList.toggle('primary',b.dataset.djPreset===s.preset));
+ if(save)djSave()}
+function djSay(t){const m=$('djMsg');if(m)m.textContent=t;const f=$('djFrontMsg');if(f)f.textContent=' '+t}
+function djRouteMedia(el){if(!el||djRouted.has(el))return;try{const u=new URL(el.currentSrc||el.src,location.href);
+ if(u.origin!==location.origin&&u.protocol!=='blob:'&&u.protocol!=='data:')return;
+ const src=ac().createMediaElementSource(el);src.connect(djIn());djRouted.add(el)}catch(e){}}
+document.querySelectorAll('[data-dj-preset]').forEach(b=>b.onclick=()=>{const k=b.dataset.djPreset;
+ djState={preset:k,...DJ_PRESETS[k]};djGraph();djApply();djSay('✓ '+DJ_PRESETS[k].label+' sound on. Tap Test Sound to hear it.')});
+const djBind=(id,key)=>{const el=$(id);if(el)el.oninput=()=>{djState[key]=+el.value;djState.preset='custom';djGraph();djApply()}};
+djBind('djBass','bass');djBind('djMid','mid');djBind('djTreble','treble');djBind('djEcho','echo');
+djBind('djReverb','reverb');djBind('djXfade','xfade');djBind('djMic','mic');djBind('djMusic','music');
+djBind('djSfx','sfx');djBind('djLimit','limit');
+if($('djLimiter'))$('djLimiter').onchange=e=>{djState.limiter=e.target.checked?1:0;djState.preset='custom';djGraph();djApply();
+ djSay(djState.limiter?'✓ Limiter on — loud peaks stay clean.':'Limiter off.')};
+if($('djTest'))$('djTest').onclick=()=>{djGraph();djRouteMedia($('guestAudio'));djRouteMedia($('bedAudio'));
+ [196,247,294,392,523].forEach((f,i)=>tone(f,.5,'triangle',.3,null,i*.14));claps(14,.6);
+ djSay('▶ Test sound — '+(DJ_PRESETS[djState.preset]?.label||'Custom')+' preset. Adjust sliders and test again.')};
+if($('djXfadeBtn'))$('djXfadeBtn').onclick=()=>{const g=$('guestAudio'),b=$('bedAudio'),secs=Math.max(.1,djState.xfade);
+ const toBed=g&&!g.paused&&g.src;const from=toBed?g:b,to=toBed?b:g;
+ if(!to||!to.src){djSay('Add a background bed link in Settings → Audio first, then crossfade.');return}
+ djRouteMedia(g);djRouteMedia(b);to.volume=0;to.play().catch(()=>{});
+ const t0=performance.now(),fv=from?from.volume:0,tv=djState.music/100;
+ (function step(now){const k=Math.min(1,(now-t0)/(secs*1000));
+  if(from)from.volume=fv*(1-k);to.volume=tv*k;
+  if(k<1)requestAnimationFrame(step);else{if(from)from.pause();djSay('✓ Crossfaded over '+secs+'s.')}})(t0);
+ djSay('⇄ Crossfading over '+secs+' seconds…')};
+if($('djMicBtn'))$('djMicBtn').onclick=async()=>{const btn=$('djMicBtn');
+ if(djMicStream){djMicStream.getTracks().forEach(t=>t.stop());djMicStream=null;djMicGain=null;
+  btn.textContent='🎤 Turn On Mic Monitor (headphones!)';djSay('Mic monitor off.');return}
+ try{djMicStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const src=ac().createMediaStreamSource(djMicStream);djMicGain=ac().createGain();
+  djMicGain.gain.value=djState.mic/100;src.connect(djMicGain);djMicGain.connect(djIn());
+  btn.textContent='⏹ Turn Off Mic Monitor';djSay('🎤 Mic live through the mixer — headphones on!')}
+ catch(e){djSay('Mic blocked — tap Allow when your browser asks, then try again.')}};
+['guestAudio','bedAudio'].forEach(id=>{const el=$(id);if(el)el.addEventListener('play',()=>djRouteMedia(el))});
+djApply(false);
+
 // audio layers
 $('guestAudioUrl').onchange=()=>$('guestAudio').src=$('guestAudioUrl').value;
 $('bedAudioUrl').onchange=()=>$('bedAudio').src=$('bedAudioUrl').value;
@@ -2440,7 +2547,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='now-playing-stage-1';function $(id){return document.getElementById(id)}
+var BUILD='dj-sound-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2470,6 +2577,7 @@ async function run(){
  }catch(e){navOk=false}
  add([navOk,'Settings opens; Esc and Close return','If this is red, open the fresh ?v= link and check again.']);
  add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq'),'Now Playing stage ready','Tap Test With A Song under Live Feed Preview to see the stage light up.']);
+ add([document.querySelectorAll('[data-dj-preset]').length>=10&&clickable('djTest')&&!!$('djBass')&&!!$('djLimiter'),'DJ Sound presets ready','Tap DJ / Singer / Talk / Seller under Live Feed Preview, or open Settings → Audio.']);
  add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
  add(await localCheck());
  var build=(document.querySelector('meta[name="hub-build"]')||{}).content;
