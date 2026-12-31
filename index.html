@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="not-fire-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="test-song-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -785,7 +785,11 @@ body:not(.lowfx) .np-lyrics.on span{animation:npScroll 18s linear infinite}
 body.lowfx .np-beam,body.lowfx .np-lyrics span{animation:none!important}
 #npControls{margin-top:8px;border:1px solid rgba(194,161,92,.4);border-radius:9px;padding:8px;background:rgba(30,41,59,.55)}
 #npControls .np-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-#npControls button{min-height:34px}
+#npControls button{min-height:52px;font-size:16px;font-weight:800;padding:10px 16px;flex:1 1 150px}
+#npControls #npTestBtn{flex:2 1 220px;font-size:18px}
+#npControls .np-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){#npControls button{flex:1 1 100%}}
+
 #npMsg{display:block;margin-top:6px}
 #npLyricsBox{width:100%;margin-top:6px}
 body.np-playing #bdBg,body.np-playing #feedBg{filter:saturate(calc(1.12 + var(--np-level,0)*.55)) contrast(1.06) brightness(calc(1 + var(--np-level,0)*.16))}
@@ -963,6 +967,12 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <small id="feedMsg"></small>
 <div id="firePassRow"><button id="bigFireBtn" aria-label="Fire effect — tap for flames">🔥 FIRE — TAP FOR FLAMES 🔥</button><button id="bigNotFireBtn" aria-label="Not fire — pass, next song up">❄️ NOT FIRE / PASS ⏭</button></div>
 <small id="bigFireHint">Song is FIRE? Tap 🔥 FIRE — flames fill your preview and the Backdrop screen. Not this one? Tap ❄️ NOT FIRE / PASS — kind and clear: thank you, next song up.</small>
+<div id="npControls"><b>🎵 Test With A Song</b>
+<small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
+<div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
+<input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
+<textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
+<small id="npMsg">Stage is ready. The equalizer dances with your song, the spotlight sweeps, and the Jury meter fills as votes come in.</small></div>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
 <button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button><button data-fx="notfire">❄️ Not Fire / Pass</button>
@@ -971,12 +981,6 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <div id="cfxBar" aria-label="Classic show effects"><b>✨ Classic Effects:</b>
 <button data-cfx="crownburst">👑 Crown Burst</button><button data-cfx="streak">🔴 Skipped the Line</button><button data-cfx="petals">🌹 Rose Petals</button><button data-cfx="stamp">🏆 Crowned Stamp</button><button data-cfx="top5">⭐ Top 5 Flash</button><button data-cfx="skipstamp">⏭ Skip Stamp</button><button data-cfx="jury">⚖️ Jury Meter</button><button data-cfx="spotlight">🔦 Spotlight</button>
 <small style="flex-basis:100%">Tap any Classic Effect to test it. They also fire on their own: Crowned stamp + burst at Jury 9+, crimson streak on a gift skip, skip stamp on Remove, Top 5 flash when points change.</small></div>
-<div id="npControls"><b>🎵 Test With A Song</b>
-<small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
-<div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
-<input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
-<textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
-<small id="npMsg">Stage is ready. The equalizer dances with your song, the spotlight sweeps, and the Jury meter fills as votes come in.</small></div>
 
 </div>
 <div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
@@ -2564,7 +2568,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='not-fire-1';function $(id){return document.getElementById(id)}
+var BUILD='test-song-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}

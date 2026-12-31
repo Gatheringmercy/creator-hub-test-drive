@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="not-fire-1">', 'build version marker');
+has('<meta name="hub-build" content="test-song-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -159,6 +159,14 @@ for (const s of ['id="firePassRow"','id="bigNotFireBtn"','❄️ NOT FIRE / PASS
   'body.lowfx .fx-ice']) has(s, `not fire: ${s}`);
 check(html.indexOf('id="bigFireBtn"')<html.indexOf('id="bigNotFireBtn"')&&html.indexOf('id="bigNotFireBtn"')<html.indexOf('id="fxBar"'),'big NOT FIRE beside FIRE under preview, above reaction row');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'not fire adds no payment link');
+
+// Test With A Song restored big + obvious: right under FIRE row, above DJ/reactions, never buried.
+check(html.indexOf('id="npTestBtn"')>html.indexOf('id="bigNotFireBtn"')&&html.indexOf('id="npTestBtn"')<html.indexOf('id="djFront"'),'Test With A Song directly under FIRE row, above DJ sound');
+check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf('id="npStopBtn"')<html.indexOf('id="djFront"'),'Play Demo Beat + Stop with Test With A Song under FIRE row');
+check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
+has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
+has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
+has('test-song-1','test-song build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
