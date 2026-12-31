@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="front-clean-2">', 'build version marker');
+has('<meta name="hub-build" content="test-song-permanent-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexO
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('synth-restore-1','host-pip build marker');
+has('test-song-permanent-1','test-song-permanent build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','synth-restore-1'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','test-song-permanent-1'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -241,7 +241,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','synth-restore-1'])
+  'browsers never share a camera between tabs','test-song-permanent-1'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -259,7 +259,7 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
   'You overrode Auto-Detect','Auto-Detect picked','photorealistic, premium real-looking stages',
-  'Genre + your own song visuals ready','synth-restore-1'])
+  'Genre + your own song visuals ready','test-song-permanent-1'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
 check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
@@ -273,7 +273,7 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','synth-restore-1'])
+  'plays behind the song in the preview and on the Backdrop','test-song-permanent-1'])
   has(s, `own visual: ${s}`);
 check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
@@ -291,7 +291,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     check(front.includes(s),`front declutter: ${s} stays front`);
   check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
   check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
-  check(html.includes('synth-restore-1'),'front-clean build marker');
+  check(html.includes('test-song-permanent-1'),'test-song-permanent build marker');
   if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
   console.log('FRONT DECLUTTER CHECKS PASSED.');
 }
@@ -309,7 +309,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     has(s,`real visuals: ${s}`);
   check(!html.includes('function bolt(')&&!html.includes('function guitar('),'cartoon genre drawings removed');
   check(!/square\.link|buy\.stripe\.com/i.test(html+vis),'real visuals add no payment link');
-  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=synth-restore-1','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
+  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=test-song-permanent-1','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
     has(s,`real visual fills preview/localhost: ${s.slice(0,50)}`);
   check(!html.includes('height:44%}'),'no generic strip canvas');
   if(failures.length){console.error(`\nRELEASE BLOCKED (real visuals): ${failures.length}`);process.exit(1)}
@@ -332,4 +332,41 @@ console.log('OWN VISUAL CHECKS PASSED.');
   for(const s of ['function synthBottom(tint)','synthBottom(tint);','synthSmooth','sm[i]+=(target-sm[i])','thin synthesizer (equalizer bars and wave) along the bottom'])check(html.includes(s),'synthesizer restored: '+s);
 console.log('SYNTH RESTORE CHECKS PASSED.');
 console.log('STEADY VISUALS CHECKS PASSED.');
+}
+
+// PERMANENT FRONT TEST SONG (Mercy 2026-12-30): 🎵 Test With A Song stays
+// on the front screen forever so hosts test everything before their show.
+// It must never be moved into Settings, hidden, shrunk, or buried below
+// the fold. Any regression blocks deploy.
+{
+  const frontStart=html.indexOf('<div class="card" id="cardFeedPreview"');
+  const frontEnd=html.indexOf('<div class="card" id="cardChat"');
+  const front=html.slice(frontStart,frontEnd);
+  check(frontStart>0&&frontEnd>frontStart,'front feed card slice found');
+  check(front.includes('id="npControls"')&&front.includes('id="npTestBtn"'),'PERMANENT: Test With A Song controls inside front feed card');
+  check(front.includes('🎵 Test With A Song')&&front.includes('▶ Play Demo Beat')&&front.includes('⏹ Stop'),'PERMANENT: Test/Demo/Stop labels on front');
+  check(front.indexOf('id="bigNotFireBtn"')<front.indexOf('id="npTestBtn"'),'PERMANENT: Test With A Song right under FIRE/NOT FIRE row');
+  check((html.match(/id="npTestBtn"/g)||[]).length===1,'PERMANENT: exactly one Test With A Song button');
+  check(!/id="npControls"[^>]*style="[^"]*display\s*:\s*none/i.test(html),'PERMANENT: Test With A Song not display:none');
+  check(!/#npControls\{[^}]*display\s*:\s*none/i.test(html),'PERMANENT: npControls CSS never hides test controls');
+  check(!/#npTestBtn\{[^}]*display\s*:\s*none/i.test(html),'PERMANENT: npTestBtn CSS never hidden');
+  has('#npControls button{min-height:52px','PERMANENT: Test With A Song buttons stay big (52px)');
+  has('@media(max-width:640px){#npControls button{flex:1 1 100%}','PERMANENT: Test With A Song stacks full-width on phone');
+  for(const s of ['Test With A Song — always here on the front screen',
+    'Before your show, test everything here.',
+    'This button stays on the front screen permanently — it is never moved into Settings.',
+    'Test With A Song on the front screen',
+    "clickable('npTestBtn')&&visible($('npTestBtn'))",
+    '25) PRE-SHOW TEST CHECKLIST — TEST EVERYTHING BEFORE YOU GO LIVE',
+    '🎵 Test With A Song stays permanently on the front screen',
+    '☐ <b>Song + stage:</b>','☐ <b>Host screen:</b>','☐ <b>Backdrop:</b>',
+    '☐ <b>Effects:</b>','☐ <b>Sound:</b>','☐ <b>Queue:</b>',
+    '☐ <b>Show Assistant:</b>','☐ <b>Self-check:</b>',
+    '26) HONEST NOTES','test-song-permanent-1',
+    '<meta name="hub-build" content="test-song-permanent-1">'])
+    has(s,`permanent test song: ${s.slice(0,60)}`);
+  check(html.indexOf('25) PRE-SHOW TEST CHECKLIST')<html.indexOf('26) HONEST NOTES'),'pre-show checklist before Honest Notes');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'permanent test song adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (permanent test song): ${failures.length}`);process.exit(1)}
+  console.log('PERMANENT TEST SONG CHECKS PASSED.');
 }
