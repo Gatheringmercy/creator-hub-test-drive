@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="dj-sound-1">', 'build version marker');
+has('<meta name="hub-build" content="reaction-fx-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -128,6 +128,15 @@ for (const s of ['🎛 DJ Sound — Easy Presets','data-dj-preset="dj"','data-dj
   'TikTok only hears what your phone/computer sends it','headphones']) has(s, `dj sound: ${s}`);
 check((html.match(/data-dj-preset=/g)||[]).length>=10,'DJ presets on front and in Audio');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'dj sound adds no payment link');
+
+// Song Reactions: host effect buttons front, feed+Backdrop overlay, Jury auto.
+for (const s of ['id="fxBar"','data-fx="fire"','🔥 Fire','data-fx="crown"','👑 Crown','data-fx="roses"','🌹 Roses',
+  'data-fx="hearts"','❤️ Hearts','data-fx="stars"','⭐ Stars','data-fx="lightning"','⚡ Lightning',
+  'data-fx="confetti"','🎉 Confetti','data-fx="smooth"','🌊 Smooth','id="feedFx"','id="bdFx"','id="fxSound"',
+  'fx-flames','window.oglFx','ogl.fx','SONG REACTIONS — FIRE','Song Reactions ready',
+  "oglFx('crown')","oglFx('fire')"]) has(s, `reaction fx: ${s}`);
+check((html.match(/data-fx=/g)||[]).length>=8,'8 reaction buttons on front');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'reaction fx adds no payment link');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);

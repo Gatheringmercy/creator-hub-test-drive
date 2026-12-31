@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="dj-sound-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="reaction-fx-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -955,12 +955,17 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <div id="feedShowcase"><div class="sc-kicker">🛍️ SHOWROOM SPOTLIGHT</div><img id="feedShowPhoto" alt="Product photo"><div class="sc-name" id="feedShowName"></div><div class="sc-price" id="feedShowPrice"></div><div class="sc-meta" id="feedShowMeta"></div><div class="sc-shelf" id="feedShelf"></div></div>
 <div id="feedReview"><div class="rv-stars" id="feedRvStars"></div><div class="rv-text" id="feedRvText"></div><div class="rv-who" id="feedRvWho"></div></div>
 <div id="npStage" aria-hidden="true"><div class="np-beam b1"></div><div class="np-beam b2"></div><div class="np-glow"></div><div class="np-title"><div class="np-kicker">★ NOW PLAYING ★</div><div class="np-song" id="npSong">Your Song</div><div class="np-artist" id="npArtist">Artist</div></div><canvas id="npEq" width="720" height="180"></canvas><div class="np-jury"><i id="npJuryFill"></i></div><div class="np-jury-label" id="npJuryLabel">THE OUTLAW JURY — NO VOTES YET</div><div class="np-lyrics" id="npLyrics"><span id="npLyricsText"></span></div></div>
+<div id="feedFx" class="fx-layer" aria-hidden="true"></div>
 <div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
 <div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok.</small></div>
 <small id="feedMsg"></small>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
+<div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
+<button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button>
+<label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="fxSound" checked style="width:auto"> Sound</label>
+<small id="fxMsg" style="flex-basis:100%">Song is FIRE? Tap 🔥 Fire — flames fill the preview and the Backdrop screen your audience sees.</small></div>
 <div id="npControls"><b>🎵 Test With A Song</b>
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
@@ -1292,6 +1297,11 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
+<details open><summary>22) SONG REACTIONS — FIRE, CROWN, ROSES &amp; MORE</summary><ul>
+<li>Under Live Feed Preview, tap a reaction while a song plays: <b>🔥 Fire</b> (flames for a FIRE song), 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, or 🌊 Smooth.</li>
+<li>The effect fills your preview <b>and</b> the Backdrop screen (?backdrop=1) your audience sees — open the Backdrop in TikTok Live Studio / OBS like always.</li>
+<li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers.</li>
+<li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li></ul></details>
 <details open><summary>23) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
@@ -1307,6 +1317,7 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <div id="bdFavPick"></div><div id="bdPickerGrid"></div>
 <div class="bdp-foot"><button id="bdOpenLive">Open Live Backdrop Screen</button><span id="bdApplied"></span></div>
 </div></div>
+<div id="bdFx" aria-hidden="true"></div>
 <div id="backdrop"><div id="bdBg"></div><div id="bdScrim"></div><div id="bdOverlay">
 <h1 style="font-size:42px" id="bdShow">Midnight Outlaw Gospels</h1>
 <div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet. © Outlaw Gospels / Mercy.</div>
@@ -1820,7 +1831,7 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:$('dropName').value.trim()})});await pollLive()}
  catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
- const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
+ const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');if(window.oglFx){oglFx('crown');setTimeout(function(){oglFx('fire')},900)}autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
 $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming…');
  try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('Show Assistant','No AI connected yet — connect one in Settings.');return}
   addMsg('Show Assistant',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
@@ -2547,7 +2558,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='dj-sound-1';function $(id){return document.getElementById(id)}
+var BUILD='reaction-fx-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2581,6 +2592,7 @@ async function run(){
  add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
  add(await localCheck());
  var build=(document.querySelector('meta[name="hub-build"]')||{}).content;
+ add([document.querySelectorAll('#fxBar button[data-fx]').length===8&&!!$('feedFx'),'Song Reactions ready','Tap 🔥 Fire under Live Feed Preview — flames show here and on the Backdrop.']);
  add([build===BUILD,'Fresh Hub version loaded','Version '+BUILD+'. Fresh links use ?v= so old pages do not stick.']);
  $('scRows').innerHTML=rows.join('');
  $('scSummary').innerHTML=all?'<b style="color:#4ADE80">● All green — your Hub is ready.</b>':'<b style="color:#F87171">● One thing needs fixing.</b> Follow the red line, then Check Again.';
@@ -2684,6 +2696,62 @@ syncLyrics();syncTitle();syncJury();loop();
 setInterval(function(){syncTitle();syncJury()},1200);
 if(window.MutationObserver){var mo=new MutationObserver(function(){syncTitle();syncJury()});
  ['nowPlaying','juryText'].forEach(function(id){var el=$(id);if(el)mo.observe(el,{childList:true,characterData:true,subtree:true})})}
+})();
+</script>
+<style>
+#fxBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#fxBar b{flex:none}#fxBar button{flex:1 1 auto;min-height:38px;font-weight:700}
+#fxBar button[data-fx="fire"]{background:linear-gradient(180deg,#7c2d12,#991b1b);color:#fff;border-color:#f97316}
+.fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+#bdFx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
+.fx-p{position:absolute;bottom:-8%;animation:fxRise 3.2s ease-out forwards;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.fx-p.fall{bottom:auto;top:-8%;animation-name:fxFall}
+.fx-p.wave{animation-name:fxWave}
+@keyframes fxRise{0%{transform:translateY(0) scale(.7) rotate(-6deg);opacity:0}12%{opacity:1}100%{transform:translateY(-115vh) scale(1.35) rotate(8deg);opacity:0}}
+@keyframes fxFall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(115vh) rotate(340deg);opacity:0}}
+@keyframes fxWave{0%{transform:translate(0,0);opacity:0}15%{opacity:1}50%{transform:translate(4vw,-42vh)}100%{transform:translate(-3vw,-95vh);opacity:0}}
+.fx-flames{position:absolute;left:0;right:0;bottom:0;height:46%;background:radial-gradient(ellipse at 18% 115%,rgba(249,115,22,.95),transparent 55%),radial-gradient(ellipse at 50% 120%,rgba(220,38,38,.95),transparent 60%),radial-gradient(ellipse at 82% 115%,rgba(251,191,36,.9),transparent 55%);filter:blur(6px);animation:fxFlicker .32s ease-in-out infinite alternate}
+@keyframes fxFlicker{from{transform:scaleY(.92);opacity:.82}to{transform:scaleY(1.08);opacity:1}}
+.fx-label{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:clamp(28px,6vw,64px);font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.8);animation:fxPop 2.6s ease-out forwards;white-space:nowrap}
+@keyframes fxPop{0%{transform:translateX(-50%) scale(.6);opacity:0}18%{transform:translateX(-50%) scale(1.12);opacity:1}32%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+body.lowfx .fx-p{animation-duration:1.6s}body.lowfx .fx-flames{animation:none;opacity:.55;height:26%}
+</style>
+<script>
+(function(){
+var FX={fire:{e:['🔥','🔥','🔥','✨'],label:'🔥 FIRE! 🔥',sfx:'cheers',flames:1},
+crown:{e:['👑','⭐','✨'],label:'👑 CROWNED!',sfx:'fanfare'},
+roses:{e:['🌹','🌹','💐'],label:'🌹 Roses 🌹',sfx:'chime'},
+hearts:{e:['❤️','💖','💕'],label:'❤️ Love ❤️',sfx:'chime'},
+stars:{e:['⭐','🌟','✨'],label:'⭐ Stars ⭐',sfx:'bell',fall:1},
+lightning:{e:['⚡','⚡','✨'],label:'⚡ ELECTRIC ⚡',sfx:'thunder',fall:1},
+confetti:{e:['🎉','🎊','✨','🎈'],label:'🎉 Party! 🎉',sfx:'airhorn',fall:1},
+smooth:{e:['🌊','💙','✨'],label:'🌊 Smooth 🌊',sfx:'ooh',wave:1}};
+function paint(layer,kind){
+ if(!layer)return;var f=FX[kind];if(!f)return;
+ var low=document.body.classList.contains('lowfx');
+ if(f.flames){var fl=document.createElement('div');fl.className='fx-flames';layer.appendChild(fl);setTimeout(function(){fl.remove()},low?1800:3400)}
+ var lab=document.createElement('div');lab.className='fx-label';lab.textContent=f.label;layer.appendChild(lab);
+ setTimeout(function(){lab.remove()},2700);
+ var n=low?10:30;
+ for(var i=0;i<n;i++){var p=document.createElement('span');p.className='fx-p'+(f.fall?' fall':f.wave?' wave':'');
+  p.textContent=f.e[i%f.e.length];p.style.left=(2+Math.random()*94)+'%';
+  p.style.fontSize=(22+Math.random()*38)+'px';p.style.animationDelay=(Math.random()*0.9)+'s';
+  layer.appendChild(p);(function(el){setTimeout(function(){el.remove()},4600)})(p)}
+}
+window.oglFx=function(kind,fromSync){
+ var f=FX[kind];if(!f)return;
+ paint(document.getElementById('feedFx'),kind);
+ paint(document.getElementById('bdFx'),kind);
+ var snd=document.getElementById('fxSound');
+ if((!snd||snd.checked)&&typeof playSfx==='function'&&!document.body.classList.contains('backdrop-mode')){try{playSfx(f.sfx)}catch(e){}}
+ var m=document.getElementById('fxMsg');if(m)m.textContent=f.label+' — showing on your preview and the Backdrop screen.';
+ if(!fromSync){try{localStorage.setItem('ogl.fx',JSON.stringify({kind:kind,t:Date.now()}))}catch(e){}}
+};
+document.querySelectorAll('#fxBar button[data-fx]').forEach(function(b){
+ b.addEventListener('click',function(){window.oglFx(b.getAttribute('data-fx'))})});
+window.addEventListener('storage',function(e){
+ if(e.key!=='ogl.fx'||!e.newValue)return;
+ try{var d=JSON.parse(e.newValue);if(d&&Date.now()-d.t<8000)window.oglFx(d.kind,true)}catch(err){}});
 })();
 </script>
 </body></html>
