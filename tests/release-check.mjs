@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="show-sounds-1">', 'build version marker');
+has('<meta name="hub-build" content="now-playing-stage-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -110,8 +110,17 @@ for (const s of ['Audience &amp; Show Sounds','👏 Applause','🎉 Cheers','�
   "autoSfx('Throne','fanfare')","autoSfx('Skip','scratch')",'AUDIENCE &amp; SHOW SOUNDS',
   'Extra Sound Pack Preview']) has(s, `show sounds: ${s}`);
 
+// Now Playing stage visual: equalizer, spotlight, Jury meter, lyrics, test flow.
+for (const s of ['id="npStage"','id="npEq"','id="bdEq"','id="npTestBtn"','🎵 Test With A Song',
+  'id="npDemoBtn"','Play Demo Beat','id="npStopBtn"','id="npFile"','id="npLowFx"','id="npLyricsOn"',
+  'id="npLyricsBox"','id="npJuryFill"','id="bdJuryFill"','np-beam','createMediaElementSource',
+  'NOW PLAYING STAGE — TEST WITH A SONG','Now Playing stage ready',
+  'Your song stays on this device']) has(s, `now playing stage: ${s}`);
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'stage adds no payment link');
+
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
   process.exit(1);
 }
 console.log('\nRELEASE CHECK PASSED — safe to deploy.');
+
