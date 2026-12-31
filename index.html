@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="host-pip-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="genre-visuals-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1064,10 +1064,10 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
 <div class="np-effects-row"><button id="npEffectsToggle" aria-pressed="true" title="Turn stage and reaction effects on or off">✨ Effects: ON</button><small id="npEffectsMsg">Effects are ON — stage styles, Auto-Rotate, FIRE and reactions play. Tap to turn them OFF for a clean screen.</small></div>
-<div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" checked style="width:auto"> 🔄 Auto-Rotate Effects</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.</small></div>
+<div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><span style="flex-basis:100%;font-weight:800">🎸 Song Genre Visual:</span><button data-stage-style="rock">🎸 Rock &amp; Roll</button><button data-stage-style="hiphop">🎤 Hip-Hop</button><button data-stage-style="country">🤠 Country</button><button data-stage-style="gospel">🙏 Gospel</button><button data-stage-style="rnb">🌙 R&amp;B</button><button data-stage-style="indie">🌿 Indie</button><button data-stage-style="dj">🎧 DJ</button><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npGenreAuto" checked style="width:auto"> 🤖 Auto-Detect Genre</label><small id="npGenreNow" style="flex-basis:100%">Auto-Detect reads the song title/artist, genre tags, your Host Vibe and the song energy, then picks the visual. Tap any genre to override it.</small><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" checked style="width:auto"> 🔄 Auto-Rotate Effects</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.</small></div>
 <input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
 <textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
-<small id="npMsg">Pick a Stage Style — Vinyl Record, Concert Lights, Neon Wave, Fire Stage, Cosmic Stars, or Outlaw Sunset — then tap Test With A Song. It moves with your song here and on the Backdrop.</small></div>
+<small id="npMsg">Pick a Genre Visual — Rock &amp; Roll, Hip-Hop, Country, Gospel, R&amp;B, Indie or DJ — or leave 🤖 Auto-Detect Genre on and the Hub picks from the song. Then tap Test With A Song. It moves with your song here and on the Backdrop.</small></div>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
 <button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button><button data-fx="notfire">❄️ Not Fire / Pass</button>
@@ -1399,7 +1399,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li>No song handy? Tap <b>▶ Play Demo Beat</b> to see the stage move. Tap <b>⏹ Stop</b> to end the test.</li>
 <li>Songs already in the Hub player (Settings → Audio, or a queue song with an .mp3 link) light the stage automatically when they play. Pause and Resume work like always.</li>
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
-<li><b>Pick your Stage Style</b> under Test With A Song: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is on by default — the style changes about every 15 seconds while a song plays; tap any style to lock it in, untick Auto-Rotate to stop it changing.</li>
+<li><b>Pick your Stage Style</b> under Test With A Song: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is on by default — the style changes about every 15 seconds while a song plays; tap any style to lock it in, untick Auto-Rotate to stop it changing. <b>🎸 Song Genre Visuals</b> are way cooler and genre-aware: <b>Rock &amp; Roll</b> (electric guitar, lightning, amp glow, crowd silhouettes, beat shake), <b>Hip-Hop</b> (city skyline, boombox, gold), <b>Country</b> (barn, sunset, string lights), <b>Gospel</b> (stained-glass rays, choir), <b>R&amp;B</b> (velvet moonlight, smooth waves), <b>Indie</b> (string lights, plants, acoustic), <b>DJ</b> (turntables, mixer, lasers). <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and rotates through the visuals while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays.</li>
 <li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the stage styles, Auto-Rotate, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers. Low FX is separate from Effects ON/OFF — Low FX calms the effects, Effects OFF turns them off completely.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
@@ -2683,7 +2683,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='host-pip-1';function $(id){return document.getElementById(id)}
+var BUILD='genre-visuals-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2712,7 +2712,7 @@ async function run(){
    navOk=opened&&escOk&&closeOk;
  }catch(e){navOk=false}
  add([navOk,'Settings opens; Esc and Close return','If this is red, open the fresh ?v= link and check again.']);
- add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq')&&document.querySelectorAll('[data-stage-style]').length===6,'Now Playing stage ready','Pick a Stage Style, then tap Test With A Song under Live Feed Preview to see it move.']);
+ add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq')&&document.querySelectorAll('[data-stage-style]').length>=13&&!!$('npGenreAuto'),'Genre song visuals ready','Pick Rock, Hip-Hop, Country, Gospel, R&B, Indie or DJ — or leave Auto-Detect Genre on — then tap Test With A Song.']);
  add([clickable('pipToggle')&&!!$('hostPip')&&!!$('hostPipVideo')&&!!$('bdHostPip'),'Host small screen ready','Tap Turn On Camera — while a song plays you stay showing in the corner. Drag it to move, gold corner resizes, 🪟 Host Screen ON/OFF shows or hides it. Included for every host, not Pro.']);
  add([clickable('npEffectsToggle')&&!!$('npEffectsMsg'),'Effects ON/OFF toggle ready','Tap ✨ Effects: ON/OFF near Stage Style — OFF is a clean preview and Backdrop with no stage animation, ON brings the show back. Low FX is separate.']);
  add([document.querySelectorAll('[data-dj-preset]').length>=10&&clickable('djTest')&&!!$('djBass')&&!!$('djLimiter'),'DJ Sound presets ready','Tap DJ / Singer / Talk / Seller under Live Feed Preview, or open Settings → Audio.']);
@@ -2755,7 +2755,32 @@ function hookMedia(){ /* only same-device files: routing a cross-site link throu
  return true}
 function splitTitle(t){t=String(t||'').trim();if(!t||t==='—')return{song:'Your Song',artist:'Tap Test With A Song'};
  var parts=t.split(/\s+[—–-]\s+/);if(parts.length>1)return{artist:parts[0],song:parts.slice(1).join(' — ')};return{song:t,artist:''}}
-var STAGE_STYLES=['vinyl','concert','neon','fire','cosmic','sunset'],stageStyle='vinyl';
+var STAGE_STYLES=['rock','hiphop','country','gospel','rnb','indie','dj','vinyl','concert','neon','fire','cosmic','sunset'],GENRE_STYLES=['rock','hiphop','country','gospel','rnb','indie','dj'],stageStyle='rock';
+var GENRE_NAMES={rock:'🎸 Rock & Roll',hiphop:'🎤 Hip-Hop',country:'🤠 Country',gospel:'🙏 Gospel',rnb:'🌙 R&B',indie:'🌿 Indie',dj:'🎧 DJ'};
+var genreAuto=true,genreManual=false,genreDetectedFor='';
+try{genreAuto=localStorage.getItem('hub.genreAuto')!=='0'}catch(e){}
+function vibeGenre(){try{var v=JSON.parse(localStorage.getItem('hub.vibe')||'{}');
+ return {'hip-hop-rnb':'hiphop','country':'country','rock':'rock','gospel':'gospel','seller':'dj','comedy':'hiphop','late-night':'rnb','plain':'indie'}[v.style]||''}catch(e){return ''}}
+function detectGenre(text,energy){var s=' '+String(text||'').toLowerCase()+' ';
+ var rules=[['rock',/\b(rock|metal|punk|grunge|electric guitar|guitar solo|amp|thunder road|highway|rebel|outlaw rock)\b/],
+ ['hiphop',/\b(hip.?hop|rap|rapper|trap|drill|boom bap|freestyle|mic drop|bars)\b/],
+ ['country',/\b(country|honky|barn|boots|whiskey|truck|dirt road|small town|rodeo|banjo|fiddle)\b/],
+ ['gospel',/\b(gospel|jesus|christ|church|hallelujah|praise|worship|amen|choir|saved|heaven|lord)\b/],
+ ['rnb',/\b(r&b|rnb|r and b|soul|slow jam|velvet|midnight love|smooth)\b/],
+ ['dj',/\b(dj|remix|club|dance|edm|house music|techno|rave|drop the beat|turntable)\b/],
+ ['indie',/\b(indie|acoustic|folk|bedroom|lo.?fi|dream pop|ukulele)\b/]];
+ for(var i=0;i<rules.length;i++)if(rules[i][1].test(s))return{genre:rules[i][0],why:'the song title/artist'};
+ var vg=vibeGenre();if(vg)return{genre:vg,why:'your Host Vibe'};
+ if(energy>=.62)return{genre:'rock',why:'the song energy'};
+ if(energy>0&&energy<=.3)return{genre:'rnb',why:'the song energy'};
+ return{genre:'indie',why:'a best guess — tap a genre to override'}}
+function autoDetectGenre(energy){if(!genreAuto||genreManual)return;
+ var raw=(typeof testTitle!=='undefined'&&testTitle)||(($('nowPlaying')||{}).textContent||'');
+ if(!raw||raw==='—')return;
+ var d=detectGenre(raw,energy||0);
+ if(genreDetectedFor===raw&&stageStyle===d.genre)return;
+ genreDetectedFor=raw;applyStageStyle(d.genre,false);
+ var gn=$('npGenreNow');if(gn)gn.textContent='🤖 Auto-Detect picked '+GENRE_NAMES[d.genre]+' from '+d.why+'. Tap any genre to override it.'}
 try{var ss=localStorage.getItem('hub.stageStyle');if(STAGE_STYLES.indexOf(ss)>=0)stageStyle=ss}catch(e){}
 var autoRotate=true,lastRotate=Date.now();
 try{autoRotate=localStorage.getItem('hub.stageAuto')!=='0'}catch(e){}
@@ -2781,11 +2806,15 @@ function applyStageStyle(s,announce){if(STAGE_STYLES.indexOf(s)<0)s='vinyl';stag
  [].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){var on=b.getAttribute('data-stage-style')===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
  try{localStorage.setItem('hub.stageStyle',s)}catch(e){}
  if(announce)msg('🎨 Stage Style: '+s.charAt(0).toUpperCase()+s.slice(1)+' — tap Test With A Song or Play Demo Beat to see it move.')}
-[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);applyStageStyle(b.getAttribute('data-stage-style'),true);msg(effectsOn?'🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects to let it change on its own again.':'🎨 '+b.textContent.trim()+' saved — Effects are OFF, so tap ✨ Effects: OFF above to turn them ON and see it.')})});
+[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);genreManual=true;applyStageStyle(b.getAttribute('data-stage-style'),true);var gn=$('npGenreNow');if(gn)gn.textContent='✋ You overrode Auto-Detect: '+b.textContent.trim()+' stays until you tick 🤖 Auto-Detect Genre again.';msg(effectsOn?'🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects to let it change on its own again.':'🎨 '+b.textContent.trim()+' saved — Effects are OFF, so tap ✨ Effects: OFF above to turn them ON and see it.')})});
 function setAutoRotate(on){autoRotate=!!on;lastRotate=Date.now();var cb=$('npAutoRotate');if(cb)cb.checked=autoRotate;
  try{localStorage.setItem('hub.stageAuto',autoRotate?'1':'0')}catch(e){}
  var sn=$('npStyleNow');if(sn)sn.textContent=autoRotate?'Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.':'Auto-Rotate off — this style stays until you pick another or tick Auto-Rotate.'}
 var arCb=$('npAutoRotate');if(arCb)arCb.addEventListener('change',function(){setAutoRotate(arCb.checked);if(autoRotate)msg(effectsOn?'🔄 Auto-Rotate on — stage style changes about every 15 seconds while a song plays.':'🔄 Auto-Rotate saved on — it starts rotating when you tap Effects back ON.')});
+var gaCb=$('npGenreAuto');if(gaCb){gaCb.checked=genreAuto;gaCb.addEventListener('change',function(){genreAuto=gaCb.checked;genreManual=false;genreDetectedFor='';
+ try{localStorage.setItem('hub.genreAuto',genreAuto?'1':'0')}catch(e){}
+ var gn=$('npGenreNow');if(gn)gn.textContent=genreAuto?'🤖 Auto-Detect Genre on — the Hub picks the visual from the song title/artist, genre tags, your Host Vibe and energy. Tap any genre to override.':'🤖 Auto-Detect Genre off — your picked visual stays.';
+ if(genreAuto)autoDetectGenre(0)})}
 setAutoRotate(autoRotate);
 setEffects(effectsOn,false);
 window.addEventListener('storage',function(e){if(e.key==='hub.stageStyle'&&e.newValue)applyStageStyle(e.newValue,false);
@@ -2879,6 +2908,159 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   for(var mI=0;mI<=16;mI++){var mh=H*(.16+.1*Math.abs(Math.sin(mI*1.9))+.06*Math.sin(mI*4.7));
    c.lineTo(mI/16*W,H-mh)}c.lineTo(W,H);c.closePath();c.fill();
   bars(H*.8,H,['rgba(20,10,24,.95)','rgba(20,10,24,.95)','rgba(251,146,60,.95)']);
+ }else if(GENRE_STYLES.indexOf(style)>=0){
+  var shake=(style==='rock'&&playing&&!low)?(Math.random()-.5)*level*7:0;
+  c.save();c.translate(shake,shake*.6);
+  function bgGrad(cols){var g=c.createLinearGradient(0,0,0,H);cols.forEach(function(col,i){g.addColorStop(i/(cols.length-1),col)});c.fillStyle=g;c.fillRect(-10,-10,W+20,H+20)}
+  function beams(cols){for(var bi=0;bi<5;bi++){var bx=W*(.12+bi*.19),sw=low?0:Math.sin(t*1.7+bi*1.4)*W*.09;
+   var bg2=c.createLinearGradient(bx,0,bx+sw,H);bg2.addColorStop(0,cols[bi%cols.length]);bg2.addColorStop(1,'rgba(0,0,0,0)');
+   c.fillStyle=bg2;c.beginPath();c.moveTo(bx-7,0);c.lineTo(bx+7,0);c.lineTo(bx+sw+W*.075,H);c.lineTo(bx+sw-W*.075,H);c.closePath();c.fill()}}
+  function crowd(col){c.fillStyle=col;c.beginPath();c.moveTo(0,H);
+   for(var ci=0;ci<=22;ci++){var cx2=ci/22*W,bob=low?0:Math.abs(Math.sin(t*3.2+ci*1.35))*(4+level*13);
+    c.arc(cx2,H-14-bob,15,Math.PI,0);c.lineTo(cx2+15,H)}
+   c.lineTo(W,H);c.closePath();c.fill();
+   c.strokeStyle=col;c.lineWidth=6;c.lineCap='round';
+   for(var hi=0;hi<14;hi++){var hx=(hi+.5)/14*W,hy=H-26-(low?0:Math.abs(Math.sin(t*3.6+hi*2.1))*(8+level*20));
+    c.beginPath();c.moveTo(hx,H-8);c.lineTo(hx+(hi%2?9:-9),hy-26);c.stroke();
+    c.beginPath();c.arc(hx+(hi%2?9:-9),hy-30,5,0,7);c.fillStyle=col;c.fill()}}
+  function bolt(x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();
+   c.moveTo(6,-46);c.lineTo(-14,6);c.lineTo(-1,6);c.lineTo(-8,46);c.lineTo(16,-8);c.lineTo(2,-8);c.closePath();
+   c.fillStyle=col;c.shadowColor=col;c.shadowBlur=low?0:24;c.fill();c.restore()}
+  function guitar(x,y,s,ang,body){c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);
+   c.shadowColor=body;c.shadowBlur=low?0:20;
+   c.beginPath();c.ellipse(-16,16,30,24,-.6,0,7);c.fillStyle=body;c.fill();
+   c.beginPath();c.ellipse(6,2,21,17,-.6,0,7);c.fill();c.shadowBlur=0;
+   c.beginPath();c.arc(-4,8,9,0,7);c.fillStyle='#14080a';c.fill();
+   c.fillStyle='#2b1608';c.fillRect(10,-8,58,8);
+   c.fillStyle='#F5C451';c.fillRect(64,-11,16,14);
+   c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.2;
+   for(var si=0;si<3;si++){c.beginPath();c.moveTo(-34,24+si*3);c.lineTo(78,-6+si*4);c.stroke()}
+   c.restore()}
+  if(style==='rock'){
+   bgGrad(['#160409','#3d0712','#12030a']);beams(['rgba(255,60,60,.34)','rgba(245,196,81,.30)','rgba(255,120,40,.32)']);
+   for(var side=0;side<2;side++){var ax=side?W-64:14;
+    for(var amp=0;amp<3;amp++){var ay=H*.24+amp*H*.2;
+     c.fillStyle='#1a0d10';c.strokeStyle='rgba(245,196,81,.75)';c.lineWidth=2;
+     c.beginPath();if(c.roundRect)c.roundRect(ax,ay,50,H*.17,5);else c.rect(ax,ay,50,H*.17);c.fill();c.stroke();
+     c.beginPath();c.arc(ax+25,ay+H*.085,13+level*4,0,7);c.fillStyle='rgba(255,90,40,'+(.55+level*.45)+')';
+     c.shadowColor='#ff5a28';c.shadowBlur=low?0:18+level*22;c.fill();c.shadowBlur=0;
+     c.beginPath();c.arc(ax+25,ay+H*.085,6,0,7);c.fillStyle='#20060a';c.fill()}}
+   guitar(W/2,H*.46,Math.min(W,H)/210,-.5+ (low?0:Math.sin(t*2.2)*.05),'#D91E2A');
+   if(!low&&(playing||demoNodes)&&Math.sin(t*7.3)>.55){bolt(W*.3,H*.3,1.15,'#FFE9A8');bolt(W*.72,H*.26,.9,'#FFF6D8')}
+   bars(H*.6,H*.94,['rgba(120,10,20,.9)','rgba(217,30,42,.92)','rgba(245,196,81,.98)']);
+   crowd('rgba(5,2,4,.96)');
+  }else if(style==='hiphop'){
+   bgGrad(['#070b1d','#141b3d','#1d1030']);
+   for(var bld=0;bld<11;bld++){var bw3=W/11,bh3=H*(.3+((bld*37)%40)/100);
+    c.fillStyle='rgba(8,10,26,.95)';c.fillRect(bld*bw3,H-bh3,bw3-3,bh3);
+    for(var wn=0;wn<14;wn++){if((wn*7+bld*3)%3)continue;
+     c.fillStyle='rgba(245,196,81,'+(.35+.6*Math.abs(Math.sin(t*2+wn+bld)))+')';
+     c.fillRect(bld*bw3+5+(wn%3)*(bw3/3.4),H-bh3+8+Math.floor(wn/3)*15,5,7)}}
+   c.save();c.translate(W/2,H*.42);
+   c.beginPath();c.arc(0,0,H*.3,0,7);c.strokeStyle='rgba(245,196,81,.95)';c.lineWidth=7;
+   c.shadowColor='#F5C451';c.shadowBlur=low?0:20;c.stroke();c.shadowBlur=0;
+   for(var lk=0;lk<16;lk++){var la=lk/16*Math.PI*2+t*(low?0:.5);
+    c.beginPath();c.arc(Math.cos(la)*H*.3,Math.sin(la)*H*.3,5,0,7);c.fillStyle='#FFE9A8';c.fill()}
+   c.fillStyle='#10142e';c.strokeStyle='rgba(232,237,243,.9)';c.lineWidth=3;
+   c.beginPath();if(c.roundRect)c.roundRect(-H*.34,-H*.13,H*.68,H*.26,10);else c.rect(-H*.34,-H*.13,H*.68,H*.26);c.fill();c.stroke();
+   [-1,1].forEach(function(sd){c.beginPath();c.arc(sd*H*.2,0,H*.095*(1+level*.12),0,7);
+    c.fillStyle='#1e2a5a';c.fill();c.strokeStyle='#F5C451';c.stroke();
+    c.beginPath();c.arc(sd*H*.2,0,H*.04,0,7);c.fillStyle='#F5C451';c.fill()});
+   c.fillStyle='#F5C451';c.fillRect(-H*.07,-H*.09,H*.14,6);c.fillRect(-H*.07,-H*.02,H*.14,6);c.fillRect(-H*.07,H*.05,H*.14,6);
+   c.restore();
+   bars(H*.68,H*.95,['rgba(30,42,90,.92)','rgba(124,58,237,.92)','rgba(245,196,81,.98)']);
+   crowd('rgba(4,5,14,.96)');
+  }else if(style==='country'){
+   bgGrad(['#2b1608','#7c3a10','#c46a1e']);
+   var sun2=c.createRadialGradient(W*.72,H*.34,4,W*.72,H*.34,H*.55);
+   sun2.addColorStop(0,'rgba(254,240,138,.98)');sun2.addColorStop(.4,'rgba(249,146,60,.75)');sun2.addColorStop(1,'rgba(249,115,22,0)');
+   c.beginPath();c.arc(W*.72,H*.34,H*.55,0,7);c.fillStyle=sun2;c.fill();
+   c.fillStyle='#4a1408';c.fillRect(W*.1,H*.42,W*.3,H*.36);
+   c.beginPath();c.moveTo(W*.07,H*.42);c.lineTo(W*.25,H*.26);c.lineTo(W*.43,H*.42);c.closePath();c.fill();
+   c.strokeStyle='rgba(254,240,138,.9)';c.lineWidth=3;c.strokeRect(W*.2,H*.55,W*.1,H*.23);
+   c.beginPath();c.moveTo(W*.2,H*.55);c.lineTo(W*.3,H*.78);c.moveTo(W*.3,H*.55);c.lineTo(W*.2,H*.78);c.stroke();
+   c.strokeStyle='rgba(20,10,4,.95)';c.lineWidth=5;
+   for(var fp=0;fp<9;fp++){c.beginPath();c.moveTo(fp/8*W,H*.86);c.lineTo(fp/8*W,H*.72);c.stroke()}
+   c.beginPath();c.moveTo(0,H*.77);c.lineTo(W,H*.77);c.moveTo(0,H*.83);c.lineTo(W,H*.83);c.stroke();
+   for(var sl=0;sl<20;sl++){var sx2=sl/19*W,sy2=H*.14+Math.sin(sl/19*Math.PI)*H*.07;
+    c.beginPath();c.arc(sx2,sy2,4.5,0,7);
+    c.fillStyle='rgba(255,233,168,'+(low?.95:.55+.45*Math.abs(Math.sin(t*2.4+sl)))+')';
+    c.shadowColor='#F5C451';c.shadowBlur=low?0:12;c.fill()}
+   c.shadowBlur=0;guitar(W*.62,H*.58,Math.min(W,H)/260,-.35,'#b06a28');
+   bars(H*.78,H,['rgba(60,26,6,.92)','rgba(180,90,20,.92)','rgba(254,240,138,.97)']);
+  }else if(style==='gospel'){
+   bgGrad(['#1d1030','#3b1d5e','#12081f']);
+   var rayCols=['rgba(245,196,81,.5)','rgba(217,30,42,.38)','rgba(124,58,237,.42)','rgba(34,211,238,.34)'];
+   for(var ray=0;ray<12;ray++){var ra=-Math.PI/2+(ray-5.5)*.17+(low?0:Math.sin(t*.8)*.03);
+    c.fillStyle=rayCols[ray%4];c.beginPath();c.moveTo(W/2,H*.3);
+    c.lineTo(W/2+Math.cos(ra-.07)*W,H*.3+Math.sin(ra-.07)*W);
+    c.lineTo(W/2+Math.cos(ra+.07)*W,H*.3+Math.sin(ra+.07)*W);c.closePath();c.fill()}
+   var halo=c.createRadialGradient(W/2,H*.3,2,W/2,H*.3,H*.42);
+   halo.addColorStop(0,'rgba(255,246,216,.98)');halo.addColorStop(.5,'rgba(245,196,81,.55)');halo.addColorStop(1,'rgba(245,196,81,0)');
+   c.beginPath();c.arc(W/2,H*.3,H*.42,0,7);c.fillStyle=halo;c.fill();
+   c.save();c.translate(W/2,H*.3+(low?0:Math.sin(t*1.6)*5));c.fillStyle='#FFF6D8';
+   c.shadowColor='#F5C451';c.shadowBlur=low?0:22;
+   c.beginPath();c.ellipse(0,0,26,13,-.3,0,7);c.fill();
+   var flap=low?.5:.5+Math.sin(t*6)*.35;
+   c.beginPath();c.ellipse(-16,-14,26,9,-.9-flap*.4,0,7);c.fill();
+   c.beginPath();c.ellipse(14,-12,22,8,-.5-flap*.3,0,7);c.fill();
+   c.beginPath();c.arc(24,-8,8,0,7);c.fill();c.restore();c.shadowBlur=0;
+   for(var ch=0;ch<9;ch++){var chx=(ch+.5)/9*W,chy=H*.82-(low?0:Math.abs(Math.sin(t*2.6+ch))*(3+level*8));
+    c.beginPath();c.arc(chx,chy-24,11,0,7);c.fillStyle='rgba(10,5,18,.96)';c.fill();
+    c.beginPath();c.moveTo(chx-15,H);c.quadraticCurveTo(chx,chy-16,chx+15,H);c.closePath();c.fill();
+    c.strokeStyle='rgba(245,196,81,.85)';c.lineWidth=2;c.stroke()}
+   wave(H*.62,16,'rgba(255,233,168,.95)',3.5,0);
+  }else if(style==='rnb'){
+   bgGrad(['#160a24','#33104a','#1a0b2e']);
+   var moon=c.createRadialGradient(W*.8,H*.24,2,W*.8,H*.24,H*.3);
+   moon.addColorStop(0,'rgba(255,246,216,.98)');moon.addColorStop(.45,'rgba(232,121,249,.4)');moon.addColorStop(1,'rgba(232,121,249,0)');
+   c.beginPath();c.arc(W*.8,H*.24,H*.3,0,7);c.fillStyle=moon;c.fill();
+   c.beginPath();c.arc(W*.8,H*.24,H*.11,0,7);c.fillStyle='#FFF6D8';c.fill();
+   c.beginPath();c.arc(W*.835,H*.21,H*.095,0,7);c.fillStyle='#2a0e40';c.fill();
+   for(var st3=0;st3<60;st3++){c.beginPath();c.arc((st3*173.3)%W,(st3*71.7)%(H*.7),1.4,0,7);
+    c.fillStyle='rgba(255,255,255,'+(low?.8:.3+.7*Math.abs(Math.sin(t*1.8+st3)))+')';c.fill()}
+   for(var rose=0;rose<7;rose++){var rx=(rose+.5)/7*W,ry=H*.86-(low?0:Math.sin(t*1.9+rose)*4);
+    for(var pet=0;pet<5;pet++){var pa=pet/5*Math.PI*2+t*(low?0:.4);
+     c.beginPath();c.ellipse(rx+Math.cos(pa)*9,ry+Math.sin(pa)*9,10,6,pa,0,7);
+     c.fillStyle='rgba(217,30,72,.88)';c.shadowColor='#e11d48';c.shadowBlur=low?0:10;c.fill()}}
+   c.shadowBlur=0;
+   wave(H*.44,20,'rgba(232,121,249,.95)',4.5,0);wave(H*.56,26,'rgba(245,196,81,.9)',3.5,2.2);
+   wave(H*.68,18,'rgba(167,139,250,.9)',3,4.1);
+  }else if(style==='indie'){
+   bgGrad(['#10201c','#1d3a30','#14261f']);
+   for(var sl2=0;sl2<18;sl2++){var ix=sl2/17*W,iy=H*.12+Math.sin(sl2/17*Math.PI)*H*.09;
+    c.strokeStyle='rgba(254,240,138,.35)';c.lineWidth=1.5;
+    if(sl2){c.beginPath();c.moveTo((sl2-1)/17*W,H*.12+Math.sin((sl2-1)/17*Math.PI)*H*.09);c.lineTo(ix,iy);c.stroke()}
+    c.beginPath();c.arc(ix,iy+8,5,0,7);
+    c.fillStyle='rgba(255,233,168,'+(low?.95:.6+.4*Math.abs(Math.sin(t*2+sl2*1.4)))+')';
+    c.shadowColor='#F5C451';c.shadowBlur=low?0:13;c.fill()}
+   c.shadowBlur=0;
+   for(var pl=0;pl<10;pl++){var plx=(pl+.5)/10*W;
+    c.strokeStyle='rgba(74,222,128,.75)';c.lineWidth=3;c.lineCap='round';
+    for(var lf=0;lf<4;lf++){c.beginPath();c.moveTo(plx,H);
+     c.quadraticCurveTo(plx+(lf-1.5)*13,H*.82,plx+(lf-1.5)*22,H*(.72+((pl+lf)%3)*.05));c.stroke()}}
+   guitar(W/2,H*.52,Math.min(W,H)/230,-.42,'#c98a4b');
+   wave(H*.78,13,'rgba(134,239,172,.9)',3.5,1);wave(H*.87,10,'rgba(254,240,138,.8)',3,3);
+  }else{ /* dj */
+   bgGrad(['#050816','#101736','#1b0f33']);beams(['rgba(34,211,238,.36)','rgba(232,121,249,.34)','rgba(245,196,81,.3)']);
+   [-1,1].forEach(function(sd2){var dx=W/2+sd2*W*.24,dy=H*.46,dr=H*.27;
+    c.beginPath();c.arc(dx,dy,dr,0,7);c.fillStyle='#0b0b14';
+    c.strokeStyle=sd2<0?'rgba(34,211,238,.95)':'rgba(232,121,249,.95)';c.lineWidth=4;
+    c.shadowColor=c.strokeStyle;c.shadowBlur=low?0:20;c.fill();c.stroke();c.shadowBlur=0;
+    for(var gr=0;gr<5;gr++){c.beginPath();c.arc(dx,dy,dr*(.45+gr*.12),t*(playing?2.4:.3)+gr,t*(playing?2.4:.3)+gr+4.2);
+     c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=2;c.stroke()}
+    c.beginPath();c.arc(dx,dy,dr*.2,0,7);c.fillStyle='#F5C451';c.fill()});
+   c.fillStyle='rgba(10,12,28,.96)';c.strokeStyle='rgba(245,196,81,.9)';c.lineWidth=2;
+   c.beginPath();if(c.roundRect)c.roundRect(W*.42,H*.26,W*.16,H*.42,8);else c.rect(W*.42,H*.26,W*.16,H*.42);c.fill();c.stroke();
+   for(var fd=0;fd<4;fd++){var fx=W*.45+fd*W*.033;
+    c.strokeStyle='rgba(232,237,243,.55)';c.lineWidth=3;
+    c.beginPath();c.moveTo(fx,H*.32);c.lineTo(fx,H*.6);c.stroke();
+    var fy=H*.46+(low?0:Math.sin(t*3.4+fd*1.8)*H*.1);
+    c.fillStyle='#F5C451';c.fillRect(fx-8,fy-4,16,8)}
+   bars(H*.72,H*.95,['rgba(14,116,144,.92)','rgba(192,38,211,.92)','rgba(245,196,81,.98)']);
+   crowd('rgba(3,4,12,.96)');
+  }
+  c.restore();
  }else{ /* concert */
   bars(H*.14,H*.96,['rgba(124,58,237,.92)','rgba(217,30,42,.92)','rgba(245,196,81,.98)']);
   wave(H*.52,20,'rgba(255,255,255,.9)',3,0);
@@ -2897,11 +3079,12 @@ function loop(){raf=requestAnimationFrame(loop);
  else if(playing)level=.35+.3*Math.abs(Math.sin(performance.now()/420));
  if(autoRotate&&(playing||demoNodes)&&Date.now()-lastRotate>=15000){lastRotate=Date.now();
   applyStageStyle(STAGE_STYLES[(STAGE_STYLES.indexOf(stageStyle)+1)%STAGE_STYLES.length],false)}
+ if((playing||demoNodes)&&genreAuto&&!genreManual&&level>0)autoDetectGenre(level);
  document.documentElement.style.setProperty('--np-level',level.toFixed(3));
  drawEq($('npEq'),data,level);drawEq($('bdEq'),data,level)}
 function setPlaying(on){playing=on;stage.classList.toggle('np-playing',on);document.body.classList.toggle('np-playing',on);
  if(on){stage.classList.add('np-on');if(effectsOn){try{stage.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){stage.scrollIntoView()}}}syncTitle()}
-audio.addEventListener('play',function(){hookMedia();setPlaying(true);msg(effectsOn?'▶ Stage is live — equalizer dancing with your song.':'▶ Playing — Effects are OFF, so your preview and Backdrop stay clean.')});
+audio.addEventListener('play',function(){hookMedia();genreDetectedFor='';autoDetectGenre(0);setPlaying(true);msg(effectsOn?'▶ Stage is live — equalizer dancing with your song.':'▶ Playing — Effects are OFF, so your preview and Backdrop stay clean.')});
 audio.addEventListener('pause',function(){if(!demoNodes)setPlaying(false)});
 audio.addEventListener('ended',function(){setPlaying(false);msg('Song finished. Tap Test With A Song for another, or Done — Next Song.')});
 $('npTestBtn').onclick=function(){$('npFile').click()};

@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="host-pip-1">', 'build version marker');
+has('<meta name="hub-build" content="genre-visuals-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -114,7 +114,7 @@ for (const s of ['Audience &amp; Show Sounds','👏 Applause','🎉 Cheers','�
 for (const s of ['id="npStage"','id="npEq"','id="bdEq"','id="npTestBtn"','🎵 Test With A Song',
   'id="npDemoBtn"','Play Demo Beat','id="npStopBtn"','id="npFile"','id="npLowFx"','id="npLyricsOn"',
   'id="npLyricsBox"','id="npJuryFill"','id="bdJuryFill"','np-beam','createMediaElementSource',
-  'NOW PLAYING STAGE — TEST WITH A SONG','Now Playing stage ready',
+  'NOW PLAYING STAGE — TEST WITH A SONG','Genre song visuals ready',
   'Your song stays on this device']) has(s, `now playing stage: ${s}`);
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'stage adds no payment link');
 
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('host-pip-1','host-pip build marker');
+has('genre-visuals-1','host-pip build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','host-pip-1'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','genre-visuals-1'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -241,7 +241,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','host-pip-1'])
+  'browsers never share a camera between tabs','genre-visuals-1'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -252,3 +252,17 @@ check(html.indexOf('id="bdHostPip"')>html.indexOf('<div id="backdrop">'),'host s
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'host small screen adds no payment link');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (host small screen): ${failures.length}`); process.exit(1); }
 console.log('HOST SMALL SCREEN CHECKS PASSED.');
+
+// Genre-aware song visuals + Auto-Detect + host override.
+for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock &amp; Roll','data-stage-style="hiphop"','🎤 Hip-Hop',
+  'data-stage-style="country"','🤠 Country','data-stage-style="gospel"','🙏 Gospel','data-stage-style="rnb"','🌙 R&amp;B',
+  'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
+  'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
+  'You overrode Auto-Detect','Auto-Detect picked','electric guitar, lightning, amp glow, crowd silhouettes, beat shake',
+  'Genre song visuals ready','genre-visuals-1'])
+  has(s, `genre visuals: ${s}`);
+check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
+check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="npTestBtn"')&&html.indexOf('data-stage-style="rock"')<html.indexOf('id="djFront"'),'genre picker front with Test With A Song, above DJ sound');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'genre visuals add no payment link');
+if (failures.length) { console.error(`\nRELEASE BLOCKED (genre visuals): ${failures.length}`); process.exit(1); }
+console.log('GENRE VISUALS CHECKS PASSED.');
