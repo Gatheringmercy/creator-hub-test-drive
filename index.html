@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="stage-styles-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="effects-toggle-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -819,6 +819,18 @@ body:not(.lowfx) #feedStage.np-playing #npStage[data-style="concert"] .np-title:
 body:not(.lowfx) #feedStage.np-playing #npStage[data-style="concert"] .np-title::after{animation:npBulbs .9s steps(2) infinite reverse}
 @keyframes npBulbs{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
 body.lowfx #npStage .np-title::before,body.lowfx #npStage .np-title::after{animation:none!important}
+/* Effects ON/OFF master toggle: OFF = clean preview + Backdrop, no stage/reaction animation. Low FX stays separate (calmer, not off). */
+.np-effects-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#npControls #npEffectsToggle{flex:0 1 240px;min-height:52px;font-size:18px;font-weight:900;border:2px solid #F5C451;background:linear-gradient(180deg,#3b2f14,#241c0c);color:#FBE9BE}
+#npControls #npEffectsToggle.off{border-color:#64748B;background:linear-gradient(180deg,#1E293B,#0F172A);color:#CBD5E1}
+#npEffectsMsg{flex:1 1 220px}
+body.effects-off #npStage{opacity:0!important;visibility:hidden}
+body.effects-off #feedStage.np-on #feedPlaceholder{opacity:1}
+body.effects-off .bd-eq{display:none}
+body.effects-off #feedFx,body.effects-off #bdFx{display:none!important}
+body.effects-off.np-playing #bdBg,body.effects-off.np-playing #feedBg{filter:none}
+body.effects-off .np-lyrics span,body.effects-off .bd-lyrics span{animation:none!important;padding-left:0}
+body.effects-off .top5-flash,body.effects-off .sfx-pulse,body.effects-off #aiBadge.on .bdot,body.effects-off #alert.show .burst{animation:none!important}
 </style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -989,6 +1001,7 @@ body.lowfx #npStage .np-title::before,body.lowfx #npStage .np-title::after{anima
 <div id="npControls"><b>🎵 Test With A Song</b>
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
+<div class="np-effects-row"><button id="npEffectsToggle" aria-pressed="true" title="Turn stage and reaction effects on or off">✨ Effects: ON</button><small id="npEffectsMsg">Effects are ON — stage styles, Auto-Rotate, FIRE and reactions play. Tap to turn them OFF for a clean screen.</small></div>
 <div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" checked style="width:auto"> 🔄 Auto-Rotate Effects</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.</small></div>
 <input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
 <textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
@@ -1325,12 +1338,13 @@ body.lowfx #npStage .np-title::before,body.lowfx #npStage .np-title::after{anima
 <li>Songs already in the Hub player (Settings → Audio, or a queue song with an .mp3 link) light the stage automatically when they play. Pause and Resume work like always.</li>
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
 <li><b>Pick your Stage Style</b> under Test With A Song: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is on by default — the style changes about every 15 seconds while a song plays; tap any style to lock it in, untick Auto-Rotate to stop it changing.</li>
-<li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers.</li>
+<li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the stage styles, Auto-Rotate, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
+<li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers. Low FX is separate from Effects ON/OFF — Low FX calms the effects, Effects OFF turns them off completely.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
 <details open><summary>22) SONG REACTIONS — FIRE, CROWN, ROSES &amp; MORE</summary><ul>
 <li>Right under Live Feed Preview are two big buttons side by side: <b>🔥 FIRE — TAP FOR FLAMES 🔥</b> and <b>❄️ NOT FIRE / PASS ⏭</b>. FIRE fills the screen with flames. NOT FIRE / PASS shows ice and snow with kind words — “Not this one — thank you, next song up” — never cruel, just clear. More reactions are in the row below: <b>🔥 Fire</b>, 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, 🌊 Smooth, or ❄️ Not Fire / Pass.</li>
 <li>The effect fills your preview <b>and</b> the Backdrop screen (?backdrop=1) your audience sees — open the Backdrop in TikTok Live Studio / OBS like always.</li>
-<li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers.</li>
+<li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers. If <b>✨ Effects</b> is OFF (toggle above Stage Style), FIRE, NOT FIRE, reactions and Classic Effects do not play at all — the Hub tells you plainly and your screen stays clean until you tap Effects back ON.</li>
 <li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li><li>Classic Effects row: 👑 Crown Burst, 🔴 Skipped the Line streak, 🌹 Rose Petals, 🏆 Crowned Stamp, ⭐ Top 5 Flash, ⏭ Skip Stamp, ⚖️ Jury Meter, 🔦 Spotlight — tap to test; they also fire on their own (Jury 9+ stamp/burst, gift-skip streak, Remove skip stamp, points Top 5 flash). Sound pads pulse when tapped, the AI Connected dot pulses, and Low FX calms everything.</li>
 </ul></details>
 <details open><summary>23) HONEST NOTES</summary><ul>
@@ -2589,7 +2603,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='stage-styles-1';function $(id){return document.getElementById(id)}
+var BUILD='effects-toggle-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2619,6 +2633,7 @@ async function run(){
  }catch(e){navOk=false}
  add([navOk,'Settings opens; Esc and Close return','If this is red, open the fresh ?v= link and check again.']);
  add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq')&&document.querySelectorAll('[data-stage-style]').length===6,'Now Playing stage ready','Pick a Stage Style, then tap Test With A Song under Live Feed Preview to see it move.']);
+ add([clickable('npEffectsToggle')&&!!$('npEffectsMsg'),'Effects ON/OFF toggle ready','Tap ✨ Effects: ON/OFF near Stage Style — OFF is a clean preview and Backdrop with no stage animation, ON brings the show back. Low FX is separate.']);
  add([document.querySelectorAll('[data-dj-preset]').length>=10&&clickable('djTest')&&!!$('djBass')&&!!$('djLimiter'),'DJ Sound presets ready','Tap DJ / Singer / Talk / Seller under Live Feed Preview, or open Settings → Audio.']);
  add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
  add(await localCheck());
@@ -2663,18 +2678,37 @@ var STAGE_STYLES=['vinyl','concert','neon','fire','cosmic','sunset'],stageStyle=
 try{var ss=localStorage.getItem('hub.stageStyle');if(STAGE_STYLES.indexOf(ss)>=0)stageStyle=ss}catch(e){}
 var autoRotate=true,lastRotate=Date.now();
 try{autoRotate=localStorage.getItem('hub.stageAuto')!=='0'}catch(e){}
+var effectsOn=true;
+try{effectsOn=localStorage.getItem('hub.effectsOn')!=='0'}catch(e){}
+function clearFxLayers(){['feedFx','bdFx'].forEach(function(id){var el=$(id);if(el)el.innerHTML=''});
+ ['npEq','bdEq'].forEach(function(id){var cv=$(id);if(cv&&cv.getContext){var c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height)}})}
+function setEffects(on,announce){effectsOn=!!on;
+ document.body.classList.toggle('effects-off',!effectsOn);
+ var btn=$('npEffectsToggle');
+ if(btn){btn.textContent=effectsOn?'✨ Effects: ON':'🚫 Effects: OFF';btn.setAttribute('aria-pressed',effectsOn?'true':'false');btn.classList.toggle('off',!effectsOn)}
+ var em=$('npEffectsMsg');
+ if(em)em.textContent=effectsOn?'Effects are ON — stage styles, Auto-Rotate, FIRE and reactions play. Tap to turn them OFF for a clean screen.':'Effects are OFF — clean preview and Backdrop. No stage animation, no rotating, no reaction effects. Tap to turn them back ON.';
+ try{localStorage.setItem('hub.effectsOn',effectsOn?'1':'0')}catch(e){}
+ if(!effectsOn){clearFxLayers();document.documentElement.style.setProperty('--np-level','0')}
+ else lastRotate=Date.now();
+ if(announce)msg(effectsOn?'✨ Effects ON — stage, Auto-Rotate, FIRE and reactions are back.':'🚫 Effects OFF — clean preview and Backdrop. Your song, queue and camera keep working. Tap ✨ Effects: OFF to bring the show back.')}
+window.hubEffectsOn=function(){return effectsOn};
+var fxToggleBtn=$('npEffectsToggle');
+if(fxToggleBtn)fxToggleBtn.addEventListener('click',function(){setEffects(!effectsOn,true)});
 function applyStageStyle(s,announce){if(STAGE_STYLES.indexOf(s)<0)s='vinyl';stageStyle=s;
  var st=$('npStage');if(st)st.setAttribute('data-style',s);
  [].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){var on=b.getAttribute('data-stage-style')===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
  try{localStorage.setItem('hub.stageStyle',s)}catch(e){}
  if(announce)msg('🎨 Stage Style: '+s.charAt(0).toUpperCase()+s.slice(1)+' — tap Test With A Song or Play Demo Beat to see it move.')}
-[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);applyStageStyle(b.getAttribute('data-stage-style'),true);msg('🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects to let it change on its own again.')})});
+[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);applyStageStyle(b.getAttribute('data-stage-style'),true);msg(effectsOn?'🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects to let it change on its own again.':'🎨 '+b.textContent.trim()+' saved — Effects are OFF, so tap ✨ Effects: OFF above to turn them ON and see it.')})});
 function setAutoRotate(on){autoRotate=!!on;lastRotate=Date.now();var cb=$('npAutoRotate');if(cb)cb.checked=autoRotate;
  try{localStorage.setItem('hub.stageAuto',autoRotate?'1':'0')}catch(e){}
  var sn=$('npStyleNow');if(sn)sn.textContent=autoRotate?'Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.':'Auto-Rotate off — this style stays until you pick another or tick Auto-Rotate.'}
-var arCb=$('npAutoRotate');if(arCb)arCb.addEventListener('change',function(){setAutoRotate(arCb.checked);if(autoRotate)msg('🔄 Auto-Rotate on — stage style changes about every 15 seconds while a song plays.')});
+var arCb=$('npAutoRotate');if(arCb)arCb.addEventListener('change',function(){setAutoRotate(arCb.checked);if(autoRotate)msg(effectsOn?'🔄 Auto-Rotate on — stage style changes about every 15 seconds while a song plays.':'🔄 Auto-Rotate saved on — it starts rotating when you tap Effects back ON.')});
 setAutoRotate(autoRotate);
-window.addEventListener('storage',function(e){if(e.key==='hub.stageStyle'&&e.newValue)applyStageStyle(e.newValue,false)});
+setEffects(effectsOn,false);
+window.addEventListener('storage',function(e){if(e.key==='hub.stageStyle'&&e.newValue)applyStageStyle(e.newValue,false);
+ if(e.key==='hub.effectsOn')setEffects(e.newValue!=='0',false)});
 applyStageStyle(stageStyle,false);
 function syncTitle(){var raw=testTitle||(($('nowPlaying')||{}).textContent||'');var s=splitTitle(raw);
  $('npSong').textContent=s.song;$('npArtist').textContent=s.artist;
@@ -2773,7 +2807,9 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   c.shadowBlur=0;
  }
 }
-function loop(){raf=requestAnimationFrame(loop);var data=null,level=0;
+function loop(){raf=requestAnimationFrame(loop);
+ if(!effectsOn){document.documentElement.style.setProperty('--np-level','0');return}
+ var data=null,level=0;
  if(analyser&&(playing||demoNodes)){data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);
   var sum=0,mx=0;for(var i=0;i<data.length;i++){sum+=data[i];if(data[i]>mx)mx=data[i]}level=Math.min(1,sum/data.length/150);
   if(mx<10){data=null;level=.45+.35*Math.abs(Math.sin(performance.now()/380))}}
@@ -2783,15 +2819,15 @@ function loop(){raf=requestAnimationFrame(loop);var data=null,level=0;
  document.documentElement.style.setProperty('--np-level',level.toFixed(3));
  drawEq($('npEq'),data,level);drawEq($('bdEq'),data,level)}
 function setPlaying(on){playing=on;stage.classList.toggle('np-playing',on);document.body.classList.toggle('np-playing',on);
- if(on){stage.classList.add('np-on');try{stage.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){stage.scrollIntoView()}}syncTitle()}
-audio.addEventListener('play',function(){hookMedia();setPlaying(true);msg('▶ Stage is live — equalizer dancing with your song.')});
+ if(on){stage.classList.add('np-on');if(effectsOn){try{stage.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){stage.scrollIntoView()}}}syncTitle()}
+audio.addEventListener('play',function(){hookMedia();setPlaying(true);msg(effectsOn?'▶ Stage is live — equalizer dancing with your song.':'▶ Playing — Effects are OFF, so your preview and Backdrop stay clean.')});
 audio.addEventListener('pause',function(){if(!demoNodes)setPlaying(false)});
 audio.addEventListener('ended',function(){setPlaying(false);msg('Song finished. Tap Test With A Song for another, or Done — Next Song.')});
 $('npTestBtn').onclick=function(){$('npFile').click()};
 $('npFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;stopDemo();
  testTitle=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
  audio.src=URL.createObjectURL(f);var u=$('guestAudioUrl');if(u)u.value='';
- syncTitle();audio.play().then(function(){msg('▶ Playing your song: '+testTitle+'. Watch the stage above — spotlight, equalizer, Jury meter.')})
+ syncTitle();audio.play().then(function(){msg(effectsOn?'▶ Playing your song: '+testTitle+'. Watch the stage above — spotlight, equalizer, Jury meter.':'▶ Playing your song: '+testTitle+'. Effects are OFF — clean screen. Tap ✨ Effects: OFF to see the stage.')})
  .catch(function(){msg('Song loaded. Tap ▶ Resume in the queue controls to start it.')})};
 function stopDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=null}
  if(demoNodes){demoNodes.forEach(function(n){try{n.stop()}catch(e){}});demoNodes=null}
@@ -2806,7 +2842,7 @@ $('npDemoBtn').onclick=function(){if(!ensureCtx()){msg('This browser cannot play
   g2.gain.value=.16;o.connect(g);g.connect(analyser);o2.connect(g2);g2.connect(analyser);
   o.start();o2.start();o.stop(actx.currentTime+.45);o2.stop(actx.currentTime+.45);demoNodes=[o,o2];step++}
  hit();demoTimer=setInterval(hit,430);
- msg('▶ Demo beat playing — that is the stage your audience sees. Tap Stop, then Test With A Song with your own MP3.');
+ msg(effectsOn?'▶ Demo beat playing — that is the stage your audience sees. Tap Stop, then Test With A Song with your own MP3.':'▶ Demo beat playing — Effects are OFF, so the screen stays clean. Tap ✨ Effects: OFF to see the stage.');
  setTimeout(function(){if(demoTimer){stopDemo();msg('Demo done. Tap Test With A Song and pick your MP3.')} },30000)};
 $('npStopBtn').onclick=function(){stopDemo();audio.pause();setPlaying(false);msg('Stopped. Stage is ready when you are.')};
 var lowBox=$('npLowFx'),setLow=$('lowFx');
@@ -2872,8 +2908,10 @@ function paint(layer,kind){
   p.style.fontSize=(22+Math.random()*38)+'px';p.style.animationDelay=(Math.random()*0.9)+'s';
   layer.appendChild(p);(function(el){setTimeout(function(){el.remove()},4600)})(p)}
 }
+function fxOff(){try{return document.body.classList.contains('effects-off')||localStorage.getItem('hub.effectsOn')==='0'}catch(e){return document.body.classList.contains('effects-off')}}
 window.oglFx=function(kind,fromSync){
  var f=FX[kind];if(!f)return;
+ if(fxOff()){var fm=document.getElementById('fxMsg');if(fm&&!fromSync)fm.textContent='🚫 Effects are OFF — tap ✨ Effects: ON near Stage Style to play FIRE and reactions.';return}
  paint(document.getElementById('feedFx'),kind);
  paint(document.getElementById('bdFx'),kind);
  var snd=document.getElementById('fxSound');
@@ -2913,6 +2951,7 @@ body.lowfx #aiBadge.on .bdot{animation:none}
 function layers(){return[document.getElementById('feedFx'),document.getElementById('bdFx')].filter(Boolean)}
 function add(layer,cls,text,ms){var el=document.createElement('div');el.className=cls;if(text)el.textContent=text;layer.appendChild(el);setTimeout(function(){el.remove()},ms||2800)}
 window.oglClassic=function(kind){
+ try{if(document.body.classList.contains('effects-off')||localStorage.getItem('hub.effectsOn')==='0'){var cm=document.getElementById('fxMsg');if(cm)cm.textContent='🚫 Effects are OFF — tap ✨ Effects: ON near Stage Style to play Classic Effects.';return}}catch(e){}
  var snd=document.getElementById('fxSound'),sound=!snd||snd.checked;
  if(kind==='crownburst'){layers().forEach(function(l){add(l,'fx-burst','',1700)});if(window.oglFx)oglFx('crown')}
  else if(kind==='streak'){layers().forEach(function(l){add(l,'fx-streak','⚡ SKIPPED THE LINE ⚡',2500)});if(sound&&typeof playSfx==='function')try{playSfx('whoosh')}catch(e){}}

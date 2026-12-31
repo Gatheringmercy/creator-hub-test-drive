@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="stage-styles-1">', 'build version marker');
+has('<meta name="hub-build" content="effects-toggle-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('stage-styles-1','test-song build marker');
+has('effects-toggle-1','effects-toggle build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -193,3 +193,21 @@ check(html.includes('id="npStage" data-style="vinyl"'),'default stage style is V
 check(!/crown halo/i.test(html),'no crown halo stage');
 check(html.indexOf('id="npStyleRow"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npStyleRow"')<html.indexOf('id="djFront"'),'stage style picker with Test With A Song, above DJ sound');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (stage styles): ${failures.length}`); process.exit(1); }
+
+// Effects ON/OFF master toggle: obvious front near Stage Style, OFF = clean
+// preview/Backdrop (no stage, no rotate, no reactions), ON restores, saved
+// on device + cross-tab, Low FX separate.
+for (const s of ['id="npEffectsToggle"','✨ Effects: ON','🚫 Effects: OFF','id="npEffectsMsg"',
+  'hub.effectsOn','setEffects','window.hubEffectsOn','body.effects-off #npStage',
+  'body.effects-off .bd-eq','body.effects-off #feedFx,body.effects-off #bdFx',
+  'Effects are OFF — clean preview and Backdrop','Effects ON/OFF toggle ready',
+  'Low FX is separate','fxOff()','tap ✨ Effects: ON near Stage Style'])
+  has(s, `effects toggle: ${s}`);
+check((html.match(/id="npEffectsToggle"/g)||[]).length===1,'exactly one Effects ON/OFF toggle');
+check(html.indexOf('id="npEffectsToggle"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npEffectsToggle"')<html.indexOf('id="npStyleRow"'),'Effects toggle front, directly above Stage Style');
+check(html.indexOf('id="npEffectsToggle"')<html.indexOf('id="djFront"'),'Effects toggle above DJ sound, never buried');
+has("if(!effectsOn){document.documentElement.style.setProperty('--np-level','0');return}",'stage loop draws nothing and never rotates while Effects OFF');
+has("if(e.key==='hub.effectsOn')setEffects(e.newValue!=='0',false)",'Backdrop tab follows Effects toggle cross-tab');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'effects toggle adds no payment link');
+if (failures.length) { console.error(`\nRELEASE BLOCKED (effects toggle): ${failures.length}`); process.exit(1); }
+console.log('EFFECTS TOGGLE CHECKS PASSED.');
