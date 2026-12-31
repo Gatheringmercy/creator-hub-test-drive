@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="effects-toggle-1">', 'build version marker');
+has('<meta name="hub-build" content="pro-upgrades-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('effects-toggle-1','effects-toggle build marker');
+has('pro-upgrades-1','pro-upgrades build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -211,3 +211,20 @@ has("if(e.key==='hub.effectsOn')setEffects(e.newValue!=='0',false)",'Backdrop ta
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'effects toggle adds no payment link');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (effects toggle): ${failures.length}`); process.exit(1); }
 console.log('EFFECTS TOGGLE CHECKS PASSED.');
+
+// Pro Upgrades preview: Settings only, watermarked, placeholder prices,
+// honest not-unlocked, no payment link, never on front/Backdrop.
+for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Producer Pro','🛍️ Seller Pro','🎬 Creator Pro',
+  'Advanced mixing board','Waveform editor with markers','compression, reverb and delay','Vocal / music balance',
+  'Mastering presets','A/B compare','Producer notes saved per song','Export your settings',
+  'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
+  'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
+  'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HONEST NOTES','pro-upgrades-1'])
+  has(s, `pro upgrades: ${s}`);
+check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
+check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'pro upgrades add no payment link');
+check(html.indexOf('id="proUpgrades"')<html.indexOf('id="cardFeedPreview"'),'Pro Upgrades in Settings section, not on front');
+if (failures.length) { console.error(`\nRELEASE BLOCKED (pro upgrades): ${failures.length}`); process.exit(1); }
+console.log('PRO UPGRADES CHECKS PASSED.');
