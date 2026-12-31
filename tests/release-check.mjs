@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="stage-fx-1">', 'build version marker');
+has('<meta name="hub-build" content="stage-styles-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('stage-fx-1','test-song build marker');
+has('stage-styles-1','test-song build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -181,3 +181,15 @@ has("stage.scrollIntoView({behavior:'smooth',block:'center'})",'stage scrolls in
 has('#npStage{position:absolute;inset:0;z-index:4','stage layer above preview placeholders');
 has('height:44%}','equalizer big in preview');
 check(html.indexOf('id="npStage"')<html.indexOf('id="feedFx"'),'stage inside preview before fx layer');
+
+// Stage styles host picks + Auto-Rotate (default on, tap locks).
+for (const s of ['id="npStyleRow"','data-stage-style="vinyl"','💿 Vinyl Record','data-stage-style="concert"','🎤 Concert Lights',
+  'data-stage-style="neon"','🌊 Neon Wave','data-stage-style="fire"','🔥 Fire Stage','data-stage-style="cosmic"','✨ Cosmic Stars',
+  'data-stage-style="sunset"','🌅 Outlaw Sunset','id="npAutoRotate"','🔄 Auto-Rotate Effects','hub.stageStyle','hub.stageAuto',
+  'applyStageStyle','setAutoRotate','15000','Locked in:','Pick your Stage Style','npBulbs','--jury-heat','data-heat'])
+  has(s, `stage styles: ${s}`);
+check((html.match(/data-stage-style=/g)||[]).length>=6,'6 stage style picker buttons');
+check(html.includes('id="npStage" data-style="vinyl"'),'default stage style is Vinyl Record');
+check(!/crown halo/i.test(html),'no crown halo stage');
+check(html.indexOf('id="npStyleRow"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npStyleRow"')<html.indexOf('id="djFront"'),'stage style picker with Test With A Song, above DJ sound');
+if (failures.length) { console.error(`\nRELEASE BLOCKED (stage styles): ${failures.length}`); process.exit(1); }
