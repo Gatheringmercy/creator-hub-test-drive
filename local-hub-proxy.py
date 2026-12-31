@@ -43,7 +43,7 @@ class H(BaseHTTPRequestHandler):
         req = urllib.request.Request(target, data=data, method=self.command,
             headers={"Content-Type": self.headers.get("Content-Type", "application/json")})
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=15 if ('/api/tags' in target or target.endswith('/models')) else 180) as r:
                 self._send(r.status, r.read(), r.headers.get("Content-Type", "application/json"))
         except urllib.error.HTTPError as e:
             self._send(e.code, e.read(), e.headers.get("Content-Type", "application/json"))

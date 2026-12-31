@@ -365,6 +365,7 @@ code{background:#EFE6D8;color:#3E342A}
 #audienceBar button{flex:1;padding:7px 4px;font-size:12.5px}#audienceBar button.on{outline:2px solid #A9825A;font-weight:600}
 .msg img.sticker{max-width:120px;max-height:120px;display:block}
 #stickerList img{width:52px;height:52px;object-fit:contain;margin:3px}
+button:active{transform:translateY(1px);filter:brightness(1.25)}button:disabled{cursor:wait}
 </style><style>
 /* Middle warm tan — between heavy dark and too-light cream */
 :root,body[data-skin]{--bg:#D9C6AC;--panel:#E9DCC6;--panel2:#DFCDB2;--line:rgba(122,92,62,.35);--text:#3A2E22;--muted:#6E5B47;--accent:#8C4A42;--gold:#96703F}
@@ -1265,22 +1266,43 @@ document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const w=
 const up=$('useLocalProxy');if(up)up.onclick=()=>{$('localUrl').value='http://localhost:8787/ollama';localStorage.setItem('hub.localUrl','http://localhost:8787/ollama');dockStatus();checkLocal()};
 const cl=$('checkLocal');if(cl)cl.onclick=()=>checkLocal();
 const cal=$('clearAiLog');if(cal)cal.onclick=()=>{aiLogs=[];LS.set('hub.aiLog',aiLogs);paintAiLog()};
-async function checkLocal(){const saved=(($('localUrl').value||'').trim()||localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');const base=effectiveLocalBase(saved);
- const model=(($('localModel').value||'').trim()||localStorage.getItem('hub.localModel')||'llama3.2');
- localStorage.setItem('hub.localUrl',saved);localStorage.setItem('hub.localModel',model);
+let localTestRunning=false;
+async function checkLocal(){
+ const btn=$('checkLocal'),saveBtn=$('saveLocal');
+ const setBtns=(busy)=>{[btn,saveBtn].forEach(b=>{if(!b)return;b.disabled=busy;b.setAttribute('aria-pressed',busy?'true':'false');b.style.opacity=busy?'.65':''});
+  if(btn)btn.textContent=busy?'Testing… please wait':'Test Local AI'};
+ const finish=(ok,msg)=>{try{crewOnline.local=ok}catch(e){}
+  try{const d=$('dotLocal');if(d)d.className='dot'+(ok?' green':'')}catch(e){}
+  aiFeedback('statusLocal',ok,msg);
+  try{if(window.__paintCrew)window.__paintCrew()}catch(e){}};
+ if(localTestRunning)return; localTestRunning=true; setBtns(true);
  $('statusLocal').textContent='Testing Local AI…';
- try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
-  const r=await fetch(base+(base.endsWith('/v1')?'/models':'/api/tags'),{signal:ctl.signal});clearTimeout(t);
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  let names=[];try{const j=await r.json();names=(j.models||j.data||[]).map(m=>m.name||m.id||'')}catch(e){}
-  if(names.length&&!names.some(n=>n===model||n.startsWith(model+':')||model.startsWith(n.split(':')[0]))){
-   crewOnline.local=false;logAI('Local Model','Ollama answered but model '+model+' not in list: '+names.join(', '));
-   aiFeedback('statusLocal',false,'Ollama is running, but the model '+model+' is not downloaded yet. Open Ollama and download '+model+', then tap Test Local AI again.');
-  }else{crewOnline.local=true;$('dotLocal').className='dot green';
-   aiFeedback('statusLocal',true,'Connected — Local AI ('+model+') is answering on this computer.')}
- }catch(e){crewOnline.local=false;logAI('Local Model','Local Offline check failed at '+base+': '+e.message);
-  aiFeedback('statusLocal',false,'Local AI is not answering. Keep Ollama open and the helper window running on this computer, then tap Test Local AI again.')}
- if(window.__paintCrew)window.__paintCrew()}
+ try{
+  const saved=(($('localUrl').value||'').trim()||localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');
+  const base=effectiveLocalBase(saved);
+  let model=(($('localModel').value||'').trim()||localStorage.getItem('hub.localModel')||'llama3.2');
+  localStorage.setItem('hub.localUrl',saved);
+  const ctl=new AbortController();
+  const work=(async()=>{
+   const r=await fetch(base+(base.endsWith('/v1')?'/models':'/api/tags'),{signal:ctl.signal,cache:'no-store'});
+   const txt=await r.text();
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   let names=[];try{const j=JSON.parse(txt);names=(j.models||j.data||[]).map(m=>m.name||m.id||'').filter(Boolean)}catch(e){}
+   return names})();
+  const names=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>{try{ctl.abort()}catch(e){}rej(new Error('timeout'))},10000))]);
+  if(!names.length){finish(false,'Ollama answered, but no model is downloaded yet. Open Ollama, download a model, then tap Test Local AI again.');return}
+  const exact=names.find(n=>n===model)||names.find(n=>n.startsWith(model+':'))||names.find(n=>model.startsWith(n.split(':')[0]+':'));
+  if(!exact){model=names[0];$('localModel').value=model;localStorage.setItem('hub.localModel',model);
+   finish(true,'Connected — Local AI is answering. Using your installed model: '+model);return}
+  model=exact;$('localModel').value=model;localStorage.setItem('hub.localModel',model);
+  finish(true,'Connected — Local AI ('+model+') is answering on this computer.');
+ }catch(e){
+  try{logAI('Local Model','Local check failed: '+(e&&e.message))}catch(_){}
+  finish(false,(e&&e.message==='timeout')
+   ?'Local AI did not answer within 10 seconds. Keep Ollama open and the black helper window running, then tap Test Local AI again.'
+   :'Local AI is not answering. Keep Ollama open and the black helper window running on this computer, then tap Test Local AI again.');
+ }finally{localTestRunning=false;setBtns(false)}
+}
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:'',stripe:'',square:'',cashApp:'',venmo:''});
 $('priceBoost').value=pay.boost;$('priceThrone').value=pay.throne;$('priceTips').value=pay.tips;$('payLink').value=pay.link||'';$('payStripe').value=pay.stripe||'';$('paySquare').value=pay.square||'';$('payCashApp').value=pay.cashApp||'';$('payVenmo').value=pay.venmo||'';

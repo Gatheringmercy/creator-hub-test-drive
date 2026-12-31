@@ -21,7 +21,7 @@ while ($listener.IsListening) {
   if ($path.StartsWith("/ollama/"))   { $target = "http://localhost:11434" + $path.Substring(7) }
   elseif ($path.StartsWith("/lmstudio/")) { $target = "http://localhost:1234" + $path.Substring(9) }
   elseif ($path.StartsWith("/api/"))  { $target = "https://creator-hub-test-drive.vercel.app" + $path }
-  elseif ($path -eq "/" -or $path -eq "/index.html") { $target = "https://creator-hub-test-drive.vercel.app/" }
+  elseif ($path -eq "/" -or $path -eq "/index.html") { $target = "https://creator-hub-test-drive.vercel.app/?fresh=" + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
   $res.Headers.Add("Access-Control-Allow-Origin", "*")
   if ($req.HttpMethod -eq "OPTIONS") { $res.StatusCode = 204; $res.Close(); continue }
   if (-not $target) { $res.StatusCode = 404; $res.Close(); continue }
@@ -32,7 +32,8 @@ while ($listener.IsListening) {
       $reader = New-Object System.IO.StreamReader($req.InputStream)
       $body = $reader.ReadToEnd()
     }
-    $params = @{ Uri = $target; Method = $req.HttpMethod; UseBasicParsing = $true }
+    $timeout = if ($path -match 'api/tags|/models$') { 15 } else { 180 }
+    $params = @{ Uri = $target; Method = $req.HttpMethod; UseBasicParsing = $true; TimeoutSec = $timeout }
     if ($body) { $params.Body = $body; $params.ContentType = "application/json" }
     $up = Invoke-WebRequest @params
     $bytes = $up.RawContentStream.ToArray()

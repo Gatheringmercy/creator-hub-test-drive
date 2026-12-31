@@ -22,6 +22,7 @@ function forward(req, res, target) {
       'Access-Control-Allow-Origin': '*'}); up.pipe(res); });
   r.on('error', e => { res.writeHead(502, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
     res.end(JSON.stringify({error: 'Local proxy could not reach ' + target + ': ' + e.message + '. Is Ollama/LM Studio running?'})); });
+  r.setTimeout(/api\/tags|\/models$/.test(target) ? 15000 : 180000, () => r.destroy(new Error('timed out waiting for Ollama')));
   req.pipe(r);
 }
 http.createServer((req, res) => {
