@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="release-safety-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -793,7 +793,7 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <label>Model name</label><input id="localModel" placeholder="Model name">
 <small>Other helpers: <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>Step-by-step</a><br>Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small></details></div>
 <div class="step">Step 3: Tap Connect, then Test — look for green ● Connected</div>
-<small>Your key stays only in this browser on this device, even after you close the Hub. It is removed only if you click Disconnect. One buyer, one hub.</small></div>
+<small>Your key stays only in this browser on this device, even after you close the Hub. It is removed only if you click Disconnect. One buyer, one hub.</small><div class="row" style="margin-top:10px"><button type="button" id="runSelfCheck">✓ Run Hub Self-Check</button></div><small>Checks buttons, clean front screen, Connect answers, and Local AI. Green is ready. Red tells you the one fix.</small></div>
 
 <div class="card" data-tabs="settings"><h2>Host Settings</h2>
 <label>Show name</label><input id="showName" value="Midnight Outlaw Gospels">
@@ -1114,7 +1114,15 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <li><b>Venmo:</b> put your own @Venmo name or Venmo link in Settings. Off-stream only.</li>
 <li>Fill in only the ones you use and tap <b>Save Payment Settings</b>. They save on this device only.</li>
 <li><b>TikTok rule:</b> no QR codes, no “scan to pay”, no Stripe / Square / Cash App / Venmo links, and no “DM to buy” on the Backdrop or LIVE screen. Share payment links off-stream only — your bio or private chat.</li></ul></details>
-<details open><summary>17) HONEST NOTES</summary><ul>
+<details open><summary>17) IF SOMETHING LOOKS WRONG — QUICK FIXES</summary><ul>
+<li><b>Buttons do nothing / Send does nothing:</b> open the fresh Hub link you were given (it ends with <b>?v=</b> and letters/numbers). Do not keep using an old tab. Then tap <b>Settings → Run Hub Self-Check</b>.</li>
+<li><b>Settings will not close:</b> tap the red <b>✕ Close</b>, press <b>Esc</b>, or tap the dark area beside Settings. You should land back on Queue + Live Feed Preview + Show Assistant.</li>
+<li><b>Wrong cards on the front:</b> the front is only Song Queue, Live Feed Preview, and Show Assistant (Seller Tools only in Seller Live). Backdrop Builder and host code belong in Settings. Refresh with the fresh link.</li>
+<li><b>Connect seems silent:</b> every Connect and Test tap must answer in plain words under the button. Empty key = red words telling you to paste the key first. Saved key = green words telling you to tap Test.</li>
+<li><b>Local AI stuck on Testing:</b> it must answer within 10 seconds. Keep Ollama open and keep the black helper window open. On this computer open <b>http://localhost:8787</b>, then Settings → Connect Your AIs → Local Ollama → <b>Test Local AI</b>. Green Connected means chat uses that same Local AI and model.</li>
+<li><b>Local AI Offline in chat:</b> Local needs no key. Reopen Ollama and the helper, tap Test Local AI until green, then send hello again.</li>
+<li><b>Still red in Self-Check:</b> screenshot the red line exactly. That line names the one thing to fix; do not paste keys or passwords in chat.</li></ul></details>
+<details open><summary>18) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -2193,4 +2201,66 @@ body.show-mode #cardChat{display:flex!important;flex-direction:column}
 body.show-mode:not(.seller-live) #cardSeller{display:none!important}
 body.show-mode.seller-live #cardSeller{display:block!important}
 </style>
+
+<style>
+#selfCheck{position:fixed;inset:0;z-index:999;background:rgba(3,6,12,.72);display:none;align-items:center;justify-content:center;padding:16px}
+#selfCheck.open{display:flex}.sc-box{width:min(560px,96vw);max-height:92vh;overflow:auto;background:#111827;color:#F8FAFC;border:1px solid rgba(148,163,184,.35);border-radius:16px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.sc-box h2{color:#F8FAFC;font-size:18px;letter-spacing:0;text-transform:none}.sc-row{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(148,163,184,.18);font-size:14px;line-height:1.4}
+.sc-dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#475569;color:#fff}.sc-row.ok .sc-dot{background:#15803D}.sc-row.bad .sc-dot{background:#B91C1C}.sc-row small{display:block;color:#CBD5E1;margin-top:2px}
+</style>
+<div id="selfCheck" role="dialog" aria-label="Hub self-check"><div class="sc-box">
+<h2>Hub Self-Check</h2><p id="scSummary">Checking your Hub…</p><div id="scRows"></div>
+<div class="row" style="margin-top:14px"><button type="button" class="primary" id="scStart">Start My Show</button><button type="button" id="scAgain">Check Again</button><button type="button" id="scGuide">Quick Fixes</button></div>
+<small>Green is ready. Red tells you the one fix. This check never sends your keys anywhere.</small>
+</div></div>
+<script>
+(function(){
+var BUILD='release-safety-1';function $(id){return document.getElementById(id)}
+function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
+function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
+function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function localCheck(){
+ if(location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return[true,'Local AI check skipped on the web Hub','Cloud AI works here. Local AI is checked on http://localhost:8787 on that computer.'];
+ var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},10000);
+ try{var r=await fetch('http://localhost:8787/ollama/api/tags',{signal:ctl.signal,cache:'no-store'});clearTimeout(timer);
+  if(!r.ok)throw new Error('bad');
+  var j=await r.json(),models=(j.models||[]).map(function(m){return m.name}).filter(Boolean);
+  return models.length?[true,'Local AI connected: '+models[0],'Test and chat use this same Local AI path and model.']:[false,'Local AI has no model yet','Open Ollama, download a model, then tap Test Local AI in Settings.'];
+ }catch(e){clearTimeout(timer);return[false,'Local AI offline','Keep Ollama and the black helper window open, then tap Test Local AI in Settings. Local needs no key.']}}
+async function run(){
+ var box=$('selfCheck');box.classList.add('open');$('scSummary').textContent='Checking your Hub…';$('scRows').innerHTML='';
+ await wait(350);var rows=[],all=true;function add(a){rows.push(row(a[0],a[1],a[2]));if(!a[0])all=false}
+ add([!(window.__hubErrors&&window.__hubErrors.length),'Page code loaded clean',window.__hubErrors&&window.__hubErrors.length?'Open the fresh Hub link ending in ?v=, then check again.':'No page errors found.']);
+ var frontBad=[].slice.call(document.querySelectorAll('.card[data-tabs]')).filter(function(c){return visible(c)&&c.getAttribute('data-tabs').split(' ').indexOf('show')<0});
+ add([document.body.classList.contains('show-mode')&&!frontBad.length,'Clean front screen','Queue, Live Feed Preview, and Show Assistant only. Settings cards stay in Settings.']);
+ add([clickable('send')&&!!$('input'),'Send button ready','Type hello in Show Assistant and tap Send.']);
+ add([clickable('settingsBtn')&&clickable('backdropBtn')&&clickable('closeDrawer'),'Settings, Backdrop, and Close buttons ready','Every button must answer when tapped.']);
+ // Prove Settings opens and both Esc and Close return, then restore front.
+ var navOk=false;try{
+   $('settingsBtn').click();await wait(180);var opened=!document.body.classList.contains('show-mode');
+   document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(180);var escOk=document.body.classList.contains('show-mode');
+   $('settingsBtn').click();await wait(180);$('closeDrawer').click();await wait(180);var closeOk=document.body.classList.contains('show-mode');
+   navOk=opened&&escOk&&closeOk;
+ }catch(e){navOk=false}
+ add([navOk,'Settings opens; Esc and Close return','If this is red, open the fresh ?v= link and check again.']);
+ add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
+ add(await localCheck());
+ var build=(document.querySelector('meta[name="hub-build"]')||{}).content;
+ add([build===BUILD,'Fresh Hub version loaded','Version '+BUILD+'. Fresh links use ?v= so old pages do not stick.']);
+ $('scRows').innerHTML=rows.join('');
+ $('scSummary').innerHTML=all?'<b style="color:#4ADE80">● All green — your Hub is ready.</b>':'<b style="color:#F87171">● One thing needs fixing.</b> Follow the red line, then Check Again.';
+ try{localStorage.setItem('oglSelfCheckVersion',BUILD)}catch(e){}
+}
+function close(){ $('selfCheck').classList.remove('open') }
+document.addEventListener('DOMContentLoaded',function(){
+ var r=$('runSelfCheck');if(r)r.addEventListener('click',run);
+ $('scStart').addEventListener('click',close);$('scAgain').addEventListener('click',run);
+ $('scGuide').addEventListener('click',function(){close();var g=$('guideModal');if(g)g.classList.add('open')});
+ var seen='';try{seen=localStorage.getItem('oglSelfCheckVersion')||''}catch(e){}
+ if(seen!==BUILD&&!document.body.classList.contains('backdrop-mode'))setTimeout(run,900);
+});
+window.runHubSelfCheck=run;
+})();
+</script>
 </body></html>

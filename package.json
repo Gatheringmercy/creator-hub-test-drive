@@ -1,0 +1,1 @@
+{"name":"outlaw-gospels-live","private":true,"scripts":{"release-check":"node tests/release-check.mjs","test":"node tests/release-check.mjs"}}
