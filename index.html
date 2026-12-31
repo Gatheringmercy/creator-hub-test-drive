@@ -1042,7 +1042,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <button data-pro-preview="Creator Pro">🔒 Creator Pro — Preview Only</button></div></div>
 </div>
 <small id="proPreviewMsg">Tap a Pro card to see its status. Pro previews stay watermarked until licensed — raw paid tools are never shipped in this page.</small></div>
-<div class="card" data-tabs="settings" id="songVisualSettings"><h2>🎸 Song Visuals &amp; Effects</h2><p><small>Pick the genre visual, upload your own image/video/GIF, Auto-Detect, Auto-Rotate, DJ sound presets, song reactions and classic effects here in Settings — the front screen stays clean with just Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></p><div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><span style="flex-basis:100%;font-weight:800">🎸 Song Genre Visual:</span><button data-stage-style="rock">🎸 Rock &amp; Roll</button><button data-stage-style="hiphop">🎤 Hip-Hop</button><button data-stage-style="country">🤠 Country</button><button data-stage-style="gospel">🙏 Gospel</button><button data-stage-style="rnb">🌙 R&amp;B</button><button data-stage-style="indie">🌿 Indie</button><button data-stage-style="dj">🎧 DJ</button><button data-stage-style="custom">🖼️ My Own Visual</button><span style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="npOwnUploadBtn" type="button">⬆️ Upload My Visual (image / video / GIF)</button><button id="npOwnRemoveBtn" type="button">🗑 Remove My Visual</button><input type="file" id="npOwnFile" accept="image/*,video/*,.gif" style="display:none"><small id="npOwnMsg" style="flex-basis:100%">Your own visual plays behind the song in the preview and on the Backdrop, saved on this device only — nothing is uploaded anywhere. Only use images, videos and GIFs you own or have permission to use on your live.</small></span><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npGenreAuto" checked style="width:auto"> 🤖 Auto-Detect Genre</label><small id="npGenreNow" style="flex-basis:100%">Auto-Detect reads the song title/artist, genre tags, your Host Vibe and the song energy, then picks the visual. Tap any genre to override it.</small><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" checked style="width:auto"> 🔄 Auto-Rotate Effects</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.</small></div>
+<div class="card" data-tabs="settings" id="songVisualSettings"><h2>🎸 Song Visuals &amp; Effects</h2><p><small>Pick the genre visual, upload your own image/video/GIF, Auto-Detect, Auto-Rotate, DJ sound presets, song reactions and classic effects here in Settings — the front screen stays clean with just Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></p><div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><span style="flex-basis:100%;font-weight:800">🎸 Song Genre Visual:</span><button data-stage-style="rock">🎸 Rock &amp; Roll</button><button data-stage-style="hiphop">🎤 Hip-Hop</button><button data-stage-style="country">🤠 Country</button><button data-stage-style="gospel">🙏 Gospel</button><button data-stage-style="rnb">🌙 R&amp;B</button><button data-stage-style="indie">🌿 Indie</button><button data-stage-style="dj">🎧 DJ</button><button data-stage-style="custom">🖼️ My Own Visual</button><span style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="npOwnUploadBtn" type="button">⬆️ Upload My Visual (image / video / GIF)</button><button id="npOwnRemoveBtn" type="button">🗑 Remove My Visual</button><input type="file" id="npOwnFile" accept="image/*,video/*,.gif" style="display:none"><small id="npOwnMsg" style="flex-basis:100%">Your own visual plays behind the song in the preview and on the Backdrop, saved on this device only — nothing is uploaded anywhere. Only use images, videos and GIFs you own or have permission to use on your live.</small></span><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npGenreAuto" checked style="width:auto"> 🤖 Auto-Detect Genre</label><small id="npGenreNow" style="flex-basis:100%">Auto-Detect reads the song title/artist, genre tags, your Host Vibe and the song energy, then picks the visual. Tap any genre to override it.</small><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" style="width:auto"> 🔄 Auto-Rotate Effects (optional)</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is OFF — one real scene stays for the whole song, no blinking. Tick it only if you want scenes to slowly cross-fade.</small></div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div><textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
@@ -1083,7 +1083,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="npControls"><b>🎵 Test With A Song</b>
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button></div>
-<div class="np-effects-row"><button id="npEffectsToggle" aria-pressed="true" title="Turn stage and reaction effects on or off">✨ Effects: ON</button><small id="npEffectsMsg">Effects are ON — stage styles, Auto-Rotate, FIRE and reactions play. Tap to turn them OFF for a clean screen.</small></div>
+<div class="np-effects-row"><button id="npEffectsToggle" aria-pressed="true" title="Turn stage and reaction effects on or off">✨ Effects: ON</button><small id="npEffectsMsg">Effects are ON — stage scene, FIRE and reactions play. Tap to turn them OFF for a clean screen.</small></div>
 <input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
 <small id="npMsg">Genre visuals, your own visual upload, Auto-Detect, DJ sound and reaction effects live in <b>Settings → 🎸 Song Visuals &amp; Effects</b> — the front stays clean: Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></div>
 
@@ -1409,8 +1409,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li>No song handy? Tap <b>▶ Play Demo Beat</b> to see the stage move. Tap <b>⏹ Stop</b> to end the test.</li>
 <li>Songs already in the Hub player (Settings → Audio, or a queue song with an .mp3 link) light the stage automatically when they play. Pause and Resume work like always.</li>
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
-<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is on by default — the style changes about every 15 seconds while a song plays; tap any style to lock it in, untick Auto-Rotate to stop it changing. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real barn stage at sunset), <b>Gospel</b> (real church, stained-glass light), <b>R&amp;B</b> (real velvet lounge, grand piano), <b>Indie</b> (real loft, string lights), <b>DJ</b> (real nightclub booth, lasers). A subtle beat glow and equalizer move over the real scene. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and rotates through the visuals while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
-<li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the stage styles, Auto-Rotate, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
+<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is OFF by default — one real scene stays for the whole song with only a slow, subtle pan and glow, no blinking or flashing. Tick Auto-Rotate in Settings only if you want scenes to slowly cross-fade about every 45 seconds; tap any style to lock it in. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real barn stage at sunset), <b>Gospel</b> (real church, stained-glass light), <b>R&amp;B</b> (real velvet lounge, grand piano), <b>Indie</b> (real loft, string lights), <b>DJ</b> (real nightclub booth, lasers). A subtle beat glow and equalizer move over the real scene. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and off by default; if you tick it, scenes slowly cross-fade while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
+<li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the steady stage scene, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers. Low FX is separate from Effects ON/OFF — Low FX calms the effects, Effects OFF turns them off completely.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
 <details open><summary>22) SONG REACTIONS — FIRE, CROWN, ROSES &amp; MORE</summary><ul>
@@ -2693,7 +2693,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='real-visuals-2';function $(id){return document.getElementById(id)}
+var BUILD='real-visuals-steady-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2788,12 +2788,12 @@ function autoDetectGenre(energy){if(!genreAuto||genreManual)return;
  var raw=(typeof testTitle!=='undefined'&&testTitle)||(($('nowPlaying')||{}).textContent||'');
  if(!raw||raw==='—')return;
  var d=detectGenre(raw,energy||0);
- if(genreDetectedFor===raw&&stageStyle===d.genre)return;
+ if(genreDetectedFor===raw)return; /* one pick per song — never flip mid-song */
  genreDetectedFor=raw;applyStageStyle(d.genre,false);
  var gn=$('npGenreNow');if(gn)gn.textContent='🤖 Auto-Detect picked '+GENRE_NAMES[d.genre]+' from '+d.why+'. Tap any genre to override it.'}
 try{var ss=localStorage.getItem('hub.stageStyle');if(STAGE_STYLES.indexOf(ss)>=0)stageStyle=ss}catch(e){}
-var autoRotate=true,lastRotate=Date.now();
-try{autoRotate=localStorage.getItem('hub.stageAuto')!=='0'}catch(e){}
+var autoRotate=false,lastRotate=Date.now();
+try{autoRotate=localStorage.getItem('hub.stageAutoSteady')==='1'}catch(e){} /* default OFF: one scene whole song */
 var effectsOn=true;
 try{effectsOn=localStorage.getItem('hub.effectsOn')!=='0'}catch(e){}
 function clearFxLayers(){['feedFx','bdFx'].forEach(function(id){var el=$(id);if(el)el.innerHTML=''});
@@ -2807,7 +2807,7 @@ function setEffects(on,announce){effectsOn=!!on;
  try{localStorage.setItem('hub.effectsOn',effectsOn?'1':'0')}catch(e){}
  if(!effectsOn){['npOwnVideo','bdOwnVideo'].forEach(function(id){var vd=$(id);if(vd){try{vd.pause()}catch(e){}}});clearFxLayers();document.documentElement.style.setProperty('--np-level','0')}
  else lastRotate=Date.now();
- if(announce)msg(effectsOn?'✨ Effects ON — stage, Auto-Rotate, FIRE and reactions are back.':'🚫 Effects OFF — clean preview and Backdrop. Your song, queue and camera keep working. Tap ✨ Effects: OFF to bring the show back.')}
+ if(announce)msg(effectsOn?'✨ Effects ON — stage scene, FIRE and reactions are back.':'🚫 Effects OFF — clean preview and Backdrop. Your song, queue and camera keep working. Tap ✨ Effects: OFF to bring the show back.')}
 window.hubEffectsOn=function(){return effectsOn};
 var fxToggleBtn=$('npEffectsToggle');
 if(fxToggleBtn)fxToggleBtn.addEventListener('click',function(){setEffects(!effectsOn,true)});
@@ -2847,7 +2847,8 @@ if(ownRmBtn)ownRmBtn.addEventListener('click',function(){ownClear();showOwnVisua
  if(stageStyle==='custom')applyStageStyle('rock',false);
  msg('🗑 Your visual was removed from this device.')});
 ownLoad(function(f){if(f)showOwnVisual(f)});
-function applyStageStyle(s,announce){if(STAGE_STYLES.indexOf(s)<0)s='rock';stageStyle=s;
+var prevStageStyle='',stageStyleChangedAt=0;
+function applyStageStyle(s,announce){if(STAGE_STYLES.indexOf(s)<0)s='rock';if(s!==stageStyle){prevStageStyle=stageStyle;stageStyleChangedAt=Date.now()}stageStyle=s;
  if(s==='custom'&&!ownVisual.kind){var om2=$('npOwnMsg');if(om2)om2.textContent='⬆️ No visual yet — tap Upload My Visual and pick your own image, video or GIF. Only use visuals you own or have permission to use.'}
  ['npOwnVideo','bdOwnVideo'].forEach(function(id){var vd=$(id);if(!vd)return;
   if(s==='custom'&&ownVisual.kind==='video'&&effectsOn){var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}
@@ -2856,11 +2857,11 @@ function applyStageStyle(s,announce){if(STAGE_STYLES.indexOf(s)<0)s='rock';stage
  [].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){var on=b.getAttribute('data-stage-style')===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
  try{localStorage.setItem('hub.stageStyle',s)}catch(e){}
  if(announce)msg('🎨 Stage Style: '+s.charAt(0).toUpperCase()+s.slice(1)+' — tap Test With A Song or Play Demo Beat to see it move.')}
-[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);genreManual=true;applyStageStyle(b.getAttribute('data-stage-style'),true);var gn=$('npGenreNow');if(gn)gn.textContent='✋ You overrode Auto-Detect: '+b.textContent.trim()+' stays until you tick 🤖 Auto-Detect Genre again.';msg(effectsOn?'🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects to let it change on its own again.':'🎨 '+b.textContent.trim()+' saved — Effects are OFF, so tap ✨ Effects: OFF above to turn them ON and see it.')})});
+[].forEach.call(document.querySelectorAll('[data-stage-style]'),function(b){b.addEventListener('click',function(){setAutoRotate(false);genreManual=true;applyStageStyle(b.getAttribute('data-stage-style'),true);var gn=$('npGenreNow');if(gn)gn.textContent='✋ You overrode Auto-Detect: '+b.textContent.trim()+' stays until you tick 🤖 Auto-Detect Genre again.';msg(effectsOn?'🔒 Locked in: '+b.textContent.trim()+' — Auto-Rotate off. Tick 🔄 Auto-Rotate Effects in Settings if you want slow cross-fades.':'🎨 '+b.textContent.trim()+' saved — Effects are OFF, so tap ✨ Effects: OFF above to turn them ON and see it.')})});
 function setAutoRotate(on){autoRotate=!!on;lastRotate=Date.now();var cb=$('npAutoRotate');if(cb)cb.checked=autoRotate;
- try{localStorage.setItem('hub.stageAuto',autoRotate?'1':'0')}catch(e){}
- var sn=$('npStyleNow');if(sn)sn.textContent=autoRotate?'Auto-Rotate is on — the stage changes style about every 15 seconds while a song plays. Tap any style to lock it in.':'Auto-Rotate off — this style stays until you pick another or tick Auto-Rotate.'}
-var arCb=$('npAutoRotate');if(arCb)arCb.addEventListener('change',function(){setAutoRotate(arCb.checked);if(autoRotate)msg(effectsOn?'🔄 Auto-Rotate on — stage style changes about every 15 seconds while a song plays.':'🔄 Auto-Rotate saved on — it starts rotating when you tap Effects back ON.')});
+ try{localStorage.setItem('hub.stageAutoSteady',autoRotate?'1':'0')}catch(e){}
+ var sn=$('npStyleNow');if(sn)sn.textContent=autoRotate?'Auto-Rotate is on — scenes slowly cross-fade about every 45 seconds while a song plays. Tap any style to lock it in.':'Auto-Rotate OFF — one real scene stays for the whole song, no blinking. Tick Auto-Rotate only if you want slow cross-fades.'}
+var arCb=$('npAutoRotate');if(arCb)arCb.addEventListener('change',function(){setAutoRotate(arCb.checked);if(autoRotate)msg(effectsOn?'🔄 Auto-Rotate on — scenes slowly cross-fade about every 45 seconds while a song plays.':'🔄 Auto-Rotate saved on — it starts rotating when you tap Effects back ON.')});
 var gaCb=$('npGenreAuto');if(gaCb){gaCb.checked=genreAuto;gaCb.addEventListener('change',function(){genreAuto=gaCb.checked;genreManual=false;genreDetectedFor='';
  try{localStorage.setItem('hub.genreAuto',genreAuto?'1':'0')}catch(e){}
  var gn=$('npGenreNow');if(gn)gn.textContent=genreAuto?'🤖 Auto-Detect Genre on — the Hub picks the visual from the song title/artist, genre tags, your Host Vibe and energy. Tap any genre to override.':'🤖 Auto-Detect Genre off — your picked visual stays.';
@@ -2893,8 +2894,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-2']
-  :['visuals.js?v=real-visuals-2','https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-2'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-steady-1']
+  :['visuals.js?v=real-visuals-steady-1','https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-steady-1'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -2984,11 +2985,14 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   var tints={rock:'255,70,50',hiphop:'245,196,81',country:'249,146,60',gospel:'255,220,150',rnb:'232,121,249',indie:'254,240,138',dj:'34,211,238'};
   var tint=tints[style]||'245,196,81';
   var gim=genreImg(style);
+  function drawScene(im,alpha){if(!im)return;var zoom=1.06,panX=low?0:Math.sin(t*.05)*W*.008,panY=low?0:Math.cos(t*.04)*H*.006;
+   var sc2=Math.max(W/im.naturalWidth,H/im.naturalHeight)*zoom;
+   var dw=im.naturalWidth*sc2,dh=im.naturalHeight*sc2;
+   c.save();c.globalAlpha=alpha;c.drawImage(im,(W-dw)/2+panX,(H-dh)/2+panY,dw,dh);c.restore()}
   if(gim){
-   var zoom=1.05+(low?0:level*.035),panX=low?0:Math.sin(t*.11)*W*.012,panY=low?0:Math.cos(t*.09)*H*.01;
-   var sc2=Math.max(W/gim.naturalWidth,H/gim.naturalHeight)*zoom;
-   var dw=gim.naturalWidth*sc2,dh=gim.naturalHeight*sc2;
-   c.drawImage(gim,(W-dw)/2+panX,(H-dh)/2+panY,dw,dh);
+   var fade=low?1:Math.min(1,(Date.now()-stageStyleChangedAt)/1800);
+   var pim=(fade<1&&GENRE_STYLES.indexOf(prevStageStyle)>=0)?genreImg(prevStageStyle):null;
+   if(pim&&fade<1){drawScene(pim,1);drawScene(gim,fade)}else drawScene(gim,1);
   }else{
    var gg=c.createLinearGradient(0,0,0,H);gg.addColorStop(0,'#14161d');gg.addColorStop(1,'#05060a');
    c.fillStyle=gg;c.fillRect(0,0,W,H);
@@ -2996,11 +3000,9 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   var shade=c.createLinearGradient(0,0,0,H);
   shade.addColorStop(0,'rgba(0,0,0,.28)');shade.addColorStop(.45,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.62)');
   c.fillStyle=shade;c.fillRect(0,0,W,H);
-  if(!low&&level>.03){var glow=c.createRadialGradient(W/2,H*.52,10,W/2,H*.52,W*.55);
-   glow.addColorStop(0,'rgba('+tint+','+(level*.20).toFixed(3)+')');glow.addColorStop(1,'rgba('+tint+',0)');
-   c.fillStyle=glow;c.fillRect(0,0,W,H)}
-  bars(H*.8,H*.985,['rgba(0,0,0,.35)','rgba('+tint+',.55)','rgba(255,255,255,.92)']);
-  wave(H*.76,10,'rgba(255,255,255,.75)',2.5,0);
+  if(!low){var glowA=.05+.025*Math.sin(t*.35);var glow=c.createRadialGradient(W/2,H*.52,10,W/2,H*.52,W*.55);
+   glow.addColorStop(0,'rgba('+tint+','+glowA.toFixed(3)+')');glow.addColorStop(1,'rgba('+tint+',0)');
+   c.fillStyle=glow;c.fillRect(0,0,W,H)} /* slow subtle glow only — no flashing bars/wave on real scenes */
  }else{ /* concert */
   bars(H*.14,H*.96,['rgba(124,58,237,.92)','rgba(217,30,42,.92)','rgba(245,196,81,.98)']);
   wave(H*.52,20,'rgba(255,255,255,.9)',3,0);
@@ -3017,7 +3019,7 @@ function loop(){raf=requestAnimationFrame(loop);
   var sum=0,mx=0;for(var i=0;i<data.length;i++){sum+=data[i];if(data[i]>mx)mx=data[i]}level=Math.min(1,sum/data.length/150);
   if(mx<10){data=null;level=.45+.35*Math.abs(Math.sin(performance.now()/380))}}
  else if(playing)level=.35+.3*Math.abs(Math.sin(performance.now()/420));
- if(autoRotate&&(playing||demoNodes)&&Date.now()-lastRotate>=15000){lastRotate=Date.now();
+ if(autoRotate&&(playing||demoNodes)&&Date.now()-lastRotate>=45000){lastRotate=Date.now();
   var rot=GENRE_STYLES.concat(ownVisual.kind?['custom']:[]);
   applyStageStyle(rot[(rot.indexOf(stageStyle)+1)%rot.length],false)}
  if((playing||demoNodes)&&genreAuto&&!genreManual&&level>0)autoDetectGenre(level);
