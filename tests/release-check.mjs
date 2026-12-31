@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="big-fire-1">', 'build version marker');
+has('<meta name="hub-build" content="not-fire-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -135,7 +135,7 @@ for (const s of ['id="fxBar"','data-fx="fire"','🔥 Fire','data-fx="crown"','�
   'data-fx="confetti"','🎉 Confetti','data-fx="smooth"','🌊 Smooth','id="feedFx"','id="bdFx"','id="fxSound"',
   'fx-flames','window.oglFx','ogl.fx','SONG REACTIONS — FIRE','Song Reactions ready',
   "oglFx('crown')","oglFx('fire')"]) has(s, `reaction fx: ${s}`);
-check((html.match(/data-fx=/g)||[]).length>=8,'8 reaction buttons on front');
+check((html.match(/data-fx=/g)||[]).length>=9,'9 reaction buttons on front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'reaction fx adds no payment link');
 
 // Classic Effects restored: burst, streak, petals, stamp, Top5 flash, skip stamp, Jury, spotlight, pulses, Low FX.
@@ -151,6 +151,14 @@ check(!/square\.link|buy\.stripe\.com/i.test(html), 'classic fx adds no payment 
 // Big FIRE button front under preview.
 for (const s of ['id="bigFireBtn"','🔥 FIRE — TAP FOR FLAMES 🔥','id="bigFireHint"',"oglFx('fire')"]) has(s, `big fire: ${s}`);
 check(html.indexOf('id="bigFireBtn"')>html.indexOf('id="feedStage"')&&html.indexOf('id="bigFireBtn"')<html.indexOf('id="fxBar"'),'big FIRE button under preview, above reaction row');
+
+// Big NOT FIRE / PASS button beside FIRE: ice effect, kind words, sound tickbox, Low FX.
+for (const s of ['id="firePassRow"','id="bigNotFireBtn"','❄️ NOT FIRE / PASS ⏭','data-fx="notfire"',
+  '❄️ Not Fire / Pass','fx-ice','fx-sublabel','NOT FIRE — NEXT UP',
+  'Not this one — thank you, next song up',"oglFx('notfire')","playSfx('buzz')",
+  'body.lowfx .fx-ice']) has(s, `not fire: ${s}`);
+check(html.indexOf('id="bigFireBtn"')<html.indexOf('id="bigNotFireBtn"')&&html.indexOf('id="bigNotFireBtn"')<html.indexOf('id="fxBar"'),'big NOT FIRE beside FIRE under preview, above reaction row');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'not fire adds no payment link');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
