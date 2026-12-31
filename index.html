@@ -26,6 +26,10 @@ input,textarea,select{width:100%;background:var(--panel2);color:var(--text);bord
 small{color:var(--muted)} .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:6px}.dot.green{background:#2ecc71}
 .qitem{border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;background:var(--panel2)}
 .tier{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase}
+.played-badge{display:inline-block;font-size:10px;font-weight:800;color:#7BD88F;border:1px solid rgba(123,216,143,.5);border-radius:999px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+#playedList{max-height:132px;overflow:auto}
+.played-item{opacity:.82;padding:5px 8px;margin:4px 0;font-size:12.5px}
+.played-time{float:right;opacity:.75;font-size:11px}
 .pad{min-height:52px;font-size:12px}
 .theme{height:54px;border-radius:10px;border:2px solid var(--line);cursor:pointer;color:#fff;font-size:11px;font-weight:700;padding:6px;text-shadow:0 1px 3px #000}
 #backdrop{display:none;min-height:100vh;padding:4vh 5vw;color:#fff;background:radial-gradient(circle at 20% 10%,#4a0e1c,#0d0a10 65%)}
@@ -848,7 +852,7 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
 <div class="who" id="upLabel">Up Next</div><div id="upNextSong">—</div>
-<div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Done — Next Song</button><button id="frontSkip">Remove Song</button></div><div class="front-queue-btns" style="margin-top:6px"><button id="ctlPause">⏸ Pause</button><button id="ctlTalk">🎙 Talk</button><button id="ctlRewind">⏪ Rewind 10s</button><button id="ctlRestart">↺ Start Over</button></div><small id="ctlMsg" style="display:block;margin-top:4px"></small><small id="queueHelper" style="display:block;margin-top:6px">Queue moves automatically when a gift comes in — gift jumps ahead, Throne goes #1. Encourage TikTok gifts on live. You only tap <b>Done</b> when the song finishes.</small>
+<div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Done — Next Song</button><button id="frontSkip">Remove Song</button></div><div class="front-queue-btns" style="margin-top:6px"><button id="ctlPause">⏸ Pause</button><button id="ctlTalk">🎙 Talk</button><button id="ctlRewind">⏪ Rewind 10s</button><button id="ctlRestart">↺ Start Over</button></div><small id="ctlMsg" style="display:block;margin-top:4px"></small><small id="queueHelper" style="display:block;margin-top:6px">Queue moves automatically when a gift comes in — gift jumps ahead, Throne goes #1. Encourage TikTok gifts on live. You only tap <b>Done</b> when the song finishes. Finished songs stay below with a <b>✓ Played</b> badge so you can remember.</small><div id="playedBox" style="margin-top:8px"><div class="who" id="playedLabel">✓ Played</div><div id="playedList"><small>Nothing played yet this show.</small></div></div>
 <input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
 <input class="show-hide" id="sqLink" placeholder="Link / Notes">
@@ -1061,6 +1065,7 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <details open><summary>14) QUEUE BUTTONS — PLAIN AND SIMPLE</summary><ul>
 <li><b>Queue moves automatically when a gift comes in.</b> You do not drag anybody. A Bandit Boost gift skip jumps ahead of free songs, and Take the Throne goes #1, in the order gifts came in. Free songs stay in the order they came in. Ask for TikTok gifts on live — that keeps support on TikTok.</li>
 <li><b>Done — Next Song:</b> tap this only when the song playing has finished. It marks that song played and brings up the next song in line.</li>
+<li><b>✓ Played list:</b> finished songs stay under the queue with a green <b>✓ Played</b> badge, artist, song, and the time — so you can always see what already played. Seller Live shows <b>✓ Done Products</b>, Creator Live shows <b>✓ Done Topics</b>.</li>
 <li><b>Remove Song:</b> tap this only to take the current song out without playing it. It does not move anybody up — paid songs already moved up on their own.</li>
 <li><b>⏸ Pause / ▶ Resume:</b> stops the song so you can talk, tap again to keep playing where you left off.</li>
 <li><b>🎙 Talk:</b> turns the song way down while you talk over it. Tap again to bring the music back up.</li>
@@ -1112,7 +1117,7 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <div class="label" id="bdSetNote" style="text-transform:none;letter-spacing:0">Host center. Guests in rows, same set behind every guest.</div></div>
 <div class="bd-grid" id="bdGrid">
 <div class="bd-box"><h3>Now Playing</h3><div class="bd-name" id="bdNow">—</div></div>
-<div class="bd-box"><h3>Up Next</h3><div class="bd-name" id="bdNextSong">—</div></div>
+<div class="bd-box"><h3>Up Next</h3><div class="bd-name" id="bdNextSong">—</div><div id="bdPlayed" style="font-size:18px;opacity:.85;margin-top:6px"></div></div>
 <div class="bd-box"><h3>In Chair</h3><div class="bd-name" id="bdChair">—</div></div>
 <div class="bd-box"><h3>Timer</h3><div class="bd-timer" id="bdTimer">00:00</div></div>
 <div class="bd-box"><h3>The Outlaw Jury</h3><div class="bd-name" id="bdJury" style="font-size:30px">No votes yet</div></div>
@@ -1129,7 +1134,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/</g,'&lt;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 // Live API layer (Vercel + Supabase). Local state below is the offline fallback.
 const API_BASE=(location.hostname.endsWith('vercel.app')||location.hostname==='localhost')?'':'https://creator-hub-test-drive.vercel.app';
-let live={ok:false,now:null,up:[],cohost:[],top5:[],votes:[]};
+let live={ok:false,now:null,up:[],played:[],cohost:[],top5:[],votes:[]};
 async function api(path,opts={}){const r=await fetch(API_BASE+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
  const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||('API '+r.status));return d}
 const apiTier=t=>t==='boost'?'bandit_boost':t;
@@ -1243,11 +1248,11 @@ function renderQR(){$('qrBox').innerHTML='<small><b>Off-stream only:</b> share p
 renderQR();
 // shared Crew Room: all docked, unmuted AIs see same labeled history and all answer
 const AVENUES={
-music:{label:'Music Live',mode:'music',hint:'Songs, queue, Outlaw Jury scoring and Top 5 — your assistant knows the music show.',queue:'Song Queue',add:'+ Add Song',now:'Now Playing',up:'Up Next',play:'Done — Next Song',skip:'Remove Song',name:'Artist / Requester Name',title:'Song Title',ask:'Ask about your queue, songs, or the Jury… (Enter to send)',roles:['Show Runner','Producer / Song Ideas','Manager'],
+music:{label:'Music Live',mode:'music',hint:'Songs, queue, Outlaw Jury scoring and Top 5 — your assistant knows the music show.',queue:'Song Queue',add:'+ Add Song',now:'Now Playing',up:'Up Next',play:'Done — Next Song',skip:'Remove Song',played:'✓ Played',playedBadge:'✓ Played',playedEmpty:'Nothing played yet this show.',name:'Artist / Requester Name',title:'Song Title',ask:'Ask about your queue, songs, or the Jury… (Enter to send)',roles:['Show Runner','Producer / Song Ideas','Manager'],
 prompt:"MUSIC LIVE — this is a music show, the biggest part of the Hub. Help run the song queue (Now Playing / Up Next / Paid Skips / Throne #1), announce artists and songs, work The Outlaw Jury scoring (Crown It 10, Fire 8, Smooth 6, Next/Pass) and The Outlaw Top 5, and keep energy up between songs. Producer help: intros, dedications, hooks, clip titles, honest song feedback. Manager help: recap of songs/artists played, Top 5 and supporters, captions and thank-yous. Never invent song info, queue order, Jury scores, or payment status."},
-seller:{label:'Seller Live',mode:'selling',hint:'Products, pricing and marketing — your assistant helps you sell honestly.',queue:'Product Lineup',add:'+ Add Product',now:'Showing Now',up:'Coming Up',play:'Done — Next Product',skip:'Remove Product',name:'Seller / Brand',title:'Product',ask:'Ask about products, pricing, or marketing… (Enter to send)',roles:['Sales / Store','Marketing Helper','Manager'],
+seller:{label:'Seller Live',mode:'selling',hint:'Products, pricing and marketing — your assistant helps you sell honestly.',queue:'Product Lineup',add:'+ Add Product',now:'Showing Now',up:'Coming Up',play:'Done — Next Product',skip:'Remove Product',played:'✓ Done Products',playedBadge:'✓ Done',playedEmpty:'No products done yet this show.',name:'Seller / Brand',title:'Product',ask:'Ask about products, pricing, or marketing… (Enter to send)',roles:['Sales / Store','Marketing Helper','Manager'],
 prompt:"SELLER LIVE — this host sells products live. Help market their stuff: plain honest product talk, pricing help (affordable and profitable, a little below others, never higher), sizing/shipping/returns answers, gift ideas, bundle and live-only offers, and always point buyers to the host's own store link when it helps. Honest claims only: never invent prices, discounts, stock, scarcity, shipping cutoffs, delivery dates, order status, or tracking numbers. Order-specific issues go to email/DM support. Manager help: recap of what featured/sold, top supporters, captions, follow-up DMs."},
-creator:{label:'Creator Live',mode:'panel',hint:'Content, hooks and engagement — your assistant helps you grow the room.',queue:'Content Queue',add:'+ Add Idea',now:'On Now',up:'Up Next',play:'Done — Next Topic',skip:'Remove Topic',name:'Creator / Guest',title:'Topic / Idea',ask:'Ask for hooks, captions, or engagement ideas… (Enter to send)',roles:['Content Helper','Engagement Helper','Manager'],
+creator:{label:'Creator Live',mode:'panel',hint:'Content, hooks and engagement — your assistant helps you grow the room.',queue:'Content Queue',add:'+ Add Idea',now:'On Now',up:'Up Next',play:'Done — Next Topic',skip:'Remove Topic',played:'✓ Done Topics',playedBadge:'✓ Done',playedEmpty:'No topics done yet this show.',name:'Creator / Guest',title:'Topic / Idea',ask:'Ask for hooks, captions, or engagement ideas… (Enter to send)',roles:['Content Helper','Engagement Helper','Manager'],
 prompt:"CREATOR LIVE — this host makes content and grows an audience. Help with scroll-stopping hooks, opening lines, captions, titles, topics, Q&A flow, polls, shout-outs, and keeping chat engaged and kind. Suggest simple repeatable segments the host can run every live. Never invent follower counts, earnings, or platform rules. Manager help: recap of topics/guests, top supporters, captions, clips to post, follow-up DMs."}};
 const AUDIENCES={
 buyers:{label:'Buyers',hint:'Reaching buyers — help sells honestly: clear prices, gift ideas, and your store link.',prompt:'AUDIENCE: BUYERS. The host is marketing to buyers. Help them sell honestly — clear prices, real benefits, gift angles, sizing/shipping/returns answers, and sending people to the host store link. Never invent prices, discounts, stock, order status, or delivery dates.'},
@@ -1269,7 +1274,7 @@ function applyAvenue(save){
  document.querySelectorAll('#avenueBar button').forEach(b=>b.classList.toggle('on',b.dataset.avenue===avenue));
  $('avenueHint').textContent=a.hint;
  $('songQueueTitle').textContent=a.queue;$('addSongTop').textContent=a.add;
- $('nowLabel').textContent=a.now;$('upLabel').textContent=a.up;
+ $('nowLabel').textContent=a.now;$('upLabel').textContent=a.up;const pl=$('playedLabel');if(pl)pl.textContent=a.played;if(window.renderPlayed)renderPlayed();
  $('frontPlayNext').textContent=a.play;$('playNext').textContent=a.play;$('frontSkip').textContent=a.skip;$('skipSong').textContent=a.skip;$('showPlayNext').textContent='▶ '+a.play;$('showSkip').textContent=a.skip;
  $('sqName').placeholder=a.name;$('sqTitle').placeholder=a.title;
  $('input').placeholder=a.ask;
@@ -1426,7 +1431,13 @@ document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{const na
  showAlert((d==='Take the Throne'?'👑 Take the Throne — '+name+' is #1!':d+' from '+name+'!'));
  playSfx(d==='Take the Throne'?'fanfare':d==='Bandit Boost'?'whoosh':'chime')});
 // song queue auto-order
-let songs=LS.get('hub2.songs',{now:null,list:[],encore:[]});
+let songs=LS.get('hub2.songs',{now:null,list:[],encore:[],played:[]});if(!Array.isArray(songs.played))songs.played=[];
+function fmtPlayedTime(t){if(!t)return '';const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function rememberPlayed(name,title,when){if(!name&&!title)return;songs.played.unshift({name:name||'',title:title||'',t:when||Date.now()});songs.played=songs.played.slice(0,30);LS.set('hub2.songs',songs)}
+function renderPlayed(){const box=$('playedList');if(!box)return;const a=AVENUES[avenue];const livePlayed=(live.ok?live.played:[]).map(x=>({name:x.artist_name,title:x.title,t:x.updated_at||x.created_at}));const seen=new Set();const items=[...livePlayed,...songs.played].filter(x=>x&&(x.name||x.title)&&!isTestEntry(x.name,x.title)&&!isLocalBlocked(x.name)).filter(x=>{const k=(x.name+'|'+x.title).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
+ box.innerHTML=items.length?items.map(x=>'<div class="qitem played-item"><span class="played-badge">'+a.playedBadge+'</span><b>'+esc(x.name)+'</b> — '+esc(x.title)+(fmtPlayedTime(x.t)?'<span class="played-time">'+fmtPlayedTime(x.t)+'</span>':'')+'</div>').join(''):'<small>'+a.playedEmpty+'</small>';
+ const bd=$('bdPlayed');if(bd)bd.textContent=items.length?(a.playedBadge+' '+items.length+' · Last: '+items[0].name+' — '+items[0].title):''}
+window.renderPlayed=renderPlayed;
 const tierRank={throne:0,boost:1,free:2},tierLabel={throne:'👑 Take the Throne #1',boost:'⚡ Bandit Boost',free:'Free'};
 function sortedSongs(){return [...songs.list].sort((a,b)=>tierRank[a.tier]-tierRank[b.tier]||a.t-b.t)}
 function saveSongs(){LS.set('hub2.songs',songs);renderSongs()}
@@ -1435,7 +1446,7 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
  $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
-  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';syncFeedQueue();return}
+  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';syncFeedQueue();renderPlayed();return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
@@ -1444,6 +1455,7 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
+ renderPlayed();
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{songs.encore[+b.dataset.star].star=true;saveSongs()});
  document.querySelectorAll('[data-encdel]').forEach(b=>b.onclick=()=>{songs.encore.splice(+b.dataset.encdel,1);saveSongs()});
  document.querySelectorAll('[data-encore]').forEach(b=>b.onclick=()=>{const x=songs.encore[+b.dataset.encore];
@@ -1464,10 +1476,10 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
  $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
 function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
 async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(token)localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:token?{'x-host-token':token}:{},body:JSON.stringify({id,status})})}
-$('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now)await hostPatch(live.now.id,'played');await hostPatch(live.up[0].id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+live.now.artist_name);return}catch(e){showAlert('Done — Next Song needs the host token below.',false);return}}
- const s=sortedSongs();if(!s.length)return;songs.now=s[0];
+$('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now){rememberPlayed(live.now.artist_name,live.now.title);await hostPatch(live.now.id,'played')}await hostPatch(live.up[0].id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+live.now.artist_name);return}catch(e){showAlert('Done — Next Song needs the host token below.',false);return}}
+ const s=sortedSongs();if(!s.length)return;if(songs.now)rememberPlayed(songs.now.name,songs.now.title);songs.now=s[0];
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
-$('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
+$('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});rememberPlayed(live.now.artist_name,live.now.title);LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});rememberPlayed(songs.now.name,songs.now.title);addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
 $('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');playSfx('click');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;playSfx('click')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
 
 // Simpler front wiring
@@ -1817,7 +1829,7 @@ window.addEventListener('storage',e=>{
  if(e.key==='hub2.blocked'){localBlocked=LS.get('hub2.blocked',[]);renderSongs();renderQ();renderTop();renderSocial()}
  if(e.key==='hub2.thanks')renderSocial()});
 async function pollLive(){try{const d=await api('/api/queue');
-  live={ok:true,now:d.now_playing,up:d.up_next||[],cohost:d.cohost||[],top5:d.top5||[],votes:d.votes||[]};
+  live={ok:true,now:d.now_playing,up:d.up_next||[],played:d.played||[],cohost:d.cohost||[],top5:d.top5||[],votes:d.votes||[]};
   if(d.thanks&&d.thanks.length)social.thanks=d.thanks;
   if(d.side_chat_mode)social.mode=d.side_chat_mode;
   const el=$('liveSync');const cs=$('connStatus');if(cs)cs.textContent='● Live · Connected';if(el)el.textContent='Live sync on — queues, Jury, Top 5 and Backdrop update every 1.5 seconds. Paid bump lands after webhook confirms.';
