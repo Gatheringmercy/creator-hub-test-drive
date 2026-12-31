@@ -1337,7 +1337,7 @@ function applyAvenue(save){
  document.querySelectorAll('#avenueBar button').forEach(b=>b.classList.toggle('on',b.dataset.avenue===avenue));
  $('avenueHint').textContent=a.hint;
  $('songQueueTitle').textContent=a.queue;$('addSongTop').textContent=a.add;
- $('nowLabel').textContent=a.now;$('upLabel').textContent=a.up;const pl=$('playedLabel');if(pl)pl.textContent=a.played;if(window.renderPlayed)renderPlayed();
+ $('nowLabel').textContent=a.now;$('upLabel').textContent=a.up;const pl=$('playedLabel');if(pl)pl.textContent=a.played;try{renderPlayed()}catch(e){}
  $('frontPlayNext').textContent=a.play;$('playNext').textContent=a.play;$('frontSkip').textContent=a.skip;$('skipSong').textContent=a.skip;$('showPlayNext').textContent='▶ '+a.play;$('showSkip').textContent=a.skip;
  $('sqName').placeholder=a.name;$('sqTitle').placeholder=a.title;
  $('input').placeholder=a.ask;
@@ -1447,7 +1447,7 @@ async function sendCrew(text){
    const label=NAMES[w]+' · '+role;addMsg(label,reply);crewRecord(label,reply)}
   catch(e){wait.remove();setOnline(w,false);logAI(NAMES[w],e.message);const plain=NAMES[w]+' Offline — check your key in Settings.';addMsg(NAMES[w],plain);crewRecord(NAMES[w],plain)}}
  crewBusy=false;}
-$('send').onclick=async()=>{const t=$('input').value.trim();if(!t)return;$('input').value='';await sendCrew(t)};
+$('send').onclick=async()=>{const t=$('input').value.trim();if(!t){addMsg('Show Assistant','Type a message first, then tap Send.');$('input').focus();return}$('input').value='';const b=$('send');b.disabled=true;b.textContent='Sending…';try{await sendCrew(t)}catch(e){addMsg('Show Assistant','Offline — check your AI in Settings.')}b.disabled=false;b.textContent='Send'};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
 // Clean Show Screen default; everything else behind one Settings button (tabs secondary).
 function setTab(t){const show=t==='show';
@@ -1465,7 +1465,7 @@ $('showSkip').onclick=()=>$('skipSong').click();
 $('showBrb').onclick=()=>$('brbBtn').click();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('show-mode')&&!document.body.classList.contains('backdrop-mode'))setTab('show')});
 setTab('show');
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!sessionStorage.getItem('hub.localConnectShown')){sessionStorage.setItem('hub.localConnectShown','1');setTab('settings');setTimeout(()=>{const c=$('connectCard');if(c)c.scrollIntoView({block:'start'})},60)}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!sessionStorage.getItem('hub.localConnectShown')){sessionStorage.setItem('hub.localConnectShown','1');setTab('settings');setTimeout(()=>{const c=$('connectCard');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'})},60)}
 // person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
@@ -1497,8 +1497,8 @@ document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{const na
 // song queue auto-order
 let songs=LS.get('hub2.songs',{now:null,list:[],encore:[],played:[]});if(!Array.isArray(songs.played))songs.played=[];
 function fmtPlayedTime(t){if(!t)return '';const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
-function rememberPlayed(name,title,when){if(!name&&!title)return;songs.played.unshift({name:name||'',title:title||'',t:when||Date.now()});songs.played=songs.played.slice(0,30);LS.set('hub2.songs',songs)}
-function renderPlayed(){const box=$('playedList');if(!box)return;const a=AVENUES[avenue];const livePlayed=(live.ok?live.played:[]).map(x=>({name:x.artist_name,title:x.title,t:x.updated_at||x.created_at}));const seen=new Set();const items=[...livePlayed,...songs.played].filter(x=>x&&(x.name||x.title)&&!isTestEntry(x.name,x.title)&&!isLocalBlocked(x.name)).filter(x=>{const k=(x.name+'|'+x.title).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
+function rememberPlayed(name,title,when){try{void songs}catch(e){return}if(!name&&!title)return;songs.played.unshift({name:name||'',title:title||'',t:when||Date.now()});songs.played=songs.played.slice(0,30);LS.set('hub2.songs',songs)}
+function renderPlayed(){try{void songs}catch(e){return}const box=$('playedList');if(!box)return;const a=AVENUES[avenue];const livePlayed=(live.ok?live.played:[]).map(x=>({name:x.artist_name,title:x.title,t:x.updated_at||x.created_at}));const seen=new Set();const items=[...livePlayed,...songs.played].filter(x=>x&&(x.name||x.title)&&!isTestEntry(x.name,x.title)&&!isLocalBlocked(x.name)).filter(x=>{const k=(x.name+'|'+x.title).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
  box.innerHTML=items.length?items.map(x=>'<div class="qitem played-item"><span class="played-badge">'+a.playedBadge+'</span><b>'+esc(x.name)+'</b> — '+esc(x.title)+(fmtPlayedTime(x.t)?'<span class="played-time">'+fmtPlayedTime(x.t)+'</span>':'')+'</div>').join(''):'<small>'+a.playedEmpty+'</small>';
  const bd=$('bdPlayed');if(bd)bd.textContent=items.length?(a.playedBadge+' '+items.length+' · Last: '+items[0].name+' — '+items[0].title):''}
 window.renderPlayed=renderPlayed;
@@ -2130,6 +2130,36 @@ body:not(.show-mode) #tabs{z-index:90!important}
  bind('closeDrawer');bind('drawerScrim');bind('showBtn');
  document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!document.body.classList.contains('show-mode')){e.preventDefault();closeToShow()}},true);
+})();
+</script>
+
+<style>button{cursor:pointer}button:active{transform:scale(.97)!important;filter:brightness(1.3)}</style>
+<script>
+/* Button failsafe: if main script ever dies before binding, core buttons still work. */
+(function(){
+ function $(id){return document.getElementById(id)}
+ function msg(who,text){var c=$('chat');if(!c)return;var d=document.createElement('div');d.className='msg '+(who==='You'?'me':'');
+  var w=document.createElement('div');w.className='who';w.textContent=who;d.appendChild(w);d.appendChild(document.createTextNode(text));c.appendChild(d);c.scrollTop=1e9;return d}
+ function toast(t){var el=$('drawerToast');if(!el)return;el.textContent=t;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(function(){el.style.display='none'},1600)}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.textContent.trim())toast('\u2713 '+b.textContent.trim().slice(0,40))},true);
+ var send=$('send'),input=$('input');
+ if(send&&!send.onclick){send.onclick=async function(){var t=input.value.trim();if(!t){msg('Show Assistant','Type a message first, then tap Send.');input.focus();return}
+   input.value='';msg('You',t);var wait=msg('Local AI','Thinking\u2026');send.disabled=true;send.textContent='Sending\u2026';
+   try{var base=(localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');
+    var model=localStorage.getItem('hub.localModel')||'llama3.2';
+    var ctl=new AbortController();setTimeout(function(){ctl.abort()},30000);
+    var r=await fetch(base+'/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model,stream:false,messages:[{role:'user',content:t}]})});
+    var j=await r.json().catch(function(){return{}});var txt=j.message&&j.message.content;
+    if(wait)wait.remove();msg('Local AI',txt||'Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
+   catch(e){if(wait)wait.remove();msg('Local AI','Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
+   send.disabled=false;send.textContent='Send'};}
+ if(input&&send&&!input._fsEnter){input._fsEnter=1;input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!send.onclick){e.preventDefault();send.click()}})}
+ var sb=$('settingsBtn');if(sb&&!sb.onclick)sb.onclick=function(){document.body.classList.toggle('show-mode')};
+ var bb=$('backdropBtn');if(bb&&!bb.onclick)bb.onclick=function(){var p=$('bdPicker');if(p)p.classList.add('open')};
+ var bc=$('bdPickerClose');if(bc&&!bc.onclick)bc.onclick=function(){$('bdPicker').classList.remove('open')};
+ var at=$('addSongTop');if(at&&!at.onclick)at.onclick=function(){var c=$('cardSongQueue');if(c){c.classList.toggle('add-open');var n=$('sqName');if(n)n.focus()}};
+ var gb=$('guideBtn');if(gb&&!gb.onclick)gb.onclick=function(){$('guideModal').classList.add('open')};
+ var gc=$('guideClose');if(gc&&!gc.onclick)gc.onclick=function(){$('guideModal').classList.remove('open')};
 })();
 </script>
 </body></html>
