@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="premium-backdrops-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="premium-backdrops-2"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -738,6 +738,24 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 .bdp-tile:hover{transform:translateY(-1px)}
 #themes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
 </style>
+
+<style>
+/* Favorite 4 quick-switch + paid extra previews (Settings only) */
+#bdFavBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+#bdFavBar .fav-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#C2A15C}
+#bdFavBar small{color:#94A3B8;font-size:11px}
+.fav-btn{display:inline-flex;align-items:center;gap:6px}
+.fav-btn.on{outline:1px solid #C2A15C}
+.fav-thumb{width:30px;height:17px;border-radius:3px;background-size:cover;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.bdp-star{position:absolute;top:2px;left:5px;z-index:2;font-size:19px;line-height:1;color:rgba(255,255,255,.85);text-shadow:0 2px 6px rgba(0,0,0,.8);cursor:pointer;padding:2px}
+.bdp-star.on{color:#F5C451}
+.paid-pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:8px 0}
+.paid-pack{position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(194,161,92,.45);background:#10141c}
+.paid-pack .pp-thumb{position:relative;aspect-ratio:16/9;background-size:cover}
+.paid-pack .pp-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:.3em;color:rgba(255,255,255,.55);text-shadow:0 2px 10px rgba(0,0,0,.8);transform:rotate(-14deg);font-size:15px;pointer-events:none}
+.paid-pack .pp-name{font-size:12px;font-weight:700;padding:6px 8px 1px;color:#E8EDF3}
+.paid-pack .pp-price{font-size:11.5px;color:#C2A15C;padding:0 8px 7px}
+</style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
@@ -886,6 +904,7 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 
 <div class="card" id="cardFeedPreview" data-tabs="show">
 <div class="feed-head"><h2>📺 Live Feed Preview</h2><span id="feedStatus">● Camera off</span></div>
+<div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
 <video id="feedVideo" autoplay muted playsinline></video>
@@ -1030,6 +1049,15 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <h2 style="margin-top:14px">Backdrop Vault — Starter Sets</h2>
 <small><b>Pick a premium set. Guests match automatically.</b> Music, Hip-Hop/R&amp;B, Indie, Gospel/Outlaw, Seller Showroom, Guest Speaker, Creator, Neon DJ, Country, Psychedelic, Boutique, Graffiti and Minimal — every backdrop below comes with a matching guest version: when guests join, their boxes show the same set behind them — not their apartment. You stay big in the center, guests sit in neat rows around you, each with a name label. Music sets frame the song queue, Seller sets leave a merch/product spot, Guest Speaker sets frame the talk.</small>
 <div id="themes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
+<h2 style="margin-top:16px">⭐ Extra Backdrop Packs — Paid Add-Ons</h2>
+<small>Your included sets and your Favorite 4 are yours. <b>Extra backdrop packs beyond the included sets cost extra</b>, and a <b>custom-made backdrop</b> (built for your show, your colors, your name) costs extra too. Previews below are watermarked <b>PREVIEW</b> — licensed sets unlock clean, per buyer, after purchase. <b>No payment link is live yet</b> — pricing shows here in Settings only, never on your LIVE screen.</small>
+<div class="paid-pack-grid">
+<div class="paid-pack"><div class="pp-thumb" style="background:linear-gradient(160deg,#3a0d2e,#ff2e88 60%,#120024)"><span class="pp-wm">PREVIEW</span></div><div class="pp-name">Seasonal 4-Pack</div><div class="pp-price">$19–$29 · paid add-on</div></div>
+<div class="paid-pack"><div class="pp-thumb" style="background:linear-gradient(160deg,#0a1030,#00e5ff 65%,#070714)"><span class="pp-wm">PREVIEW</span></div><div class="pp-name">Multi-Scene OBS Pack</div><div class="pp-price">$25–$39 · paid add-on</div></div>
+<div class="paid-pack"><div class="pp-thumb" style="background:linear-gradient(160deg,#2a0a12,#d4af37 65%,#12060a)"><span class="pp-wm">PREVIEW</span></div><div class="pp-name">Artist / Collab Pack</div><div class="pp-price">$29–$49 · paid add-on</div></div>
+<div class="paid-pack"><div class="pp-thumb" style="background:linear-gradient(160deg,#17130c,#8a6d1f 60%,#050505)"><span class="pp-wm">PREVIEW</span></div><div class="pp-name">Custom-Made Backdrop — built for your show</div><div class="pp-price">$75–$150 · paid add-on</div></div>
+</div>
+<small>Extra packs and custom sets unlock from hosted, license-checked files — raw paid artwork is never shipped in this page. One buyer, one hub.</small>
 <button id="guestStageBtn" style="width:100%;margin-top:8px">👥 Preview Guest Stage (host center + guest boxes)</button>
 <label style="margin-top:10px;display:block">Upload Own Background (image, stays on this device; overlay contrast adjusts automatically)</label>
 <input type="file" id="customBackdrop" accept="image/*">
@@ -1175,7 +1203,7 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <div id="bdPicker" role="dialog" aria-label="Pick your backdrop set"><div class="bdp-panel">
 <div class="bdp-head"><h2>🎬 Pick Your Backdrop Set</h2><button id="bdPickerClose">✕ Close</button></div>
 <p class="bdp-note">Premium broadcast sets — stage lights, marquee, skyline, showroom. Tap a set: it applies right away behind you <b>and</b> behind every guest box, matching. You stay clear in the center; queue, Jury and Top 5 stay readable. No QR codes or pay links on the live screen, ever.</p>
-<div id="bdPickerGrid"></div>
+<div id="bdFavPick"></div><div id="bdPickerGrid"></div>
 <div class="bdp-foot"><button id="bdOpenLive">Open Live Backdrop Screen</button><span id="bdApplied"></span></div>
 </div></div>
 <div id="backdrop"><div id="bdBg"></div><div id="bdScrim"></div><div id="bdOverlay">
@@ -1720,14 +1748,39 @@ const THEMES=[
 ['📸 Creator Studio — Ring Light',[BDV,'radial-gradient(circle at 50% 42%,transparent 30%,rgba(255,255,255,.85) 31.5%,rgba(190,220,255,.35) 34%,transparent 38%)','radial-gradient(ellipse 26% 60% at 6% 45%,rgba(190,220,255,.30),transparent 70%)','radial-gradient(ellipse 26% 60% at 94% 45%,rgba(255,190,230,.28),transparent 70%)',BDFLOOR('rgba(150,140,255,.3)'),'linear-gradient(160deg,#1d1b4b 0%,#111827 58%,#070b14 100%)'].join(','),'Creator / Guests'],
 ['🎨 Graffiti Street',[BDV,'radial-gradient(circle at 14% 24%,rgba(245,158,11,.55) 0 4%,transparent 9%)','radial-gradient(circle at 86% 20%,rgba(0,229,255,.5) 0 4%,transparent 9%)','radial-gradient(circle at 90% 72%,rgba(255,46,136,.5) 0 5%,transparent 11%)','radial-gradient(circle at 8% 78%,rgba(124,58,237,.55) 0 5%,transparent 11%)','repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 30px)','repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 72px)','linear-gradient(155deg,#26262e 0%,#101016 62%,#08080c 100%)'].join(','),'Creator / Guests'],
 ['◐ Minimal Studio',[BDV,'radial-gradient(ellipse 58% 62% at 50% 40%,rgba(255,255,255,.20),transparent 68%)',BDFLOOR('rgba(255,255,255,.22)'),'linear-gradient(180deg,#23272f 0%,#14171d 60%,#0b0d11 100%)'].join(','),'Any Live'],
+['🎛️ DJ Turntables Booth',[BDV,BDBEAMS('rgba(0,229,255,.24)','rgba(255,46,136,.24)'),'radial-gradient(circle at 22% 88%,rgba(20,20,28,.96) 0 13%,rgba(0,229,255,.5) 13.6%,transparent 15%)','radial-gradient(circle at 78% 88%,rgba(20,20,28,.96) 0 13%,rgba(255,46,136,.5) 13.6%,transparent 15%)','repeating-linear-gradient(90deg,transparent 0 26px,rgba(0,229,255,.55) 26px 30px,transparent 30px 58px) 50% 100%/34% 16% no-repeat','linear-gradient(180deg,transparent 74%,rgba(8,8,18,.96) 74.4%,#04040c 100%)','radial-gradient(ellipse 68% 52% at 50% 24%,#2a1052 0%,#0d0620 62%,#05030f 100%)'].join(','),'Music Live'],
+['🏙️ Skyscraper City Skyline',[BDV,'radial-gradient(circle,rgba(255,230,160,.95) 1.9px,transparent 3px) 8px 34%/40px 30px repeat','linear-gradient(180deg,transparent 44%,rgba(6,10,24,.97) 44.4%)','repeating-linear-gradient(90deg,transparent 0 68px,rgba(140,190,255,.22) 68px 71px,transparent 71px 150px)','radial-gradient(ellipse 50% 38% at 84% 14%,rgba(255,190,90,.35),transparent 65%)','linear-gradient(180deg,#0a1a3a 0%,#1c3464 46%,#0a1226 100%)'].join(','),'Outdoor / City'],
+['🌇 Rooftop Sunset City',[BDV,'radial-gradient(circle at 50% 58%,rgba(255,226,160,.98) 0 8%,rgba(255,140,66,.6) 15%,transparent 32%)','radial-gradient(circle,rgba(255,230,160,.9) 1.7px,transparent 2.7px) 10px 66%/44px 28px repeat','linear-gradient(180deg,transparent 60%,rgba(24,10,28,.96) 60.4%)','repeating-linear-gradient(90deg,transparent 0 76px,rgba(255,170,90,.2) 76px 79px,transparent 79px 164px)','linear-gradient(180deg,#2b1a5e 0%,#a63d63 44%,#ff8c42 66%,#2a1220 100%)'].join(','),'Outdoor / City'],
+['🌅 Golden Sunset Horizon',[BDV,'radial-gradient(circle at 50% 64%,rgba(255,240,190,1) 0 9%,rgba(255,170,70,.65) 18%,transparent 38%)','repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,220,160,.16) 22px 24px) 0 100%/100% 30% no-repeat','linear-gradient(180deg,#3b2a6e 0%,#c65a4e 42%,#ff9a3d 64%,#5e2a1e 82%,#241016 100%)'].join(','),'Outdoor / City'],
+['🏕️ Outdoor Festival Stage',[BDV,BDBULBS('rgba(255,214,140,.95)'),BDBEAMS('rgba(120,255,190,.18)','rgba(255,190,90,.18)'),'radial-gradient(circle at 50% 112%,rgba(4,16,10,.97) 0 30%,transparent 31%)','linear-gradient(180deg,#0c2a4a 0%,#14532d 58%,#071a10 100%)'].join(','),'Outdoor / City'],
+['⛰️ Mountain Sunset Vista',[BDV,'radial-gradient(circle at 76% 30%,rgba(255,226,160,.95) 0 6%,rgba(255,150,80,.5) 12%,transparent 26%)','linear-gradient(155deg,transparent 52%,rgba(30,24,54,.95) 52.4%)','linear-gradient(25deg,transparent 58%,rgba(18,16,40,.97) 58.4%)','linear-gradient(180deg,#2a2a6e 0%,#8a4a7a 46%,#ff9a5c 72%,#2a1830 100%)'].join(','),'Outdoor / City'],
 ['🇺🇸 American Flag',[BDV,'linear-gradient(#3C3B6E,#3C3B6E) top left/42% 53.8% no-repeat','repeating-linear-gradient(180deg,#B22234 0 7.69%,#FFFFFF 7.69% 15.38%)'].join(','),'Any Live']];
-const THEME_ACCENTS=['#D4AF37','#00E5FF','#F59E0B','#2DD4BF','#FF00A8','#FF8C42','#FF00A8','#D4AF37','#D4AF37','#94B8E6','#A5B4FC','#F59E0B','#CCCCCC','#B22234'];
+const THEME_ACCENTS=['#D4AF37','#00E5FF','#F59E0B','#2DD4BF','#FF00A8','#FF8C42','#FF00A8','#D4AF37','#D4AF37','#94B8E6','#A5B4FC','#F59E0B','#CCCCCC','#00E5FF','#8CB8FF','#FFB45C','#FFC46B','#7CFFBE','#FF9A5C','#B22234'];
 // Every host backdrop has a matching guest-box version: guest boxes reuse the exact same background.
-function bdTile([n,g,k],i){return '<button class="bdp-tile" data-theme="'+i+'" title="Apply '+n+' — host + matching guest boxes"><div class="bdp-thumb" style="background:'+g+'"><span class="bdp-host">🎙️</span><span class="bdp-guest l"></span><span class="bdp-guest r"></span><span class="bdp-check">✓ On</span></div><div class="bdp-name">'+n+'</div><div class="bdp-kind">'+k+' · guests match</div></button>'}
+function bdTile([n,g,k],i){return '<button class="bdp-tile" data-theme="'+i+'" title="Apply '+n+' — host + matching guest boxes"><div class="bdp-thumb" style="background:'+g+'"><span class="bdp-host">🎙️</span><span class="bdp-guest l"></span><span class="bdp-guest r"></span><span class="bdp-check">✓ On</span><span class="bdp-star" data-fav="'+i+'" title="Star as one of your Favorite 4">☆</span></div><div class="bdp-name">'+n+'</div><div class="bdp-kind">'+k+' · guests match</div></button>'}
 $('themes').innerHTML=THEMES.map(bdTile).join('');
-(function(){const groups=['Music Live','Seller Merch','Guest Speaker','Creator / Guests','Any Live'];
+(function(){const groups=['Music Live','Seller Merch','Guest Speaker','Creator / Guests','Outdoor / City','Any Live'];
  $('bdPickerGrid').innerHTML=groups.map(gr=>{const tiles=THEMES.map((t,i)=>t[2]===gr?bdTile(t,i):'').join('');
   return tiles?'<div class="bdp-group">'+gr+'</div><div class="bdp-grid">'+tiles+'</div>':''}).join('')})();
+
+// Favorite 4 backdrops: star any set, quick-switch during the show.
+let bdFavs=LS.get('hub2.bdFavs',[]).filter(i=>THEMES[i]).slice(0,4);
+function saveFavs(){LS.set('hub2.bdFavs',bdFavs);paintFavs()}
+function toggleFav(i){const at=bdFavs.indexOf(i);
+ if(at>=0)bdFavs.splice(at,1);
+ else if(bdFavs.length>=4){const ap=$('bdApplied');if(ap)ap.textContent='★ Favorite 4 is full — unstar one first, then star this set.';return}
+ else bdFavs.push(i);
+ saveFavs()}
+function paintFavs(){
+ document.querySelectorAll('[data-fav]').forEach(s=>{const on=bdFavs.includes(+s.dataset.fav);s.textContent=on?'★':'☆';s.classList.toggle('on',on)});
+ const bar=$('bdFavBar');
+ if(bar)bar.innerHTML='<span class="fav-label">★ My 4:</span>'+(bdFavs.length?bdFavs.map(i=>'<button class="fav-btn'+(bdState.type==='theme'&&bdState.theme===i?' on':'')+'" data-favgo="'+i+'" title="Quick-switch to '+THEMES[i][0]+'"><span class="fav-thumb" style="background:'+THEMES[i][1]+'"></span>'+THEMES[i][0].replace(/^\S+\s/,'')+'</button>').join(''):'<small>Star 4 sets in Backdrop to quick-switch here mid-show.</small>');
+ const pick=$('bdFavPick');
+ if(pick)pick.innerHTML='<div class="bdp-group">★ My Favorite 4 — quick-switch</div>'+(bdFavs.length?'<div class="bdp-grid">'+bdFavs.map(i=>bdTile(THEMES[i],i)).join('')+'</div>':'<p class="bdp-note">Tap the ☆ star on any set below to save it here. Pick 4 favorites and switch between them in one tap during your show.</p>');
+ document.querySelectorAll('[data-fav]').forEach(s=>s.onclick=e=>{e.stopPropagation();e.preventDefault();toggleFav(+s.dataset.fav)});
+ document.querySelectorAll('[data-favgo]').forEach(b=>b.onclick=()=>setTheme(+b.dataset.favgo));
+ document.querySelectorAll('#bdFavPick [data-theme]').forEach(b=>b.onclick=()=>setTheme(+b.dataset.theme));
+ paintBdTiles()}
 function paintBdTiles(){document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('sel',bdState.type==='theme'&&+b.dataset.theme===(bdState.theme||0)))}
 function bdGradient(c1,c2,preset){
  switch(preset){
@@ -1774,7 +1827,7 @@ function applyBackdrop(save=true){
  else{document.body.style.background=''; // permanent neutral Back Office console (CSS body.back-office)
   document.documentElement.style.setProperty('--gold','#94A3B8');
   document.documentElement.style.setProperty('--accent','#475569');}
- paintHubMatch();paintBdTiles();
+ paintHubMatch();paintBdTiles();if(window.__paintFavs)window.__paintFavs();
  const ap=$('bdApplied');if(ap)ap.textContent=bdState.type==='theme'?'✓ '+(THEMES[bdState.theme||0][0])+' is on — host + guest boxes match.':bdState.type==='upload'?'✓ Your own background is on — guest boxes match.':'✓ Auto-theme is on — guest boxes match.';
  $('backdrop').style.setProperty('--bd-accent',accent);
  $('bdScrim').style.background='linear-gradient(180deg,rgba(18,13,10,'+(scrim*.75)+'),rgba(18,13,10,'+scrim+'))';
@@ -1796,7 +1849,7 @@ $('customBackdrop').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=
    bdState={...bdState,type:'upload',accent:avg,scrim:Math.min(.78,Math.max(.38,lum*.85))};applyBackdrop()}
   catch(err){bdState={...bdState,type:'upload',scrim:.55};applyBackdrop()}};
   im.src=r.result};r.readAsDataURL(f)};
-window.__applyBackdrop=applyBackdrop;applyBackdrop(false);renderGuestStage();
+window.__applyBackdrop=applyBackdrop;window.__paintFavs=paintFavs;applyBackdrop(false);paintFavs();renderGuestStage();
 // soundboard: original WebAudio generated sounds
 let actx=null,muted=false;
 function tone(freq,dur,type='sine',gain=.25,slideTo=null){if(muted)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();

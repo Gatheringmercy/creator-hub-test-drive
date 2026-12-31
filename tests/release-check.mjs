@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="premium-backdrops-1">', 'build version marker');
+has('<meta name="hub-build" content="premium-backdrops-2">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -110,6 +110,20 @@ check(!/Christmas|Warm Holiday/i.test(html.split('const THEMES=')[1].split('];')
   'no Christmas backdrop set');
 check(!/scan to pay/i.test(html.split('id="backdrop"')[1].split('<script>')[0]),
   'no scan-to-pay on backdrop overlay');
+
+
+for (const name of ['DJ Turntables Booth','Skyscraper City Skyline','Rooftop Sunset City',
+  'Golden Sunset Horizon','Outdoor Festival Stage','Mountain Sunset Vista','Outdoor / City']) {
+  has(name, `extra backdrop set: ${name}`);
+}
+for (const phrase of ['My Favorite 4','bdFavBar','hub2.bdFavs','Favorite 4 is full',
+  'Extra Backdrop Packs','custom-made backdrop','PREVIEW','No payment link is live yet']) {
+  has(phrase, `favorites/paid: ${phrase}`);
+}
+check(html.indexOf('Extra Backdrop Packs') < html.indexOf('id="bdPicker"'),
+  'paid pack previews in Settings, not picker/live');
+check(!/PREVIEW/.test(html.split('id="backdrop"')[1].split('<script>')[0]),
+  'no watermark/paid preview on backdrop overlay');
 
 // 9) No published payment links.
 check(!/square\.link|buy\.stripe\.com|checkout\.stripe\.com/i.test(html),
