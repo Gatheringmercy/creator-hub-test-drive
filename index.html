@@ -1211,9 +1211,37 @@ function localHttpsBlocked(url){return location.protocol==='https:'&&/^http:\/\/
 function paintLocalNotice(){const el=$('localHttpsNotice');if(!el)return;
  const url=($('localUrl').value||localStorage.getItem('hub.localUrl')||'http://localhost:11434').trim();
  el.style.display=(location.protocol==='https:'&&/localhost|127\.0\.0\.1/i.test(url))?'':'none'}
-function effectiveLocalBase(base){ // https Hub: auto-try the local proxy; browser may still block it (honest Local Offline then)
+function effectiveLocalBase(base){ // Local chat uses the SAME proxy path Test uses.
+ base=(base||'').trim().replace(/\/$/,'');
+ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+  if(/localhost:1234\/v1$/i.test(base)||/127\.0\.0\.1:1234\/v1$/i.test(base))return 'http://localhost:8787/lmstudio/v1';
+  if(!base||/^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?(\/ollama)?$/i.test(base))return 'http://localhost:8787/ollama';}
  if(location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1):11434/i.test(base))return 'http://localhost:8787/ollama';
  return base}
+async function fetchWithTimeout(url,opts,ms){const ctl=new AbortController();let timer;
+ const work=(async()=>{const r=await fetch(url,Object.assign({},opts||{},{signal:ctl.signal,cache:'no-store'}));const txt=await r.text();return{r,txt}})();
+ try{return await Promise.race([work,new Promise((_,rej)=>{timer=setTimeout(()=>{try{ctl.abort()}catch(e){}const e=new Error('timeout');e.code='timeout';rej(e)},ms)})])}
+ finally{clearTimeout(timer)}}
+function localPlainError(kind){const e=new Error(kind);
+ e.plain=kind==='timeout'
+  ?'Local AI Offline — it took too long to answer. Keep Ollama and the black helper window open, then tap Test Local AI in Settings.'
+  :kind==='nomodel'
+  ?'Local AI Offline — Ollama answered, but no model is downloaded yet. Open Ollama, download a model, then tap Test Local AI in Settings.'
+  :'Local AI Offline — keep Ollama and the black helper window open, then tap Test Local AI in Settings.';
+ return e}
+async function resolveLocalConnection(){ // one shared path for Test AND chat: proxy + exact installed model
+ const saved=(($('localUrl')&&$('localUrl').value||'').trim()||localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');
+ const base=effectiveLocalBase(saved);
+ let model=(($('localModel')&&$('localModel').value||'').trim()||localStorage.getItem('hub.localModel')||'llama3.2');
+ let out;try{out=await fetchWithTimeout(base+(base.endsWith('/v1')?'/models':'/api/tags'),{},10000)}
+ catch(e){throw localPlainError(e&&e.code==='timeout'?'timeout':'offline')}
+ if(!out.r.ok)throw localPlainError('offline');
+ let names=[];try{const j=JSON.parse(out.txt);names=(j.models||j.data||[]).map(m=>m.name||m.id||'').filter(Boolean)}catch(e){}
+ if(!names.length)throw localPlainError('nomodel');
+ model=names.find(n=>n===model)||names.find(n=>n.startsWith(model+':'))||names.find(n=>model.startsWith(n.split(':')[0]+':'))||names[0];
+ localStorage.setItem('hub.localUrl',base);localStorage.setItem('hub.localModel',model);
+ if($('localUrl'))$('localUrl').value=base;if($('localModel'))$('localModel').value=model;
+ return{base,model}}
 function dots(){dockStatus()}
 function aiFeedback(id,ok,msg){const el=$(id);if(el)el.innerHTML='<span class="'+(ok?'connected':'offlineTxt')+'">'+(ok?'● ':'● Offline — ')+msg+'</span>'}
 function saveDock(fields,label,statusId,needMsg){
@@ -1225,7 +1253,7 @@ function saveDock(fields,label,statusId,needMsg){
   else{aiFeedback(statusId,false,needMsg||'paste your key first, then tap Connect.');const f=$(fields[0][0]);if(f)f.focus()}}
  return changed;
 }
-function disconnect(keys,label,statusId){keys.forEach(k=>localStorage.removeItem(k));dockStatus();if(statusId)aiFeedback(statusId,false,label+' disconnected. Paste a key and tap Connect to reconnect.')}
+function disconnect(keys,label,statusId){keys.forEach(k=>localStorage.removeItem(k));dockStatus();if(statusId)aiFeedback(statusId,false,label==='Local AI'?'Local AI disconnected. Tap Test Local AI to reconnect — no key needed.':label+' disconnected. Paste a key and tap Connect to reconnect.')}
 $('saveKey').onclick=()=>saveDock([['key','hub.geminiKey']],'Gemini key','statusGemini','paste your Gemini key in the box above first, then tap Connect Gemini.');
 $('clearKey').onclick=()=>disconnect(['hub.geminiKey'],'Gemini','statusGemini');
 $('saveDs').onclick=()=>saveDock([['dsKey','hub.deepseekKey']],'DeepSeek key','statusDeepseek','paste your DeepSeek key in the box above first, then tap Connect DeepSeek.');
@@ -1274,33 +1302,16 @@ async function checkLocal(){
  const finish=(ok,msg)=>{try{crewOnline.local=ok}catch(e){}
   try{const d=$('dotLocal');if(d)d.className='dot'+(ok?' green':'')}catch(e){}
   aiFeedback('statusLocal',ok,msg);
-  try{if(window.__paintCrew)window.__paintCrew()}catch(e){}};
+  try{if(window.__paintCrew)window.__paintCrew()}catch(e){}
+  try{const badge=$('aiBadge');if(badge&&ok){badge.className='on';badge.innerHTML='<span class="bdot"></span>AI Connected'}}catch(e){}};
  if(localTestRunning)return; localTestRunning=true; setBtns(true);
  $('statusLocal').textContent='Testing Local AI…';
  try{
-  const saved=(($('localUrl').value||'').trim()||localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');
-  const base=effectiveLocalBase(saved);
-  let model=(($('localModel').value||'').trim()||localStorage.getItem('hub.localModel')||'llama3.2');
-  localStorage.setItem('hub.localUrl',saved);
-  const ctl=new AbortController();
-  const work=(async()=>{
-   const r=await fetch(base+(base.endsWith('/v1')?'/models':'/api/tags'),{signal:ctl.signal,cache:'no-store'});
-   const txt=await r.text();
-   if(!r.ok)throw new Error('HTTP '+r.status);
-   let names=[];try{const j=JSON.parse(txt);names=(j.models||j.data||[]).map(m=>m.name||m.id||'').filter(Boolean)}catch(e){}
-   return names})();
-  const names=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>{try{ctl.abort()}catch(e){}rej(new Error('timeout'))},10000))]);
-  if(!names.length){finish(false,'Ollama answered, but no model is downloaded yet. Open Ollama, download a model, then tap Test Local AI again.');return}
-  const exact=names.find(n=>n===model)||names.find(n=>n.startsWith(model+':'))||names.find(n=>model.startsWith(n.split(':')[0]+':'));
-  if(!exact){model=names[0];$('localModel').value=model;localStorage.setItem('hub.localModel',model);
-   finish(true,'Connected — Local AI is answering. Using your installed model: '+model);return}
-  model=exact;$('localModel').value=model;localStorage.setItem('hub.localModel',model);
+  const {model}=await resolveLocalConnection();
   finish(true,'Connected — Local AI ('+model+') is answering on this computer.');
  }catch(e){
   try{logAI('Local Model','Local check failed: '+(e&&e.message))}catch(_){}
-  finish(false,(e&&e.message==='timeout')
-   ?'Local AI did not answer within 10 seconds. Keep Ollama open and the black helper window running, then tap Test Local AI again.'
-   :'Local AI is not answering. Keep Ollama open and the black helper window running on this computer, then tap Test Local AI again.');
+  finish(false,(e&&e.plain)||'Local AI is not answering. Keep Ollama open and the black helper window running on this computer, then tap Test Local AI again.');
  }finally{localTestRunning=false;setBtns(false)}
 }
 // payment settings
@@ -1384,23 +1395,17 @@ async function callAI(which,text,transcript){
   const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
    body:JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:prompt}]})});
   const j=await r.json().catch(()=>({}));const t=j.choices?.[0]?.message?.content;if(t)return t;throw new Error('DeepSeek error: '+(j.error?.message||('HTTP '+r.status)));}
- if(which==='local'){const saved=(localStorage.getItem('hub.localUrl')||'').trim().replace(/\/$/,'');const model=localStorage.getItem('hub.localModel')||'llama3.2';
-  if(!saved)throw new Error('Local Model: no URL docked yet. Save a Local Dock URL first. Gemini was NOT used.');
-  const base=effectiveLocalBase(saved);
-  try{
-   const isV1=base.endsWith('/v1');
-   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),20000);
-   const r=await fetch(base+(isV1?'/chat/completions':'/api/chat'),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(isV1?{model,messages:[{role:'user',content:prompt}]}:{model,stream:false,messages:[{role:'user',content:prompt}]})});
-   clearTimeout(timer);
-   const j=await r.json().catch(()=>({}));
-   const txt=isV1?j.choices?.[0]?.message?.content:j.message?.content;
-   if(txt)return txt;
-   throw new Error('Local Model error ('+base+', HTTP '+r.status+'): '+(j.error?.message||j.error||'empty reply — is the model name right? Try: ollama pull '+model)+' Gemini was NOT used.');
-  }catch(e){
-   if(e.message&&e.message.startsWith('Local Model error'))throw e;
-   throw new Error('Local Offline: could not reach '+base+' ('+(e.name==='AbortError'?'timed out':e.message)+'). Checks: 1) local proxy running (download in Settings / Guide), 2) Ollama running, 3) model pulled (ollama pull '+model+'), 4) OLLAMA_ORIGINS=* before starting Ollama. Browsers may block https pages from calling localhost even via the proxy — if so open http://localhost:8787 (same Hub, local). Gemini was NOT used.');
-  }}
+ if(which==='local'){
+  const {base,model}=await resolveLocalConnection(); // same proxy + exact model as Test; no key
+  const isV1=base.endsWith('/v1');
+  let out;try{out=await fetchWithTimeout(base+(isV1?'/chat/completions':'/api/chat'),
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(isV1?{model,messages:[{role:'user',content:prompt}]}:{model,stream:false,messages:[{role:'user',content:prompt}]})},120000)}
+  catch(e){throw localPlainError(e&&e.code==='timeout'?'timeout':'offline')}
+  let j={};try{j=JSON.parse(out.txt)}catch(e){}
+  const txt=isV1?j.choices?.[0]?.message?.content:j.message?.content;
+  if(out.r.ok&&txt)return txt;
+  throw localPlainError('offline');}
  const base=(localStorage.getItem('hub.genBase')||'').replace(/\/$/,''),key=localStorage.getItem('hub.genKey'),model=localStorage.getItem('hub.genModel');
  if(!base||!model)throw new Error('Generic: dock Base URL + Model first.');
  const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',...(key?{'Authorization':'Bearer '+key}:{})},
@@ -1431,6 +1436,7 @@ function paintCrewMutes(){
   const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
 
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
+if(ON_LOCAL_HUB){try{checkLocal()}catch(e){}} // badge = green AI Connected when Local answers
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory.v2',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
 crewHistory.filter(m=>!/muted|unmuted|could not reach|failed to fetch|404|https?:\/\//i.test(m.text)).forEach(m=>addMsg(m.who,m.text)); // restore, no mute/error notices
@@ -1445,7 +1451,7 @@ async function sendCrew(text){
   const wait=addMsg(NAMES[w],'Thinking…');
   try{const reply=await callAI(w,text,crewTranscript());wait.remove();setOnline(w,true);
    const label=NAMES[w]+' · '+role;addMsg(label,reply);crewRecord(label,reply)}
-  catch(e){wait.remove();setOnline(w,false);logAI(NAMES[w],e.message);const plain=NAMES[w]+' Offline — check your key in Settings.';addMsg(NAMES[w],plain);crewRecord(NAMES[w],plain)}}
+  catch(e){wait.remove();setOnline(w,false);logAI(NAMES[w],e.message);const plain=w==='local'?((e&&e.plain)||'Local AI Offline — keep Ollama and the black helper window open, then tap Test Local AI in Settings.'):NAMES[w]+' Offline — check your key in Settings.';addMsg(NAMES[w],plain);crewRecord(NAMES[w],plain)}}
  crewBusy=false;}
 $('send').onclick=async()=>{const t=$('input').value.trim();if(!t){addMsg('Show Assistant','Type a message first, then tap Send.');$('input').focus();return}$('input').value='';const b=$('send');b.disabled=true;b.textContent='Sending…';try{await sendCrew(t)}catch(e){addMsg('Show Assistant','Offline — check your AI in Settings.')}b.disabled=false;b.textContent='Send'};
 $('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
@@ -2148,12 +2154,21 @@ body:not(.show-mode) #tabs{z-index:90!important}
  if(send&&!send.onclick){send.onclick=async function(){var t=input.value.trim();if(!t){msg('Show Assistant','Type a message first, then tap Send.');input.focus();return}
    input.value='';msg('You',t);var wait=msg('Local AI','Thinking\u2026');send.disabled=true;send.textContent='Sending\u2026';
    try{var base=(localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');
+    if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/\/v1$/.test(base))base='http://localhost:8787/ollama';
     var model=localStorage.getItem('hub.localModel')||'llama3.2';
-    var ctl=new AbortController();setTimeout(function(){ctl.abort()},30000);
-    var r=await fetch(base+'/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model,stream:false,messages:[{role:'user',content:t}]})});
-    var j=await r.json().catch(function(){return{}});var txt=j.message&&j.message.content;
-    if(wait)wait.remove();msg('Local AI',txt||'Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
-   catch(e){if(wait)wait.remove();msg('Local AI','Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
+    function ft(url,opts,ms){var ctl=new AbortController();var timer;var work=(async function(){var r=await fetch(url,Object.assign({},opts||{},{signal:ctl.signal,cache:'no-store'}));var txt=await r.text();return{r:r,txt:txt}})();
+     return Promise.race([work,new Promise(function(_,rej){timer=setTimeout(function(){try{ctl.abort()}catch(e){}rej(new Error('timeout'))},ms)})]).finally(function(){clearTimeout(timer)})}
+    var tags=await ft(base+'/api/tags',{},10000);var tj=JSON.parse(tags.txt||'{}');
+    var names=(tj.models||[]).map(function(m){return m.name||''}).filter(Boolean);
+    if(!names.length)throw new Error('nomodel');
+    model=names.find(function(n){return n===model})||names.find(function(n){return n.startsWith(model+':')})||names[0];
+    localStorage.setItem('hub.localUrl',base);localStorage.setItem('hub.localModel',model);
+    var out=await ft(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model,stream:false,messages:[{role:'user',content:t}]})},120000);
+    var j=JSON.parse(out.txt||'{}');var txt=j.message&&j.message.content;
+    if(wait)wait.remove();
+    if(txt){var badge=$('aiBadge');if(badge){badge.className='on';badge.innerHTML='<span class="bdot"></span>AI Connected'}msg('Local AI',txt)}
+    else msg('Local AI','Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
+   catch(e){if(wait)wait.remove();msg('Local AI',e&&e.message==='timeout'?'Local AI Offline \u2014 it took too long to answer. Keep Ollama and the black helper window open, then tap Test Local AI in Settings.':e&&e.message==='nomodel'?'Local AI Offline \u2014 Ollama answered, but no model is downloaded yet. Open Ollama, download a model, then tap Test Local AI in Settings.':'Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
    send.disabled=false;send.textContent='Send'};}
  if(input&&send&&!input._fsEnter){input._fsEnter=1;input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!send.onclick){e.preventDefault();send.click()}})}
  var sb=$('settingsBtn');if(sb&&!sb.onclick)sb.onclick=function(){
