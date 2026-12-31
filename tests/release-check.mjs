@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="own-visual-1">', 'build version marker');
+has('<meta name="hub-build" content="front-clean-2">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -150,23 +150,23 @@ check(!/square\.link|buy\.stripe\.com/i.test(html), 'classic fx adds no payment 
 
 // Big FIRE button front under preview.
 for (const s of ['id="bigFireBtn"','🔥 FIRE — TAP FOR FLAMES 🔥','id="bigFireHint"',"oglFx('fire')"]) has(s, `big fire: ${s}`);
-check(html.indexOf('id="bigFireBtn"')>html.indexOf('id="feedStage"')&&html.indexOf('id="bigFireBtn"')<html.indexOf('id="fxBar"'),'big FIRE button under preview, above reaction row');
+check(html.indexOf('id="bigFireBtn"')>html.indexOf('id="feedStage"'),'big FIRE button under preview on clean front');
 
 // Big NOT FIRE / PASS button beside FIRE: ice effect, kind words, sound tickbox, Low FX.
 for (const s of ['id="firePassRow"','id="bigNotFireBtn"','❄️ NOT FIRE / PASS ⏭','data-fx="notfire"',
   '❄️ Not Fire / Pass','fx-ice','fx-sublabel','NOT FIRE — NEXT UP',
   'Not this one — thank you, next song up',"oglFx('notfire')","playSfx('buzz')",
   'body.lowfx .fx-ice']) has(s, `not fire: ${s}`);
-check(html.indexOf('id="bigFireBtn"')<html.indexOf('id="bigNotFireBtn"')&&html.indexOf('id="bigNotFireBtn"')<html.indexOf('id="fxBar"'),'big NOT FIRE beside FIRE under preview, above reaction row');
+check(html.indexOf('id="bigFireBtn"')<html.indexOf('id="bigNotFireBtn"'),'big NOT FIRE beside FIRE on clean front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'not fire adds no payment link');
 
 // Test With A Song restored big + obvious: right under FIRE row, above DJ/reactions, never buried.
-check(html.indexOf('id="npTestBtn"')>html.indexOf('id="bigNotFireBtn"')&&html.indexOf('id="npTestBtn"')<html.indexOf('id="djFront"'),'Test With A Song directly under FIRE row, above DJ sound');
-check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf('id="npStopBtn"')<html.indexOf('id="djFront"'),'Play Demo Beat + Stop with Test With A Song under FIRE row');
+check(html.indexOf('id="npTestBtn"')>html.indexOf('id="bigNotFireBtn"'),'Test With A Song under FIRE row on clean front');
+check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npStopBtn"')>html.indexOf('id="npTestBtn"'),'Play Demo Beat + Stop with Test With A Song');
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('own-visual-1','host-pip build marker');
+has('front-clean-2','host-pip build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -191,7 +191,7 @@ for (const s of ['id="npStyleRow"','data-stage-style="vinyl"','💿 Vinyl Record
 check((html.match(/data-stage-style=/g)||[]).length>=6,'6 stage style picker buttons');
 check(html.includes('id="npStage" data-style="vinyl"'),'default stage style is Vinyl Record');
 check(!/crown halo/i.test(html),'no crown halo stage');
-check(html.indexOf('id="npStyleRow"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npStyleRow"')<html.indexOf('id="djFront"'),'stage style picker with Test With A Song, above DJ sound');
+check(html.indexOf('id="npStyleRow"')>html.indexOf('id="songVisualSettings"'),'stage style picker in Settings Song Visuals card');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (stage styles): ${failures.length}`); process.exit(1); }
 
 // Effects ON/OFF master toggle: obvious front near Stage Style, OFF = clean
@@ -204,8 +204,8 @@ for (const s of ['id="npEffectsToggle"','✨ Effects: ON','🚫 Effects: OFF','i
   'Low FX is separate','fxOff()','tap ✨ Effects: ON near Stage Style'])
   has(s, `effects toggle: ${s}`);
 check((html.match(/id="npEffectsToggle"/g)||[]).length===1,'exactly one Effects ON/OFF toggle');
-check(html.indexOf('id="npEffectsToggle"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npEffectsToggle"')<html.indexOf('id="npStyleRow"'),'Effects toggle front, directly above Stage Style');
-check(html.indexOf('id="npEffectsToggle"')<html.indexOf('id="djFront"'),'Effects toggle above DJ sound, never buried');
+check(html.indexOf('id="npEffectsToggle"')>html.indexOf('id="npTestBtn"'),'Effects toggle front under Test Song');
+check(html.includes('id="songVisualSettings"'),'Effects choices in Settings, toggle stays front');
 has("if(!effectsOn){document.documentElement.style.setProperty('--np-level','0');return}",'stage loop draws nothing and never rotates while Effects OFF');
 has("if(e.key==='hub.effectsOn')setEffects(e.newValue!=='0',false)",'Backdrop tab follows Effects toggle cross-tab');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'effects toggle adds no payment link');
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','own-visual-1'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','front-clean-2'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -241,7 +241,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','own-visual-1'])
+  'browsers never share a camera between tabs','front-clean-2'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -259,10 +259,10 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
   'You overrode Auto-Detect','Auto-Detect picked','electric guitar, lightning, amp glow, crowd silhouettes, beat shake',
-  'Genre + your own song visuals ready','own-visual-1'])
+  'Genre + your own song visuals ready','front-clean-2'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
-check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="npTestBtn"')&&html.indexOf('data-stage-style="rock"')<html.indexOf('id="djFront"'),'genre picker front with Test With A Song, above DJ sound');
+check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'genre visuals add no payment link');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (genre visuals): ${failures.length}`); process.exit(1); }
 console.log('GENRE VISUALS CHECKS PASSED.');
@@ -273,9 +273,25 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','own-visual-1'])
+  'plays behind the song in the preview and on the Backdrop','front-clean-2'])
   has(s, `own visual: ${s}`);
-check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="npTestBtn"')&&html.indexOf('id="npOwnUploadBtn"')<html.indexOf('id="djFront"'),'own visual upload front with genre picker, never buried');
+check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (own visual): ${failures.length}`); process.exit(1); }
 console.log('OWN VISUAL CHECKS PASSED.');
+
+
+// Front declutter strict: Queue/Feed/Assistant + FIRE/NOT FIRE/Test Song/
+// Effects toggle/host side screen only. Choices live in Settings.
+{
+  const front=html.slice(html.indexOf('id="cardFeedPreview"'),html.indexOf('id="cardChat"'));
+  for(const s of ['npStyleRow','npOwnUploadBtn','npGenreAuto','npAutoRotate','djFront','fxBar','cfxBar','npLyricsBox','data-stage-style=','data-dj-preset=','data-fx=','data-cfx='])
+    check(!front.includes(s),`front declutter: ${s} not on front`);
+  for(const s of ['bigFireBtn','bigNotFireBtn','npTestBtn','npEffectsToggle','pipToggle','hostPip'])
+    check(front.includes(s),`front declutter: ${s} stays front`);
+  check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
+  check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
+  check(html.includes('front-clean-2'),'front-clean build marker');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
+  console.log('FRONT DECLUTTER CHECKS PASSED.');
+}
