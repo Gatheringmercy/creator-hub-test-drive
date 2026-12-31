@@ -1011,9 +1011,9 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <button class="primary" id="backdropBtn2" style="width:100%">Open Live Backdrop</button>
 <small>Add ?backdrop=1 to this page address in your Browser Source.</small></div>
 
-<div class="card" data-tabs="settings"><h2>Live Queue Sync</h2>
-<small>Queues, Outlaw Jury votes, Top 5 and Backdrop poll the live API every 1.5 seconds. Paid tiers create a pending checkout tied to the submission; the webhook confirms payment and auto-bumps. Local fallback remains if offline. Founding Host payment link held until Mercy approves.</small>
-<label style="margin-top:8px;display:block">Host token (only for Done — Next Song / Played / Remove Song; stays on this device)</label><input id="hostToken" type="password" placeholder="Optional host token"></div>
+<div class="card" data-tabs="settings"><h2>Queue Connection</h2>
+<small>Your queue, Jury votes, Top 5 and Backdrop stay in step automatically. When a gift skip is confirmed, that song moves up on its own. If the connection drops, the Hub keeps working on this device.</small>
+<label style="margin-top:8px;display:block">Host code (only if you were given one; stays on this device)</label><input id="hostToken" type="password" placeholder="Optional host code"></div>
 </section>
 </main><div id="copyrightBar">© Outlaw Gospels Live — Outlaw Gospels / Mercy. Single-host license. No resale, redistribution, or copying. Paid packs are watermarked previews until licensed.</div></div>
 
@@ -1465,7 +1465,7 @@ $('showSkip').onclick=()=>$('skipSong').click();
 $('showBrb').onclick=()=>$('brbBtn').click();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('show-mode')&&!document.body.classList.contains('backdrop-mode'))setTab('show')});
 setTab('show');
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!sessionStorage.getItem('hub.localConnectShown')){sessionStorage.setItem('hub.localConnectShown','1');setTab('settings');setTimeout(()=>{const c=$('connectCard');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'})},60)}
+/* Local Hub opens on the clean front screen. Connect Local AI lives in Settings. */
 // person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
@@ -2123,6 +2123,8 @@ body:not(.show-mode) #tabs{z-index:90!important}
   if(sb){sb.classList.remove('on');sb.textContent='\u2699\uFE0F Settings'}
   var sh=document.getElementById('showBtn');if(sh)sh.classList.add('on');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.remove('on')});
+  document.querySelectorAll('[data-tabs]').forEach(function(c){
+   c.style.display=c.getAttribute('data-tabs').split(' ').indexOf('show')>=0?'':'none'});
   if(wasOpen)toast();
  }
  function bind(id){var el=document.getElementById(id);if(!el)return;
@@ -2154,7 +2156,12 @@ body:not(.show-mode) #tabs{z-index:90!important}
    catch(e){if(wait)wait.remove();msg('Local AI','Local AI Offline \u2014 keep Ollama and the black helper window open, then tap Test Local AI in Settings.');}
    send.disabled=false;send.textContent='Send'};}
  if(input&&send&&!input._fsEnter){input._fsEnter=1;input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!send.onclick){e.preventDefault();send.click()}})}
- var sb=$('settingsBtn');if(sb&&!sb.onclick)sb.onclick=function(){document.body.classList.toggle('show-mode')};
+ var sb=$('settingsBtn');if(sb&&!sb.onclick)sb.onclick=function(){
+   var toShow=!document.body.classList.contains('show-mode');
+   document.body.classList.toggle('show-mode',toShow);
+   var t=toShow?'show':'settings';
+   document.querySelectorAll('[data-tabs]').forEach(function(c){
+    c.style.display=c.getAttribute('data-tabs').split(' ').indexOf(t)>=0?'':'none'});};
  var bb=$('backdropBtn');if(bb&&!bb.onclick)bb.onclick=function(){var p=$('bdPicker');if(p)p.classList.add('open')};
  var bc=$('bdPickerClose');if(bc&&!bc.onclick)bc.onclick=function(){$('bdPicker').classList.remove('open')};
  var at=$('addSongTop');if(at&&!at.onclick)at.onclick=function(){var c=$('cardSongQueue');if(c){c.classList.toggle('add-open');var n=$('sqName');if(n)n.focus()}};
@@ -2162,4 +2169,13 @@ body:not(.show-mode) #tabs{z-index:90!important}
  var gc=$('guideClose');if(gc&&!gc.onclick)gc.onclick=function(){$('guideModal').classList.remove('open')};
 })();
 </script>
+<style>
+/* Clean front guard: Show Screen = Queue + Live Feed Preview + Show Assistant only.
+   Backdrop Builder, host code and every other Settings card stay in Settings. */
+body.show-mode .card[data-tabs]:not([data-tabs~="show"]){display:none!important}
+body.show-mode #cardSongQueue,body.show-mode #cardFeedPreview{display:block!important}
+body.show-mode #cardChat{display:flex!important;flex-direction:column}
+body.show-mode:not(.seller-live) #cardSeller{display:none!important}
+body.show-mode.seller-live #cardSeller{display:block!important}
+</style>
 </body></html>
