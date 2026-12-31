@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="test-song-1">', 'build version marker');
+has('<meta name="hub-build" content="stage-fx-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('test-song-1','test-song build marker');
+has('stage-fx-1','test-song build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -174,3 +174,10 @@ if (failures.length) {
 }
 console.log('\nRELEASE CHECK PASSED — safe to deploy.');
 
+
+// Stage effects while song plays: never flat/static/hidden.
+has('if(mx<10){data=null','stage equalizer dances even if analyser silent (DJ mixer owns song)');
+has("stage.scrollIntoView({behavior:'smooth',block:'center'})",'stage scrolls into view when song starts');
+has('#npStage{position:absolute;inset:0;z-index:4','stage layer above preview placeholders');
+has('height:44%}','equalizer big in preview');
+check(html.indexOf('id="npStage"')<html.indexOf('id="feedFx"'),'stage inside preview before fx layer');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="test-song-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="stage-fx-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -758,18 +758,18 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 </style>
 <style>
 /* Now Playing stage visual — equalizer, spotlight, big artist/song, Jury meter, lyrics */
-#npStage{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s ease}
+#npStage{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s ease}
 #feedStage.np-on #npStage{opacity:1}
 #feedStage.np-on #feedPlaceholder{opacity:.18}
-.np-beam{position:absolute;top:-12%;width:34%;height:88%;background:linear-gradient(180deg,rgba(255,236,190,.34),rgba(255,236,190,.05) 70%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(2px);transform-origin:top center}
+.np-beam{position:absolute;top:-12%;width:34%;height:88%;background:linear-gradient(180deg,rgba(255,236,190,.55),rgba(255,236,190,.05) 70%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(2px);transform-origin:top center}
 .np-beam.b1{left:6%;transform:rotate(13deg)}
 .np-beam.b2{right:6%;transform:rotate(-13deg)}
 body:not(.lowfx) #feedStage.np-playing .np-beam.b1{animation:npSway 5.5s ease-in-out infinite alternate}
 body:not(.lowfx) #feedStage.np-playing .np-beam.b2{animation:npSwayR 6.5s ease-in-out infinite alternate}
 @keyframes npSway{from{transform:rotate(9deg)}to{transform:rotate(17deg)}}
 @keyframes npSwayR{from{transform:rotate(-9deg)}to{transform:rotate(-17deg)}}
-.np-glow{position:absolute;left:50%;bottom:16%;width:72%;height:44%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(245,196,81,calc(.14 + var(--np-level,0)*.30)),transparent 68%);transition:opacity .2s}
-#npEq{position:absolute;left:4%;right:4%;bottom:15%;width:92%;height:34%}
+.np-glow{position:absolute;left:50%;bottom:16%;width:72%;height:44%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(245,196,81,calc(.26 + var(--np-level,0)*.45)),transparent 68%);transition:opacity .2s}
+#npEq{position:absolute;left:3%;right:3%;bottom:12%;width:94%;height:44%}
 .np-title{position:absolute;left:5%;right:5%;top:13%;text-align:center;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85)}
 .np-kicker{font-size:10px;font-weight:800;letter-spacing:.34em;color:#F5C451}
 .np-song{font-size:clamp(19px,3.4vw,34px);font-weight:900;line-height:1.08;margin-top:3px}
@@ -2568,7 +2568,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='test-song-1';function $(id){return document.getElementById(id)}
+var BUILD='stage-fx-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2658,16 +2658,18 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   var g=c.createLinearGradient(0,H,0,0);g.addColorStop(0,'rgba(124,58,237,.92)');g.addColorStop(.62,'rgba(217,30,42,.92)');g.addColorStop(1,'rgba(245,196,81,.98)');
   c.fillStyle=g;c.shadowColor='rgba(245,196,81,.55)';c.shadowBlur=low?0:9;
   c.beginPath();if(c.roundRect)c.roundRect(x,y,bw-4,bh,4);else c.rect(x,y,bw-4,bh);c.fill()}
- c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.35)';c.beginPath();
+ c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=3;c.shadowColor='rgba(245,196,81,.8)';c.shadowBlur=8;c.beginPath();
  for(var j=0;j<=60;j++){var px=j/60*W,py=H*.52+Math.sin(j/4.2+performance.now()/260)*(4+level*20)*(low?.25:1);j?c.lineTo(px,py):c.moveTo(px,py)}
  c.stroke()}
 function loop(){raf=requestAnimationFrame(loop);var data=null,level=0;
  if(analyser&&(playing||demoNodes)){data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);
-  var sum=0;for(var i=0;i<data.length;i++)sum+=data[i];level=Math.min(1,sum/data.length/150)}
+  var sum=0,mx=0;for(var i=0;i<data.length;i++){sum+=data[i];if(data[i]>mx)mx=data[i]}level=Math.min(1,sum/data.length/150);
+  if(mx<10){data=null;level=.45+.35*Math.abs(Math.sin(performance.now()/380))}}
  else if(playing)level=.35+.3*Math.abs(Math.sin(performance.now()/420));
  document.documentElement.style.setProperty('--np-level',level.toFixed(3));
  drawEq($('npEq'),data,level);drawEq($('bdEq'),data,level)}
-function setPlaying(on){playing=on;stage.classList.toggle('np-playing',on);document.body.classList.toggle('np-playing',on);syncTitle()}
+function setPlaying(on){playing=on;stage.classList.toggle('np-playing',on);document.body.classList.toggle('np-playing',on);
+ if(on){stage.classList.add('np-on');try{stage.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){stage.scrollIntoView()}}syncTitle()}
 audio.addEventListener('play',function(){hookMedia();setPlaying(true);msg('▶ Stage is live — equalizer dancing with your song.')});
 audio.addEventListener('pause',function(){if(!demoNodes)setPlaying(false)});
 audio.addEventListener('ended',function(){setPlaying(false);msg('Song finished. Tap Test With A Song for another, or Done — Next Song.')});
