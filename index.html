@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="premium-backdrops-2"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="show-sounds-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1064,12 +1064,22 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <p><small>Paid Premium Packs (preview only, watermarked): Seasonal 4-Packs $19–$29 · Multi-Scene OBS Packs $25–$39 · Artist/Collab Packs $29–$49 · Custom Set-Match $75–$150.</small></p>
 <div class="theme wm" style="background:linear-gradient(135deg,#4a0e1c,#d4af37)">Premium Pack Preview — © Outlaw Gospels / Mercy</div></div>
 
-<div class="card" data-tabs="drops"><h2>Radio Soundboard</h2>
-<div class="row"><button id="muteAll">Mute All</button><button id="testSfx">Test</button></div>
-<div id="pads" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
-<label style="margin-top:10px;display:block">Custom sound upload (short MP3/WAV/OGG, your rights)</label>
+<div class="card" data-tabs="drops settings"><h2>🔊 Audience &amp; Show Sounds</h2>
+<p><small>Tap a big pad to play it on your live. Every sound is made fresh by the Hub — original/generated, no copyrighted clips, no TikTok Sounds library. Test them here before your show.</small></p>
+<div class="row"><button id="muteAll">🔇 Mute All Sounds</button><button id="testSfx">▶ Test Sound</button></div>
+<label style="margin-top:10px;display:block">Sound volume <span id="sfxVolLabel">80%</span></label>
+<input type="range" id="volSfxPad" min="0" max="100" value="80" style="width:100%">
+<div id="pads" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px"></div>
+<p id="padNow" aria-live="polite" style="min-height:20px;font-weight:600"></p>
+<h3 style="margin:12px 0 6px">Auto sounds (play on their own)</h3>
+<label style="display:block"><input type="checkbox" id="autoThrone" checked> 👑 Take the Throne — fanfare + cheers</label>
+<label style="display:block"><input type="checkbox" id="autoJury" checked> 👑 Jury 10 / Crowned — drumroll + bell + applause</label>
+<label style="display:block"><input type="checkbox" id="autoTop5" checked> 🏆 Top 5 / Send Thanks — guitar sting + coin</label>
+<label style="display:block"><input type="checkbox" id="autoSkip" checked> ⏭ Skip / Remove Song — record scratch</label>
+<label style="margin-top:10px;display:block">Your own sound upload (short MP3/WAV/OGG, only sounds you own or have rights to)</label>
 <input type="file" id="customSound" accept="audio/*"><div id="customPads" class="row"></div>
-<p><small>Original generated sounds only. No copyrighted clips, no gunshots. Paid Extra Sound Packs $9–$19 planned (watermarked previews only; raw paid files are license-gated and never in this page). OBS: enable “Control audio via OBS” on the Browser Source.</small></p></div>
+<p><small>Paid extra sound packs $9–$19 and custom stingers $25–$49 (preview only here in Settings, watermarked — licensed files unlock per buyer, never shipped raw in this page). No payment link on the live screen, ever. OBS: enable “Control audio via OBS” on the Browser Source.</small></p>
+<div class="theme wm" style="background:linear-gradient(135deg,#123,#d4af37)">Extra Sound Pack Preview — © Outlaw Gospels / Mercy</div></div>
 
 <div class="card" data-tabs="audio control"><h2>Live Backdrop</h2><p>For OBS / TikTok Live Studio Browser Source.</p>
 <button class="primary" id="backdropBtn2" style="width:100%">Open Live Backdrop</button>
@@ -1191,7 +1201,13 @@ button,select,input,textarea,summary,a{pointer-events:auto!important}
 <li>Type your name on the show, your show name, who is in your room, and <b>your own phrases</b> — one per line. That is how the AI knows your vibe: from what <b>you</b> choose and say, never from guessing who you are.</li>
 <li>Tap <b>▶ Preview Sample Line</b> to hear how it sounds. Tap <b>Save My Vibe</b> — saved on this device, every connected AI follows it right away.</li>
 <li>The AI matches your energy and your words respectfully. It never does a stereotype, a fake accent, or a caricature of anybody.</li></ul></details>
-<details open><summary>19) HONEST NOTES</summary><ul>
+<details open><summary>19) AUDIENCE &amp; SHOW SOUNDS — TAP THE PADS</summary><ul>
+<li>Go to <b>Settings → Drops</b> (Audience &amp; Show Sounds). Tap any big pad — 👏 Applause, 🎉 Cheers, 😮 Crowd Ooh/Aah, 😂 Laugh, 🥁 Drumroll, 📯 Air Horn, 💿 Record Scratch, 🔔 Bell Ding, 🪙 Coin Drop, 🧾 Cash Register, 💨 Whoosh, ⛈ Thunder, 🦗 Crickets, 🚫 Buzzer, 🎸 Guitar Sting, 🚂 Train Horn, ☎️ Phone Ring, 🎤 Mic Tap — and it plays right away.</li>
+<li>Set <b>Sound volume</b> with the slider. <b>Mute All Sounds</b> silences every pad and auto sound instantly.</li>
+<li><b>Auto sounds</b> play on their own: Throne fanfare, Jury 10 drumroll + bell + applause, Top 5 guitar sting, Skip record scratch. Uncheck any you do not want.</li>
+<li>Upload <b>your own sounds</b> (short MP3/WAV/OGG you own or have rights to) and they become pads too.</li>
+<li>Every included sound is original/generated by the Hub — safe for livestreams. Never use the TikTok Sounds library on LIVE. Extra packs and custom stingers are paid extras, previewed in Settings only.</li></ul></details>
+<details open><summary>20) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -1594,7 +1610,7 @@ document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{const na
   showAlert(d+' for '+name+' — finish checkout to make it count.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener');pollLive();return}catch(e){}
  const pts=d==='Take the Throne'?10:d==='Bandit Boost'?3:1;addPoints(name,pts,d);
  showAlert((d==='Take the Throne'?'👑 Take the Throne — '+name+' is #1!':d+' from '+name+'!'));
- playSfx(d==='Take the Throne'?'fanfare':d==='Bandit Boost'?'whoosh':'chime')});
+ if(d==='Take the Throne')autoSfx('Throne','fanfare');else playSfx(d==='Bandit Boost'?'whoosh':'chime')});
 // song queue auto-order
 let songs=LS.get('hub2.songs',{now:null,list:[],encore:[],played:[]});if(!Array.isArray(songs.played))songs.played=[];
 function fmtPlayedTime(t){if(!t)return '';const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
@@ -1636,7 +1652,7 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
   localStorage.setItem('hub2.myName',name);localStorage.setItem('hub2.myCode',d.submission_code);$('myName').value=name;$('myCode').value=d.submission_code;
   await pollLive();return}catch(e){if(/BLOCKED/.test(e.message)){showAlert('You have been blocked from this show.',false);return}showAlert('Live API unreachable — saved locally instead.',false)}
  songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
- if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');playSfx('fanfare')}
+ if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');autoSfx('Throne','fanfare')}
  if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');playSfx('whoosh')}
  $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
 function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
@@ -1645,7 +1661,7 @@ $('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now){remembe
  const s=sortedSongs();if(!s.length)return;if(songs.now)rememberPlayed(songs.now.name,songs.now.title);songs.now=s[0];
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
 $('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});rememberPlayed(live.now.artist_name,live.now.title);LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});rememberPlayed(songs.now.name,songs.now.title);addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
-$('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');playSfx('click');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;playSfx('click')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
+$('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');autoSfx('Skip','scratch');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;autoSfx('Skip','scratch')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
 
 // Simpler front wiring
 (function(){const rh=$('rolesHome'),r=$('roles');if(rh&&r)rh.appendChild(r);
@@ -1719,7 +1735,7 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:$('dropName').value.trim()})});await pollLive()}
  catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
- const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');playSfx('fanfare')}});
+ const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
 $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming…');
  try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('Show Assistant','No AI connected yet — connect one in Settings.');return}
   addMsg('Show Assistant',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
@@ -1850,43 +1866,74 @@ $('customBackdrop').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=
   catch(err){bdState={...bdState,type:'upload',scrim:.55};applyBackdrop()}};
   im.src=r.result};r.readAsDataURL(f)};
 window.__applyBackdrop=applyBackdrop;window.__paintFavs=paintFavs;applyBackdrop(false);paintFavs();renderGuestStage();
-// soundboard: original WebAudio generated sounds
+// soundboard: original WebAudio generated sounds (no clips, no TikTok Sounds)
 let actx=null,muted=false;
-function tone(freq,dur,type='sine',gain=.25,slideTo=null){if(muted)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();
- const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=freq;
- if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,actx.currentTime+dur);
- g.gain.value=gain*($('volSfx').value/100);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dur);
- o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}
-function noise(dur=.3,gain=.2){if(muted)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();
- const buf=actx.createBuffer(1,actx.sampleRate*dur,actx.sampleRate),d=buf.getChannelData(0);
+function sfxVol(){const a=$('volSfx'),b=$('volSfxPad');return ((b?b.value:(a?a.value:80))/100)}
+function ac(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
+function tone(freq,dur,type='sine',gain=.25,slideTo=null,delay=0){if(muted)return;const c=ac(),t=c.currentTime+delay;
+ const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t+dur);
+ g.gain.setValueAtTime(gain*sfxVol(),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+function noise(dur=.3,gain=.2,delay=0,filterFreq=0){if(muted)return;const c=ac(),t=c.currentTime+delay;
+ const buf=c.createBuffer(1,Math.max(1,c.sampleRate*dur),c.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
- const s=actx.createBufferSource(),g=actx.createGain();s.buffer=buf;g.gain.value=gain*($('volSfx').value/100);
- s.connect(g).connect(actx.destination);s.start()}
-function playSfx(kind){const seq=(notes,gap=140)=>notes.forEach((n,i)=>setTimeout(()=>tone(n,.35,'triangle',.3),i*gap));
- if(kind==='fanfare')seq([523,659,784,1046],150);else if(kind==='whoosh'){noise(.45,.25);tone(300,.45,'sine',.15,1200)}
- else if(kind==='chime')seq([880,1320],120);else if(kind==='click')tone(1200,.06,'square',.12);
- else if(kind==='coin')seq([988,1319],90);else if(kind==='cheer')noise(.8,.18)}
-const PADS=[['Jukebox Coin Drop','coin'],['Midnight Train Horn','horn'],['Harley Throttle Rev','rev'],['Old Rotary Request Phone','phone'],
-['Vintage Mic Squelch / Tap','squelch'],['Vinyl Needle Drop / Scratch','vinyl'],['Saloon Piano Plink','piano'],['Thunder & Rain','thunder'],
-['Cassette Click / Rewind','click'],['Electric Guitar Swell','guitar'],['AI Holo-Chime / Glitch','chime'],['Applause / Cheer','cheer'],
-['Drumroll','drum'],['Rimshot','rim'],['Crickets','cricket'],['Buzzer','buzz']];
-$('pads').innerHTML=PADS.map(([n,k])=>'<button class="pad" data-pad="'+k+'">'+n+'</button>').join('');
-document.querySelectorAll('[data-pad]').forEach(b=>b.onclick=()=>{const k=b.dataset.pad;
- if(k==='horn'){tone(233,.8,'sawtooth',.18);tone(311,.8,'sawtooth',.14)}
- else if(k==='rev')tone(70,.7,'sawtooth',.25,220);else if(k==='phone'){[0,180,360].forEach(t=>setTimeout(()=>tone(1568,.12,'sine',.2),t))}
- else if(k==='squelch')noise(.18,.15);else if(k==='vinyl')noise(.5,.12);else if(k==='piano')tone(1046,.5,'triangle',.3);
- else if(k==='thunder')noise(1.2,.3);else if(k==='guitar')tone(196,.9,'sawtooth',.16,392);
- else if(k==='drum'){for(let i=0;i<14;i++)setTimeout(()=>noise(.05,.2),i*70)}
- else if(k==='rim'){noise(.08,.25);setTimeout(()=>tone(180,.15,'square',.15),90)}
- else if(k==='cricket'){for(let i=0;i<6;i++)setTimeout(()=>tone(4200,.05,'sine',.06),i*160)}
- else if(k==='buzz')tone(140,.6,'square',.2);else playSfx(k)});
-$('muteAll').onclick=()=>{muted=!muted;$('muteAll').textContent=muted?'Unmute':'Mute All'};
-$('testSfx').onclick=()=>playSfx('chime');
+ const s=c.createBufferSource();s.buffer=buf;const g=c.createGain();g.gain.value=gain*sfxVol();
+ let node=s;if(filterFreq){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filterFreq;f.Q.value=.8;s.connect(f);node=f}
+ node.connect(g).connect(c.destination);s.start(t)}
+function claps(n=26,span=1.1){for(let i=0;i<n;i++)noise(.06,.22,Math.random()*span,1800+Math.random()*1200)}
+function crowdVoices(base=300,n=8){for(let i=0;i<n;i++){const f=base+Math.random()*220;tone(f,.55,'sawtooth',.035,f*1.35,Math.random()*.25)}}
+function playSfx(kind){const seq=(notes,gap=140,type='triangle')=>notes.forEach((n,i)=>tone(n,.35,type,.3,null,i*gap/1000));
+ const k=kind;
+ if(k==='fanfare'){seq([523,659,784,1046],150);claps(18,.8);crowdVoices(340,6)}
+ else if(k==='whoosh'){noise(.45,.25,0,900);tone(300,.45,'sine',.15,1200)}
+ else if(k==='chime')seq([880,1320],120);
+ else if(k==='click')tone(1200,.06,'square',.12);
+ else if(k==='coin')seq([988,1319],90);
+ else if(k==='applause'){claps(42,1.5)}
+ else if(k==='cheers'){claps(30,1.2);crowdVoices(380,10);noise(.9,.1,0,1200)}
+ else if(k==='ooh'){crowdVoices(260,9);[0,.12,.24].forEach(d=>tone(392,.6,'sine',.08,587,d))}
+ else if(k==='laugh'){for(let i=0;i<7;i++){tone(520-i*28,.11,'sawtooth',.07,380-i*20,i*.13);noise(.05,.05,i*.13,1400)}}
+ else if(k==='drum'){for(let i=0;i<22;i++)setTimeout(()=>noise(.05,.16+i*.006),i*62)}
+ else if(k==='rim'){noise(.08,.28);tone(180,.16,'square',.16,null,.09);noise(.06,.2,.18)}
+ else if(k==='airhorn'){[466,587,698].forEach(f=>tone(f,.85,'sawtooth',.14));noise(.5,.05,0,2500)}
+ else if(k==='scratch'){for(let i=0;i<5;i++){noise(.14,.24,i*.16,2600);tone(900,.14,'sawtooth',.05,i%2?300:1400,i*.16)}}
+ else if(k==='bell'){tone(1568,1.1,'sine',.3);tone(2349,.7,'sine',.12)}
+ else if(k==='register'){seq([988,1319,1568],80);noise(.12,.18,.28,3200);tone(2093,.4,'sine',.18,null,.34)}
+ else if(k==='thunder'){noise(1.6,.34,0,140);tone(55,1.4,'sine',.3,38)}
+ else if(k==='cricket'){for(let i=0;i<8;i++)tone(4200,.05,'sine',.06,null,i*.17)}
+ else if(k==='buzz')tone(140,.65,'square',.2);
+ else if(k==='guitar'){[196,247,294,392].forEach((f,i)=>tone(f,.8,'sawtooth',.13,f*1.01,i*.07))}
+ else if(k==='horn'){[233,311,370].forEach(f=>tone(f,.9,'sawtooth',.13))}
+ else if(k==='phone'){[0,.22,.44,.78,1,1.22].forEach(d=>tone(1568,.14,'sine',.2,null,d))}
+ else if(k==='mictap'){noise(.05,.3,0,500);tone(90,.12,'sine',.28,60);noise(.05,.22,.22,500);tone(90,.12,'sine',.22,60,.22)}
+ else if(k==='rev')tone(70,.7,'sawtooth',.25,220);
+ else if(k==='vinyl'){noise(.5,.12,0,3000);tone(700,.3,'sawtooth',.04,180)}
+ else if(k==='piano')seq([1046,880,659],160);
+ else if(k==='squelch'){noise(.18,.15,0,2800);tone(2400,.12,'sine',.06,900)}
+ else seq([880,1320],120)}
+function autoSfx(which,kind){const box=$('auto'+which);if(box&&!box.checked)return;playSfx(kind)}
+const PADS=[['👏 Applause','applause'],['🎉 Cheers','cheers'],['😮 Crowd Ooh / Aah','ooh'],['😂 Laugh','laugh'],
+['🥁 Drumroll','drum'],['🥁 Rimshot','rim'],['📯 Air Horn','airhorn'],['💿 Record Scratch','scratch'],
+['🔔 Bell Ding','bell'],['🪙 Coin Drop','coin'],['🧾 Cash Register','register'],['💨 Whoosh','whoosh'],
+['⛈ Thunder','thunder'],['🦗 Crickets','cricket'],['🚫 Buzzer','buzz'],['🎸 Guitar Sting','guitar'],
+['🚂 Train Horn','horn'],['☎️ Phone Ring','phone'],['🎤 Mic Tap','mictap'],['🎹 Saloon Piano','piano'],
+['🏍 Harley Rev','rev'],['📻 Mic Squelch','squelch'],['✨ Holo-Chime','chime']];
+$('pads').innerHTML=PADS.map(([n,k])=>'<button class="pad" data-pad="'+k+'" style="min-height:56px;font-size:15px;font-weight:700;padding:12px 8px">'+n+'</button>').join('');
+document.querySelectorAll('[data-pad]').forEach(b=>b.onclick=()=>{playSfx(b.dataset.pad);
+ const now=$('padNow');if(now)now.textContent=muted?'🔇 Muted — tap Unmute to hear '+b.textContent:'▶ Playing: '+b.textContent;
+ b.style.transform='scale(.96)';setTimeout(()=>b.style.transform='',140)});
+function syncSfxVol(v){const a=$('volSfx'),b=$('volSfxPad'),l=$('sfxVolLabel');if(a)a.value=v;if(b)b.value=v;if(l)l.textContent=v+'%'}
+if($('volSfxPad'))$('volSfxPad').oninput=e=>syncSfxVol(e.target.value);
+if($('volSfx'))$('volSfx').oninput=e=>syncSfxVol(e.target.value);
+$('muteAll').onclick=()=>{muted=!muted;$('muteAll').textContent=muted?'🔊 Unmute Sounds':'🔇 Mute All Sounds';
+ const now=$('padNow');if(now)now.textContent=muted?'🔇 All sounds muted.':'🔊 Sounds on.'};
+$('testSfx').onclick=()=>{playSfx('applause');const now=$('padNow');if(now)now.textContent=muted?'🔇 Muted — tap Unmute first.':'▶ Playing: 👏 Applause (test)'};
 let customSounds=[];
 $('customSound').onchange=e=>{const f=e.target.files[0];if(!f||customSounds.length>=12)return;
  const url=URL.createObjectURL(f);customSounds.push({name:f.name,url});
- $('customPads').innerHTML=customSounds.map((s,i)=>'<button data-custom="'+i+'">'+esc(s.name.slice(0,18))+'</button>').join('');
- document.querySelectorAll('[data-custom]').forEach(b=>b.onclick=()=>{const a=new Audio(customSounds[+b.dataset.custom].url);a.volume=$('volSfx').value/100;a.play()})};
+ $('customPads').innerHTML=customSounds.map((s,i)=>'<button data-custom="'+i+'" style="min-height:48px">▶ '+esc(s.name.slice(0,18))+'</button>').join('');
+ document.querySelectorAll('[data-custom]').forEach(b=>b.onclick=()=>{if(muted)return;const a=new Audio(customSounds[+b.dataset.custom].url);a.volume=sfxVol();a.play()})};
 // audio layers
 $('guestAudioUrl').onchange=()=>$('guestAudio').src=$('guestAudioUrl').value;
 $('bedAudioUrl').onchange=()=>$('bedAudio').src=$('bedAudioUrl').value;
@@ -2010,7 +2057,7 @@ document.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=async()=>{
  LS.set('hub2.thanks',{name:thanksFor.name,label,note,t:Date.now()});
  try{await socialPost({action:'thanks',name:thanksFor.name,kind,note})}
  catch(e){logAI('Hub','Thanks did not save: '+e.message);addMsg('Show Assistant','⚠️ Thanks did not save. Try again.')}
- showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);playSfx('chime');await pollLive();
+ showAlert('Host thanked '+thanksFor.name+'! '+label+(note?' — '+note:''),false);autoSfx('Top5','guitar');setTimeout(()=>autoSfx('Top5','coin'),350);await pollLive();
 });
 $('sideChatMode').onchange=async()=>{social.mode=$('sideChatMode').value;LS.set('hub2.sideChatMode',social.mode);
  try{await socialPost({action:'set_mode',mode:social.mode})}catch(e){logAI('Hub','Side-chat mode did not save: '+e.message);addMsg('Show Assistant','⚠️ Side-chat mode did not save. Try again.')}
@@ -2337,7 +2384,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='release-safety-1';function $(id){return document.getElementById(id)}
+var BUILD='show-sounds-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
