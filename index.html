@@ -784,7 +784,8 @@ body:not(.lowfx) #feedStage.np-playing .np-beam.b2{animation:npSwayR 6.5s ease-i
 @keyframes npSway{from{transform:rotate(9deg)}to{transform:rotate(17deg)}}
 @keyframes npSwayR{from{transform:rotate(-9deg)}to{transform:rotate(-17deg)}}
 .np-glow{position:absolute;left:50%;bottom:16%;width:72%;height:44%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(245,196,81,calc(.26 + var(--np-level,0)*.45)),transparent 68%);transition:opacity .2s}
-#npEq{position:absolute;left:3%;right:3%;bottom:12%;width:94%;height:44%}
+#npEq{position:absolute;inset:0;width:100%;height:100%}
+.np-title,.np-jury,.np-jury-label,.np-lyrics{z-index:3}
 .np-title{position:absolute;left:5%;right:5%;top:13%;text-align:center;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85)}
 .np-kicker{font-size:10px;font-weight:800;letter-spacing:.34em;color:#F5C451}
 .np-song{font-size:clamp(19px,3.4vw,34px);font-weight:900;line-height:1.08;margin-top:3px}
@@ -808,7 +809,7 @@ body.lowfx .np-beam,body.lowfx .np-lyrics span{animation:none!important}
 #npMsg{display:block;margin-top:6px}
 #npLyricsBox{width:100%;margin-top:6px}
 body.np-playing #bdBg,body.np-playing #feedBg{filter:saturate(calc(1.12 + var(--np-level,0)*.55)) contrast(1.06) brightness(calc(1 + var(--np-level,0)*.16))}
-.bd-eq{width:100%;height:74px;display:block;margin-top:8px}
+.bd-eq{width:100%;aspect-ratio:16/9;height:auto;display:block;margin-top:8px}
 .bd-jury-meter{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:8px}
 .bd-jury-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#F5C451);transition:width .5s ease}
 .bd-lyrics{overflow:hidden;white-space:nowrap;font-size:20px;font-weight:700;margin-top:8px;display:none}
@@ -1068,7 +1069,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="feedGuests"></div>
 <div id="feedShowcase"><div class="sc-kicker">🛍️ SHOWROOM SPOTLIGHT</div><img id="feedShowPhoto" alt="Product photo"><div class="sc-name" id="feedShowName"></div><div class="sc-price" id="feedShowPrice"></div><div class="sc-meta" id="feedShowMeta"></div><div class="sc-shelf" id="feedShelf"></div></div>
 <div id="feedReview"><div class="rv-stars" id="feedRvStars"></div><div class="rv-text" id="feedRvText"></div><div class="rv-who" id="feedRvWho"></div></div>
-<div id="npStage" data-style="vinyl" aria-hidden="true"><img class="np-own" id="npOwnImg" alt=""><video class="np-own" id="npOwnVideo" muted loop playsinline></video><div class="np-beam b1"></div><div class="np-beam b2"></div><div class="np-glow"></div><div class="np-title"><div class="np-kicker">★ NOW PLAYING ★</div><div class="np-song" id="npSong">Your Song</div><div class="np-artist" id="npArtist">Artist</div></div><canvas id="npEq" width="720" height="180"></canvas><div class="np-jury"><i id="npJuryFill"></i></div><div class="np-jury-label" id="npJuryLabel">THE OUTLAW JURY — NO VOTES YET</div><div class="np-lyrics" id="npLyrics"><span id="npLyricsText"></span></div></div>
+<div id="npStage" data-style="rock" aria-hidden="true"><img class="np-own" id="npOwnImg" alt=""><video class="np-own" id="npOwnVideo" muted loop playsinline></video><div class="np-beam b1"></div><div class="np-beam b2"></div><div class="np-glow"></div><div class="np-title"><div class="np-kicker">★ NOW PLAYING ★</div><div class="np-song" id="npSong">Your Song</div><div class="np-artist" id="npArtist">Artist</div></div><canvas id="npEq" width="1280" height="720"></canvas><div class="np-jury"><i id="npJuryFill"></i></div><div class="np-jury-label" id="npJuryLabel">THE OUTLAW JURY — NO VOTES YET</div><div class="np-lyrics" id="npLyrics"><span id="npLyricsText"></span></div></div>
 <div id="feedFx" class="fx-layer" aria-hidden="true"></div>
 <div id="hostPip" class="host-pip" aria-label="Host small screen — drag to move it, drag the gold corner to resize"><video id="hostPipVideo" autoplay muted playsinline></video><span class="pip-label">🎙️ HOST — YOU</span><span class="pip-resize" id="hostPipResize" title="Drag to resize your small screen"></span></div>
 <div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
@@ -1458,7 +1459,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="bdStage"></div>
 <div class="label" id="bdSetNote" style="text-transform:none;letter-spacing:0">Host center. Guests in rows, same set behind every guest.</div></div>
 <div class="bd-grid" id="bdGrid">
-<div class="bd-box"><h3>★ Now Playing ★</h3><div class="bd-name" id="bdNow">—</div><img class="bd-own" id="bdOwnImg" alt=""><video class="bd-own" id="bdOwnVideo" muted loop playsinline></video><canvas class="bd-eq" id="bdEq" width="720" height="120"></canvas><div class="bd-jury-meter"><i id="bdJuryFill"></i></div><div class="bd-lyrics" id="bdLyrics"><span id="bdLyricsText"></span></div></div>
+<div class="bd-box"><h3>★ Now Playing ★</h3><div class="bd-name" id="bdNow">—</div><img class="bd-own" id="bdOwnImg" alt=""><video class="bd-own" id="bdOwnVideo" muted loop playsinline></video><canvas class="bd-eq" id="bdEq" width="1280" height="720"></canvas><div class="bd-jury-meter"><i id="bdJuryFill"></i></div><div class="bd-lyrics" id="bdLyrics"><span id="bdLyricsText"></span></div></div>
 <div class="bd-box"><h3>Up Next</h3><div class="bd-name" id="bdNextSong">—</div><div id="bdPlayed" style="font-size:18px;opacity:.85;margin-top:6px"></div></div>
 <div class="bd-box"><h3>In Chair</h3><div class="bd-name" id="bdChair">—</div></div>
 <div class="bd-box"><h3>Timer</h3><div class="bd-timer" id="bdTimer">00:00</div></div>
@@ -2692,7 +2693,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='real-visuals-1';function $(id){return document.getElementById(id)}
+var BUILD='real-visuals-2';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2868,7 +2869,8 @@ setAutoRotate(autoRotate);
 setEffects(effectsOn,false);
 window.addEventListener('storage',function(e){if(e.key==='hub.stageStyle'&&e.newValue)applyStageStyle(e.newValue,false);
  if(e.key==='hub.effectsOn')setEffects(e.newValue!=='0',false)});
-applyStageStyle(stageStyle,false);
+if(genreAuto&&GENRE_STYLES.indexOf(stageStyle)<0&&stageStyle!=='custom')stageStyle=vibeGenre()||'rock';
+applyStageStyle(stageStyle,false);ensureGenreVisuals();
 function syncTitle(){var raw=testTitle||(($('nowPlaying')||{}).textContent||'');var s=splitTitle(raw);
  $('npSong').textContent=s.song;$('npArtist').textContent=s.artist;
  stage.classList.toggle('np-on',playing||!!testTitle||(raw&&raw!=='—'))}
@@ -2888,8 +2890,15 @@ function npVal(data,i,bars,t,low){if(low)return .22+.12*Math.sin(i/3);
 
 var genreImgs={},genreVisualsLoading=false;
 function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)return;genreVisualsLoading=true;
- var sc=document.createElement('script');sc.src='visuals.js';sc.onload=function(){genreVisualsLoading=false};
- sc.onerror=function(){genreVisualsLoading=false};document.head.appendChild(sc)}
+ /* On localhost the old helper only serves / and /api/* — a relative
+    visuals.js 404s there, so load the live copy; retry absolute on error. */
+ var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-2']
+  :['visuals.js?v=real-visuals-2','https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-2'];
+ (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
+  var sc=document.createElement('script');sc.src=urls[i];
+  sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
+  sc.onerror=function(){tryNext(i+1)};document.head.appendChild(sc)})(0)}
 function genreImg(style){ensureGenreVisuals();
  if(!window.HUB_GENRE_VISUALS||!window.HUB_GENRE_VISUALS[style])return null;
  if(!genreImgs[style]){var im=new Image();im.src=window.HUB_GENRE_VISUALS[style];genreImgs[style]=im}
@@ -3009,13 +3018,14 @@ function loop(){raf=requestAnimationFrame(loop);
   if(mx<10){data=null;level=.45+.35*Math.abs(Math.sin(performance.now()/380))}}
  else if(playing)level=.35+.3*Math.abs(Math.sin(performance.now()/420));
  if(autoRotate&&(playing||demoNodes)&&Date.now()-lastRotate>=15000){lastRotate=Date.now();
-  applyStageStyle(STAGE_STYLES[(STAGE_STYLES.indexOf(stageStyle)+1)%STAGE_STYLES.length],false)}
+  var rot=GENRE_STYLES.concat(ownVisual.kind?['custom']:[]);
+  applyStageStyle(rot[(rot.indexOf(stageStyle)+1)%rot.length],false)}
  if((playing||demoNodes)&&genreAuto&&!genreManual&&level>0)autoDetectGenre(level);
  document.documentElement.style.setProperty('--np-level',level.toFixed(3));
  drawEq($('npEq'),data,level);drawEq($('bdEq'),data,level)}
 function setPlaying(on){playing=on;stage.classList.toggle('np-playing',on);document.body.classList.toggle('np-playing',on);
  if(on){stage.classList.add('np-on');if(effectsOn){try{stage.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){stage.scrollIntoView()}}}syncTitle()}
-audio.addEventListener('play',function(){hookMedia();genreDetectedFor='';autoDetectGenre(0);setPlaying(true);msg(effectsOn?'▶ Stage is live — equalizer dancing with your song.':'▶ Playing — Effects are OFF, so your preview and Backdrop stay clean.')});
+audio.addEventListener('play',function(){hookMedia();ensureGenreVisuals();genreDetectedFor='';autoDetectGenre(0);setPlaying(true);msg(effectsOn?'▶ Stage is live — equalizer dancing with your song.':'▶ Playing — Effects are OFF, so your preview and Backdrop stay clean.')});
 audio.addEventListener('pause',function(){if(!demoNodes)setPlaying(false)});
 audio.addEventListener('ended',function(){setPlaying(false);msg('Song finished. Tap Test With A Song for another, or Done — Next Song.')});
 $('npTestBtn').onclick=function(){$('npFile').click()};

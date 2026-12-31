@@ -22,7 +22,6 @@ function forward(req, res, target) {
       'Access-Control-Allow-Origin': '*'}); up.pipe(res); });
   r.on('error', e => { res.writeHead(502, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
     res.end(JSON.stringify({error: 'Local proxy could not reach ' + target + ': ' + e.message + '. Is Ollama/LM Studio running?'})); });
-  r.setTimeout(/api\/tags|\/models$/.test(target) ? 15000 : 180000, () => r.destroy(new Error('timed out waiting for Ollama')));
   req.pipe(r);
 }
 http.createServer((req, res) => {
@@ -31,6 +30,7 @@ http.createServer((req, res) => {
   for (const [prefix, base] of ROUTES)
     if (req.url.startsWith(prefix))
       return forward(req, res, base + (prefix === '/api/' ? req.url : req.url.slice(prefix.length - 1)));
+  if (req.url.startsWith('/visuals.js')) return forward(req, res, 'https://creator-hub-test-drive.vercel.app' + req.url);
   if (req.url === '/' || req.url.startsWith('/?') || req.url.startsWith('/index.html'))
     return forward(req, res, (process.env.HUB_URL || 'https://creator-hub-test-drive.vercel.app') + '/');
   res.writeHead(404, {'Content-Type': 'application/json'}); res.end('{"error":"not found"}');

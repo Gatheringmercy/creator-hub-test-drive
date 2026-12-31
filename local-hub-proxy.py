@@ -43,7 +43,7 @@ class H(BaseHTTPRequestHandler):
         req = urllib.request.Request(target, data=data, method=self.command,
             headers={"Content-Type": self.headers.get("Content-Type", "application/json")})
         try:
-            with urllib.request.urlopen(req, timeout=15 if ('/api/tags' in target or target.endswith('/models')) else 180) as r:
+            with urllib.request.urlopen(req, timeout=300) as r:
                 self._send(r.status, r.read(), r.headers.get("Content-Type", "application/json"))
         except urllib.error.HTTPError as e:
             self._send(e.code, e.read(), e.headers.get("Content-Type", "application/json"))
@@ -54,6 +54,7 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/ollama/"):   return self._proxy(OLLAMA + p[len("/ollama"):])
         if p.startswith("/lmstudio/"): return self._proxy(LMSTUDIO + p[len("/lmstudio"):])
         if p.startswith("/api/"):      return self._proxy(API + p)
+        if p == "/visuals.js":         return self._proxy(API + p)
         if p in ("/", "/index.html") or p.startswith("/?") or p.startswith("/index.html?"):
             try:
                 with urllib.request.urlopen(HUB_URL, timeout=30) as r:
