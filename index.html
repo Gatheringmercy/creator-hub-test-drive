@@ -694,6 +694,26 @@ body:not(.show-mode) #tabs button{flex:1 1 0;min-width:0;height:32px;padding:4px
 body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-top:56px}
 @media(max-width:480px){body:not(.show-mode) #tabs button{font-size:11px}}
 </style>
+<style>
+/* Connect-simple + click fix: nothing invisible may block buttons/dropdown */
+body::before{pointer-events:none!important}
+#alert{pointer-events:none!important}
+#guideModal,#thanksMenu,#bdPicker{display:none}
+#guideModal.open{display:block!important;z-index:95!important}
+#thanksMenu.open{display:flex!important;z-index:96!important}
+#bdPicker.open{display:block!important;z-index:97!important}
+#whisperPanel{z-index:94!important}
+body.show-mode #drawerScrim{display:none!important;pointer-events:none!important}
+body:not(.show-mode):not(.backdrop-mode) #drawerScrim{display:block;z-index:63!important}
+body:not(.show-mode) main{z-index:65!important;pointer-events:auto!important}
+body:not(.show-mode) #tabs{z-index:66!important;pointer-events:auto!important}
+header,#modeBar{position:relative;z-index:1!important}
+button,select,input,textarea,summary,a{pointer-events:auto!important}
+#aiChoice{min-height:44px!important;font-size:14px!important;cursor:pointer}
+.ai-status{display:block;min-height:20px;margin:6px 0 8px;font-size:13px;line-height:1.35}
+#checkLocal{width:100%;min-height:44px!important;font-size:14px!important;margin:6px 0}
+.connect-hint{font-size:12.5px;color:#CBD5E1;margin:2px 0 6px}
+</style>
 </head>
 
 <body data-skin="midnight">
@@ -737,25 +757,25 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <small id="audienceHint"></small>
 <p><small>Choose once here in Settings. The front screen stays clean for your show.</small></p></div>
 
-<div class="card" data-tabs="settings"><h2>Connect Your AIs</h2>
+<div class="card" data-tabs="settings" id="connectCard"><h2>Connect Your AIs</h2>
 <p><b>Cloud AI is the easy default</b> — it works on any laptop or phone, nothing to install. Paste your key once; it stays saved on this device.</p>
-<div class="step">Step 1: Choose an AI</div>
+<div class="step">Step 1: Tap to choose another AI</div><div class="connect-hint">Tap the box below and pick from the list — Gemini, DeepSeek, Local AI, and more.</div>
 <select id="aiChoice"><option value="gemini" selected>Gemini (Cloud — easiest)</option><option value="deepseek">DeepSeek (Cloud)</option><option value="openrouter">OpenRouter (Cloud)</option><option value="groq">Groq (Cloud)</option><option value="mistral">Mistral (Cloud)</option><option value="xai">xAI / Grok (Cloud)</option><option value="generic">Any Other AI (compatible)</option><option value="local">Local Ollama (on this computer)</option><option value="lmstudio">LM Studio (on this computer)</option></select>
-<div class="step">Step 2: Paste your key</div>
+<div class="step">Step 2: Paste your key (Local AI needs no key)</div>
 <div data-ai-panel="gemini">
 <label><span class="dot" id="dotGemini"></span>Gemini — Your AI Key (paste here)</label>
 <input id="key" type="password" placeholder="Your AI Key (paste here)" autocomplete="off">
-<small id="statusGemini"></small>
+<small class="ai-status" id="statusGemini" aria-live="polite"></small>
 <div class="row"><button class="primary" id="saveKey">Connect Gemini</button><button data-test="gemini">Test</button><button id="clearKey">Disconnect</button></div></div>
 <div data-ai-panel="deepseek" style="display:none">
 <label><span class="dot" id="dotDeepseek"></span>DeepSeek — Your AI Key (paste here)</label>
 <input id="dsKey" type="password" placeholder="Your AI Key (paste here)" autocomplete="off">
-<small id="statusDeepseek"></small>
+<small class="ai-status" id="statusDeepseek" aria-live="polite"></small>
 <div class="row"><button class="primary" id="saveDs">Connect DeepSeek</button><button data-test="deepseek">Test</button><button id="clearDs">Disconnect</button></div></div>
 <div data-ai-panel="generic" style="display:none">
 <label><span class="dot" id="dotGeneric"></span><span id="genName">OpenRouter</span> — Your AI Key (paste here)</label>
 <input id="genKey" type="password" placeholder="Your AI Key (paste here)" autocomplete="off">
-<small id="statusGeneric"></small>
+<small class="ai-status" id="statusGeneric" aria-live="polite"></small>
 <div class="row"><button class="primary" id="saveGen">Connect</button><button data-test="generic">Test</button><button id="clearGen">Disconnect</button></div>
 <details class="adv"><summary>Advanced</summary>
 <label>AI Provider Link</label><input id="genBase" placeholder="AI Provider Link">
@@ -763,15 +783,15 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <div data-ai-panel="local" style="display:none">
 <label><span class="dot" id="dotLocal"></span>Local AI Helper (1-click)</label>
 <p><small>Local AI runs on this computer only. Download the helper, open it, then tap Test.</small></p>
-<div class="row"><a href="local-hub-proxy.ps1" download><button type="button" class="primary">Download 1-Click Helper</button></a><button type="button" id="useLocalProxy">Turn On Helper</button><button type="button" id="checkLocal">Test</button></div>
+<p class="connect-hint" id="localAutoNote">No key needed. Keep Ollama and the helper running on this computer.</p><button type="button" class="primary" id="checkLocal">Test Local AI</button><div class="row"><a href="local-hub-proxy.ps1" download><button type="button">Download 1-Click Helper</button></a><button type="button" id="useLocalProxy">Use Helper Link</button></div>
 <div id="localHttpsNotice" style="display:none"><small><b>Local AI Offline</b> until the helper is running on this computer.</small></div>
-<small id="statusLocal"></small>
+<small class="ai-status" id="statusLocal" aria-live="polite"></small>
 <div class="row"><button class="primary" id="saveLocal">Connect Local AI</button><button id="clearLocal">Disconnect</button></div>
 <details class="adv"><summary>Advanced</summary>
 <label>AI Provider Link</label><input id="localUrl" placeholder="AI Provider Link">
 <label>Model name</label><input id="localModel" placeholder="Model name">
 <small>Other helpers: <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>Step-by-step</a><br>Windows once: <code>setx OLLAMA_ORIGINS "*"</code> then restart Ollama.</small></details></div>
-<div class="step">Step 3: Click Test — look for green ● Connected</div>
+<div class="step">Step 3: Tap Connect, then Test — look for green ● Connected</div>
 <small>Your key stays only in this browser on this device, even after you close the Hub. It is removed only if you click Disconnect. One buyer, one hub.</small></div>
 
 <div class="card" data-tabs="settings"><h2>Host Settings</h2>
@@ -1026,7 +1046,7 @@ body:not(.show-mode) main{width:min(640px,100vw);box-sizing:border-box;padding-t
 <details><summary>4) GROQ — Cloud AI (fast)</summary><ol><li>Step 1: In the Hub choose <b>Groq</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
 <details><summary>5) MISTRAL — Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>Mistral</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">console.mistral.ai/api-keys</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
 <details><summary>6) xAI / GROK — Cloud AI</summary><ol><li>Step 1: In the Hub choose <b>xAI / Grok</b> — the Hub fills in the rest.</li><li>Step 2: Get your key at <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a>, paste it under Your AI Key, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol></details>
-<details><summary>7) LOCAL OLLAMA — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>Local Ollama</b>.</li><li>Step 2: Install Ollama from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>, download a model inside it, then in the Hub click <b>Download 1-Click Helper</b> and open it. No key to paste.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><details class="adv"><summary>Advanced</summary><ol><li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li><li>Windows once: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama, and keep it running.</li><li>Helper: <a href="local-hub-proxy.ps1" download>Windows</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>Step-by-step</a>. If the live Hub still shows Local Offline, open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> — same Hub, running locally. AI Provider Link <code>http://localhost:8787/ollama</code>, model <code>llama3.2</code>.</li></ol><p>Works only on the same computer running Ollama. Keys saved on the live Hub do not carry over — paste each key once there too.</p></details></details>
+<details><summary>7) LOCAL OLLAMA — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>Local Ollama</b>.</li><li>Step 2: Install Ollama from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>, download a model inside it, then in the Hub click <b>Download 1-Click Helper</b> and open it. No key to paste.</li><li>Step 3: Tap the big <b>Test Local AI</b> button — look for green ● Connected. On <code>http://localhost:8787</code> Local AI is picked and filled in for you automatically.</li></ol><details class="adv"><summary>Advanced</summary><ol><li>Run: <code>ollama pull llama3.2</code><button class="copy" data-copy="ollama pull llama3.2">Copy</button> (or qwen2.5)</li><li>Windows once: <code>setx OLLAMA_ORIGINS "*"</code><button class="copy" data-copy='setx OLLAMA_ORIGINS "*"'>Copy</button> then restart Ollama, and keep it running.</li><li>Helper: <a href="local-hub-proxy.ps1" download>Windows</a> · <a href="local-hub-proxy.py" download>Python</a> · <a href="local-hub-proxy.js" download>Node</a> · <a href="LOCAL-OLLAMA.md" download>Step-by-step</a>. If the live Hub still shows Local Offline, open <code>http://localhost:8787</code><button class="copy" data-copy="http://localhost:8787">Copy</button> — same Hub, running locally. AI Provider Link <code>http://localhost:8787/ollama</code>, model <code>llama3.2</code>.</li></ol><p>Works only on the same computer running Ollama. Keys saved on the live Hub do not carry over — paste each key once there too.</p></details></details>
 <details><summary>8) LM STUDIO — AI on this computer (no key)</summary><ol><li>Step 1: In the Hub choose <b>LM Studio</b>.</li><li>Step 2: Install LM Studio from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a>, download a model inside it, open Local Server and click Start Server. No key to paste — under Advanced, type the model name LM Studio shows, click Connect once.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><details class="adv"><summary>Advanced</summary><p>AI Provider Link <code>http://localhost:1234/v1</code><button class="copy" data-copy="http://localhost:1234/v1">Copy</button> + the model name shown in LM Studio. Works only on the same computer. If the live Hub shows Offline, open the Hub locally with the 1-Click Helper.</p></details></details>
 <details><summary>9) ANY OTHER COMPATIBLE AI</summary><ol><li>Step 1: In the Hub choose <b>Any Other AI</b>.</li><li>Step 2: Paste your key under Your AI Key, then under the small Advanced link paste the AI Provider Link and model name your provider gave you, click Connect — <b>once only</b>, saved on this device.</li><li>Step 3: Click <b>Test</b> — look for green ● Connected.</li></ol><p>Works with any OpenAI-compatible provider. Buyers may connect their own OpenAI model if they choose; the Hub never requires or pushes OpenAI.</p></details>
 <details open><summary>10) TIKTOK RULES — KEEP YOUR LIVE SAFE</summary><ul>
@@ -1194,25 +1214,33 @@ function effectiveLocalBase(base){ // https Hub: auto-try the local proxy; brows
  if(location.protocol==='https:'&&/^http:\/\/(localhost|127\.0\.0\.1):11434/i.test(base))return 'http://localhost:8787/ollama';
  return base}
 function dots(){dockStatus()}
-function saveDock(fields,label){
+function aiFeedback(id,ok,msg){const el=$(id);if(el)el.innerHTML='<span class="'+(ok?'connected':'offlineTxt')+'">'+(ok?'● ':'● Offline — ')+msg+'</span>'}
+function saveDock(fields,label,statusId,needMsg){
  let changed=false;
  fields.forEach(([id,k])=>{const v=$(id).value.trim();if(v){localStorage.setItem(k,v);changed=true}if($(id).type==='password')$(id).value=''});
  dockStatus();
+ if(statusId){if(changed)aiFeedback(statusId,true,'✓ '+label+' saved on this device. Now tap Test.');
+  else if(fields.some(([id,k])=>localStorage.getItem(k)))aiFeedback(statusId,true,'✓ '+label+' already saved on this device. Tap Test to check it.');
+  else{aiFeedback(statusId,false,needMsg||'paste your key first, then tap Connect.');const f=$(fields[0][0]);if(f)f.focus()}}
+ return changed;
 }
-function disconnect(keys,label){keys.forEach(k=>localStorage.removeItem(k));dockStatus()}
-$('saveKey').onclick=()=>saveDock([['key','hub.geminiKey']],'Gemini key');
-$('clearKey').onclick=()=>disconnect(['hub.geminiKey'],'Gemini');
-$('saveDs').onclick=()=>saveDock([['dsKey','hub.deepseekKey']],'DeepSeek key');
-$('clearDs').onclick=()=>disconnect(['hub.deepseekKey'],'DeepSeek');
-$('saveLocal').onclick=()=>saveDock([['localUrl','hub.localUrl'],['localModel','hub.localModel']],'Local Dock');
-$('clearLocal').onclick=()=>{$('localUrl').value='';$('localModel').value='';disconnect(['hub.localUrl','hub.localModel'],'Local Dock')};
-$('saveGen').onclick=()=>saveDock([['genBase','hub.genBase'],['genKey','hub.genKey'],['genModel','hub.genModel']],'Generic Dock');
-$('clearGen').onclick=()=>{$('genBase').value='';$('genModel').value='';disconnect(['hub.genBase','hub.genKey','hub.genModel'],'Generic Dock')};
+function disconnect(keys,label,statusId){keys.forEach(k=>localStorage.removeItem(k));dockStatus();if(statusId)aiFeedback(statusId,false,label+' disconnected. Paste a key and tap Connect to reconnect.')}
+$('saveKey').onclick=()=>saveDock([['key','hub.geminiKey']],'Gemini key','statusGemini','paste your Gemini key in the box above first, then tap Connect Gemini.');
+$('clearKey').onclick=()=>disconnect(['hub.geminiKey'],'Gemini','statusGemini');
+$('saveDs').onclick=()=>saveDock([['dsKey','hub.deepseekKey']],'DeepSeek key','statusDeepseek','paste your DeepSeek key in the box above first, then tap Connect DeepSeek.');
+$('clearDs').onclick=()=>disconnect(['hub.deepseekKey'],'DeepSeek','statusDeepseek');
+$('saveLocal').onclick=()=>{if(!$('localUrl').value.trim())$('localUrl').value='http://localhost:8787/ollama';if(!$('localModel').value.trim())$('localModel').value='llama3.2';saveDock([['localUrl','hub.localUrl'],['localModel','hub.localModel']],'Local AI','statusLocal');checkLocal()};
+$('clearLocal').onclick=()=>{$('localUrl').value='';$('localModel').value='';disconnect(['hub.localUrl','hub.localModel'],'Local AI','statusLocal')};
+$('saveGen').onclick=()=>saveDock([['genBase','hub.genBase'],['genKey','hub.genKey'],['genModel','hub.genModel']],'AI key','statusGeneric','paste your key in the box above first, then tap Connect.');
+$('clearGen').onclick=()=>{$('genBase').value='';$('genModel').value='';disconnect(['hub.genBase','hub.genKey','hub.genModel'],'This AI','statusGeneric')};
 // Auto-save on paste/change too, so one paste is enough even without finding Save.
 [['key','saveKey'],['dsKey','saveDs'],['genKey','saveGen']].forEach(([id,btn])=>$(id).addEventListener('change',()=>{if($(id).value.trim())$(btn).click()}));
 // Auto-load saved non-secret dock fields on every open/reload.
-$('localUrl').value=localStorage.getItem('hub.localUrl')||'http://localhost:11434';
+const ON_LOCAL_HUB=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+$('localUrl').value=localStorage.getItem('hub.localUrl')||(ON_LOCAL_HUB?'http://localhost:8787/ollama':'http://localhost:11434');
 $('localModel').value=localStorage.getItem('hub.localModel')||'llama3.2';
+if(ON_LOCAL_HUB){localStorage.setItem('hub.localUrl',$('localUrl').value);localStorage.setItem('hub.localModel',$('localModel').value);
+ const n=$('localAutoNote');if(n)n.innerHTML='<b>You are on the local Hub.</b> Local AI is already filled in for you — just tap the big <b>Test Local AI</b> button. No key needed.'}
 $('genBase').value=localStorage.getItem('hub.genBase')||'';$('genModel').value=localStorage.getItem('hub.genModel')||'';
 $('localUrl').addEventListener('input',paintLocalNotice);
 dockStatus();
@@ -1221,11 +1249,14 @@ function paintAiChoice(){const v=$('aiChoice').value;const panel=(AI_PRESETS[v])
  document.querySelectorAll('[data-ai-panel]').forEach(el=>el.style.display=el.dataset.aiPanel===panel?'':'none');
  if(AI_PRESETS[v]){const [name,base,model]=AI_PRESETS[v];$('genName').textContent=name;
   if(localStorage.getItem('hub.genProvider')!==v){$('genBase').value=base;$('genModel').value=model;localStorage.setItem('hub.genProvider',v)}}}
-$('aiChoice').onchange=paintAiChoice;paintAiChoice();
+$('aiChoice').onchange=paintAiChoice;if(ON_LOCAL_HUB)$('aiChoice').value='local';paintAiChoice();
 const TEST_SAVE={gemini:'saveKey',deepseek:'saveDs',generic:'saveGen',local:'saveLocal'};
 const TEST_STATUS={gemini:'statusGemini',deepseek:'statusDeepseek',generic:'statusGeneric',local:'statusLocal'};
 document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const w=b.dataset.test;$(TEST_SAVE[w]).click();
- const st=$(TEST_STATUS[w]);st.textContent='Testing…';
+ const st=$(TEST_STATUS[w]);
+ const KEY_FOR={gemini:'hub.geminiKey',deepseek:'hub.deepseekKey',generic:'hub.genKey'};
+ if(KEY_FOR[w]&&!localStorage.getItem(KEY_FOR[w])){aiFeedback(TEST_STATUS[w],false,'paste your key in the box above first, then tap Connect, then Test.');return}
+ st.textContent='Testing…';
  try{await callAI(w,'Reply with the single word: Connected');crewOnline[w]=true;
   st.innerHTML='<span class="connected">● Connected</span>';}
  catch(e){crewOnline[w]=false;logAI(NAMES[w],e.message);
@@ -1234,11 +1265,21 @@ document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const w=
 const up=$('useLocalProxy');if(up)up.onclick=()=>{$('localUrl').value='http://localhost:8787/ollama';localStorage.setItem('hub.localUrl','http://localhost:8787/ollama');dockStatus();checkLocal()};
 const cl=$('checkLocal');if(cl)cl.onclick=()=>checkLocal();
 const cal=$('clearAiLog');if(cal)cal.onclick=()=>{aiLogs=[];LS.set('hub.aiLog',aiLogs);paintAiLog()};
-async function checkLocal(){const saved=(localStorage.getItem('hub.localUrl')||'http://localhost:11434').trim().replace(/\/$/,'');const base=effectiveLocalBase(saved);
+async function checkLocal(){const saved=(($('localUrl').value||'').trim()||localStorage.getItem('hub.localUrl')||'http://localhost:8787/ollama').replace(/\/$/,'');const base=effectiveLocalBase(saved);
+ const model=(($('localModel').value||'').trim()||localStorage.getItem('hub.localModel')||'llama3.2');
+ localStorage.setItem('hub.localUrl',saved);localStorage.setItem('hub.localModel',model);
+ $('statusLocal').textContent='Testing Local AI…';
  try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
   const r=await fetch(base+(base.endsWith('/v1')?'/models':'/api/tags'),{signal:ctl.signal});clearTimeout(t);
   if(!r.ok)throw new Error('HTTP '+r.status);
-  crewOnline.local=true;$('statusLocal').innerHTML='<span class="connected">● Connected</span>';}catch(e){crewOnline.local=false;logAI('Local Model','Local Offline check failed at '+base+': '+e.message+' Proxy/Ollama may not be running, or the browser blocked https→localhost. Open http://localhost:8787 if blocked.');$('statusLocal').innerHTML='<span class="offlineTxt">● Offline</span> — open the Local AI Helper on this computer, then tap Test again.'}
+  let names=[];try{const j=await r.json();names=(j.models||j.data||[]).map(m=>m.name||m.id||'')}catch(e){}
+  if(names.length&&!names.some(n=>n===model||n.startsWith(model+':')||model.startsWith(n.split(':')[0]))){
+   crewOnline.local=false;logAI('Local Model','Ollama answered but model '+model+' not in list: '+names.join(', '));
+   aiFeedback('statusLocal',false,'Ollama is running, but the model '+model+' is not downloaded yet. Open Ollama and download '+model+', then tap Test Local AI again.');
+  }else{crewOnline.local=true;$('dotLocal').className='dot green';
+   aiFeedback('statusLocal',true,'Connected — Local AI ('+model+') is answering on this computer.')}
+ }catch(e){crewOnline.local=false;logAI('Local Model','Local Offline check failed at '+base+': '+e.message);
+  aiFeedback('statusLocal',false,'Local AI is not answering. Keep Ollama open and the helper window running on this computer, then tap Test Local AI again.')}
  if(window.__paintCrew)window.__paintCrew()}
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:'',stripe:'',square:'',cashApp:'',venmo:''});
@@ -1402,6 +1443,7 @@ $('showSkip').onclick=()=>$('skipSong').click();
 $('showBrb').onclick=()=>$('brbBtn').click();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('show-mode')&&!document.body.classList.contains('backdrop-mode'))setTab('show')});
 setTab('show');
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!sessionStorage.getItem('hub.localConnectShown')){sessionStorage.setItem('hub.localConnectShown','1');setTab('settings');setTimeout(()=>{const c=$('connectCard');if(c)c.scrollIntoView({block:'start'})},60)}
 // person action buttons: Whisper / Send Thanks / Mute / Block / Report-Ban
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
