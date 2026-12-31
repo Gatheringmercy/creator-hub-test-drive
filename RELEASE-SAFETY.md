@@ -11,9 +11,10 @@ cached pages.
 
 - **Vercel:** wired as `buildCommand` in `vercel.json`. If any check fails,
   the build fails and that version does not deploy.
-- **GitHub Actions:** `.github/workflows/release-check.yml` runs it on every
-  push to `master` and every pull request.
 - **By hand:** `npm test` before pushing.
+- A GitHub Actions workflow file is prepared locally, but the GitHub
+  integration was refused permission to create workflow files (403), so it
+  is not in the repo yet. The Vercel build gate above is the active blocker.
 
 It checks: every inline script parses; required buttons/inputs exist once;
 Send/Enter, Close, Esc, and scrim paths exist with visible feedback; the
