@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="classic-fx-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="big-fire-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -961,6 +961,8 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok.</small></div>
 <small id="feedMsg"></small>
+<button id="bigFireBtn" aria-label="Fire effect — tap for flames">🔥 FIRE — TAP FOR FLAMES 🔥</button>
+<small id="bigFireHint">Song is FIRE? Tap the big FIRE button — flames fill your preview and the Backdrop screen.</small>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
 <button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button>
@@ -1301,7 +1303,7 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
 <details open><summary>22) SONG REACTIONS — FIRE, CROWN, ROSES &amp; MORE</summary><ul>
-<li>Under Live Feed Preview, tap a reaction while a song plays: <b>🔥 Fire</b> (flames for a FIRE song), 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, or 🌊 Smooth.</li>
+<li>Right under Live Feed Preview is the big <b>🔥 FIRE — TAP FOR FLAMES 🔥</b> button. Tap it and flames fill the screen. More reactions are in the row below it: tap a reaction while a song plays: <b>🔥 Fire</b> (flames for a FIRE song), 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, or 🌊 Smooth.</li>
 <li>The effect fills your preview <b>and</b> the Backdrop screen (?backdrop=1) your audience sees — open the Backdrop in TikTok Live Studio / OBS like always.</li>
 <li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers.</li>
 <li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li><li>Classic Effects row: 👑 Crown Burst, 🔴 Skipped the Line streak, 🌹 Rose Petals, 🏆 Crowned Stamp, ⭐ Top 5 Flash, ⏭ Skip Stamp, ⚖️ Jury Meter, 🔦 Spotlight — tap to test; they also fire on their own (Jury 9+ stamp/burst, gift-skip streak, Remove skip stamp, points Top 5 flash). Sound pads pulse when tapped, the AI Connected dot pulses, and Low FX calms everything.</li>
@@ -2562,7 +2564,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='classic-fx-1';function $(id){return document.getElementById(id)}
+var BUILD='big-fire-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2809,5 +2811,14 @@ document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('[data-pad],#testSfx,#djTest');
  if(b){b.classList.remove('sfx-pulse');void b.offsetWidth;b.classList.add('sfx-pulse')}});
 })();
+</script>
+<style>
+#bigFireBtn{display:block;width:100%;min-height:64px;margin:10px 0 4px;font-size:clamp(22px,3.4vw,32px);font-weight:900;letter-spacing:.05em;color:#fff;background:linear-gradient(180deg,#ea580c,#991b1b);border:2px solid #fb923c;border-radius:14px;box-shadow:0 0 26px rgba(249,115,22,.55);cursor:pointer}
+#bigFireBtn:active{transform:scale(.98)}
+#bigFireHint{display:block;text-align:center;margin:2px 0 8px}
+</style>
+<script>
+(function(){var b=document.getElementById('bigFireBtn');
+if(b)b.addEventListener('click',function(){if(window.oglFx)oglFx('fire')});})();
 </script>
 </body></html>

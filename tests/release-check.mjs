@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="classic-fx-1">', 'build version marker');
+has('<meta name="hub-build" content="big-fire-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -147,6 +147,10 @@ for (const s of ['id="cfxBar"','data-cfx="crownburst"','👑 Crown Burst','data-
   'Classic Effects row']) has(s, `classic fx: ${s}`);
 check((html.match(/data-cfx=/g)||[]).length>=8,'8 classic effect test buttons');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'classic fx adds no payment link');
+
+// Big FIRE button front under preview.
+for (const s of ['id="bigFireBtn"','🔥 FIRE — TAP FOR FLAMES 🔥','id="bigFireHint"',"oglFx('fire')"]) has(s, `big fire: ${s}`);
+check(html.indexOf('id="bigFireBtn"')>html.indexOf('id="feedStage"')&&html.indexOf('id="bigFireBtn"')<html.indexOf('id="fxBar"'),'big FIRE button under preview, above reaction row');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
