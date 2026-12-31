@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="reaction-fx-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="classic-fx-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -966,6 +966,9 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button>
 <label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="fxSound" checked style="width:auto"> Sound</label>
 <small id="fxMsg" style="flex-basis:100%">Song is FIRE? Tap 🔥 Fire — flames fill the preview and the Backdrop screen your audience sees.</small></div>
+<div id="cfxBar" aria-label="Classic show effects"><b>✨ Classic Effects:</b>
+<button data-cfx="crownburst">👑 Crown Burst</button><button data-cfx="streak">🔴 Skipped the Line</button><button data-cfx="petals">🌹 Rose Petals</button><button data-cfx="stamp">🏆 Crowned Stamp</button><button data-cfx="top5">⭐ Top 5 Flash</button><button data-cfx="skipstamp">⏭ Skip Stamp</button><button data-cfx="jury">⚖️ Jury Meter</button><button data-cfx="spotlight">🔦 Spotlight</button>
+<small style="flex-basis:100%">Tap any Classic Effect to test it. They also fire on their own: Crowned stamp + burst at Jury 9+, crimson streak on a gift skip, skip stamp on Remove, Top 5 flash when points change.</small></div>
 <div id="npControls"><b>🎵 Test With A Song</b>
 <small style="display:block;margin:4px 0 7px">Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div>
@@ -1301,7 +1304,8 @@ body:not(.lowfx) .bd-lyrics.on span{animation:npScroll 18s linear infinite}
 <li>Under Live Feed Preview, tap a reaction while a song plays: <b>🔥 Fire</b> (flames for a FIRE song), 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, or 🌊 Smooth.</li>
 <li>The effect fills your preview <b>and</b> the Backdrop screen (?backdrop=1) your audience sees — open the Backdrop in TikTok Live Studio / OBS like always.</li>
 <li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers.</li>
-<li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li></ul></details>
+<li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li><li>Classic Effects row: 👑 Crown Burst, 🔴 Skipped the Line streak, 🌹 Rose Petals, 🏆 Crowned Stamp, ⭐ Top 5 Flash, ⏭ Skip Stamp, ⚖️ Jury Meter, 🔦 Spotlight — tap to test; they also fire on their own (Jury 9+ stamp/burst, gift-skip streak, Remove skip stamp, points Top 5 flash). Sound pads pulse when tapped, the AI Connected dot pulses, and Low FX calms everything.</li>
+</ul></details>
 <details open><summary>23) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
@@ -1690,7 +1694,7 @@ const isLocalBlocked=n=>localBlocked.some(x=>x.name.toLowerCase()===String(n||''
 const isTestEntry=(n,t)=>/wiring test|schema test|social test|test viewer|outlaw gospels live test/i.test(String(n||'')+' '+String(t||'')); // dev/test rows never show in normal view
 // top5 points
 let points=LS.get('hub2.points',{});
-function addPoints(name,pts,action){if(!name)return;const p=points[name]||{pts:0,last:'',t:0};p.pts+=pts;p.last=action;p.t=Date.now();points[name]=p;LS.set('hub2.points',points);renderTop()}
+function addPoints(name,pts,action){if(!name)return;const p=points[name]||{pts:0,last:'',t:0};p.pts+=pts;p.last=action;p.t=Date.now();points[name]=p;LS.set('hub2.points',points);renderTop();if(window.oglClassic)oglClassic('top5')}
 function topList(){return Object.entries(points).map(([n,p])=>({n,...p})).sort((a,b)=>b.pts-a.pts||b.t-a.t).slice(0,5)}
 function renderTop(){const t=((live.ok&&live.top5.length)?live.top5.map(x=>({n:x.name,pts:x.points,last:x.latest_action||''})):topList()).filter(x=>!isLocalBlocked(x.n)&&!isTestEntry(x.n,x.last));const html=t.length?t.map((x,i)=>'<div class="qitem">#'+(i+1)+' <b>'+esc(x.n)+'</b> — '+x.pts+' pts<br><small>'+esc(x.last)+'</small>'+personBtns(x.n,'')+'</div>').join(''):'<small>No points yet. Drops, boosts, plays and votes add points.</small>';
  $('top5').innerHTML=html;$('bdTop5').innerHTML=t.map((x,i)=>'#'+(i+1)+' '+esc(x.n)+' · '+x.pts).join('<br>')||'—'}
@@ -1749,7 +1753,7 @@ $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTi
   await pollLive();return}catch(e){if(/BLOCKED/.test(e.message)){showAlert('You have been blocked from this show.',false);return}showAlert('Live API unreachable — saved locally instead.',false)}
  songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
  if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');autoSfx('Throne','fanfare')}
- if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');playSfx('whoosh')}
+ if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');if(window.oglClassic)oglClassic('streak');playSfx('whoosh')}
  $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
 function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
 async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(token)localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:token?{'x-host-token':token}:{},body:JSON.stringify({id,status})})}
@@ -1757,7 +1761,7 @@ $('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now){remembe
  const s=sortedSongs();if(!s.length)return;if(songs.now)rememberPlayed(songs.now.name,songs.now.title);songs.now=s[0];
  songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
 $('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});rememberPlayed(live.now.artist_name,live.now.title);LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});rememberPlayed(songs.now.name,songs.now.title);addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
-$('skipSong').onclick=async()=>{if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');autoSfx('Skip','scratch');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;autoSfx('Skip','scratch')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
+$('skipSong').onclick=async()=>{if(window.oglClassic)oglClassic('skipstamp');if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');autoSfx('Skip','scratch');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;autoSfx('Skip','scratch')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
 
 // Simpler front wiring
 (function(){const rh=$('rolesHome'),r=$('roles');if(rh&&r)rh.appendChild(r);
@@ -1831,7 +1835,7 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=
  try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:$('dropName').value.trim()})});await pollLive()}
  catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
- const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');if(window.oglFx){oglFx('crown');setTimeout(function(){oglFx('fire')},900)}autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
+ const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');if(window.oglFx){oglFx('crown');setTimeout(function(){oglFx('fire')},900)}if(window.oglClassic){oglClassic('stamp');oglClassic('crownburst')}autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
 $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming…');
  try{const w=CREW_ORDER.find(x=>isDocked(x)&&!crewMuted[x]);if(!w){addMsg('Show Assistant','No AI connected yet — connect one in Settings.');return}
   addMsg('Show Assistant',await callAI(w,'Give a one-line Outlaw Jury verdict and score /10 for: '+(songs.now?songs.now.name+' — '+songs.now.title:'the current show')))}
@@ -2558,7 +2562,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='reaction-fx-1';function $(id){return document.getElementById(id)}
+var BUILD='classic-fx-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2752,6 +2756,58 @@ document.querySelectorAll('#fxBar button[data-fx]').forEach(function(b){
 window.addEventListener('storage',function(e){
  if(e.key!=='ogl.fx'||!e.newValue)return;
  try{var d=JSON.parse(e.newValue);if(d&&Date.now()-d.t<8000)window.oglFx(d.kind,true)}catch(err){}});
+})();
+</script>
+<style>
+#cfxBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+#cfxBar b{flex:none}#cfxBar button{flex:1 1 auto;min-height:34px}
+.fx-streak{position:absolute;left:-10%;right:-10%;top:42%;padding:10px 0;text-align:center;font-size:clamp(22px,5vw,44px);font-weight:900;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,transparent,#991b1b 18%,#dc2626 50%,#991b1b 82%,transparent);transform:rotate(-3deg);animation:fxStreak 2.4s ease-out forwards;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+@keyframes fxStreak{0%{transform:translateX(-60%) rotate(-3deg);opacity:0}20%{transform:translateX(0) rotate(-3deg);opacity:1}80%{opacity:1}100%{transform:translateX(40%) rotate(-3deg);opacity:0}}
+.fx-stamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-8deg);border:5px solid #f5c451;color:#f5c451;border-radius:12px;padding:8px 22px;font-size:clamp(26px,6vw,54px);font-weight:900;letter-spacing:.06em;background:rgba(0,0,0,.35);animation:fxStamp 2.8s ease-out forwards;white-space:nowrap}
+.fx-stamp.skip{border-color:#e8a0a0;color:#fecaca}
+@keyframes fxStamp{0%{transform:translate(-50%,-50%) rotate(-8deg) scale(2.2);opacity:0}22%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.fx-burst{position:absolute;left:50%;top:42%;width:26vmin;height:26vmin;margin:-13vmin;border-radius:50%;border:4px solid rgba(245,196,81,.95);box-shadow:0 0 60px rgba(245,196,81,.8),inset 0 0 60px rgba(245,196,81,.5);animation:fxBurst 1.6s ease-out forwards}
+@keyframes fxBurst{0%{transform:scale(.25);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.top5-flash{animation:top5Flash 1.4s ease-out}
+@keyframes top5Flash{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 3px #f5c451,0 0 34px rgba(245,196,81,.85)}}
+#aiBadge.on .bdot{animation:aiPulse 1.8s ease-in-out infinite}
+@keyframes aiPulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,109,.55)}50%{box-shadow:0 0 0 7px rgba(76,175,109,0)}}
+.sfx-pulse{animation:sfxPulse .7s ease-out}
+@keyframes sfxPulse{0%{transform:scale(1)}35%{transform:scale(1.09);box-shadow:0 0 22px rgba(245,196,81,.8)}100%{transform:scale(1)}}
+#juryMeter{transition:width .8s ease}
+body.lowfx .fx-streak,body.lowfx .fx-stamp,body.lowfx .fx-burst{animation-duration:1.2s}
+body.lowfx #aiBadge.on .bdot{animation:none}
+</style>
+<script>
+(function(){
+function layers(){return[document.getElementById('feedFx'),document.getElementById('bdFx')].filter(Boolean)}
+function add(layer,cls,text,ms){var el=document.createElement('div');el.className=cls;if(text)el.textContent=text;layer.appendChild(el);setTimeout(function(){el.remove()},ms||2800)}
+window.oglClassic=function(kind){
+ var snd=document.getElementById('fxSound'),sound=!snd||snd.checked;
+ if(kind==='crownburst'){layers().forEach(function(l){add(l,'fx-burst','',1700)});if(window.oglFx)oglFx('crown')}
+ else if(kind==='streak'){layers().forEach(function(l){add(l,'fx-streak','⚡ SKIPPED THE LINE ⚡',2500)});if(sound&&typeof playSfx==='function')try{playSfx('whoosh')}catch(e){}}
+ else if(kind==='petals'){if(window.oglFx)oglFx('roses')}
+ else if(kind==='stamp'){layers().forEach(function(l){add(l,'fx-stamp','👑 CROWNED 10/10',2900)});if(sound&&typeof playSfx==='function')try{playSfx('fanfare')}catch(e){}}
+ else if(kind==='skipstamp'){layers().forEach(function(l){add(l,'fx-stamp skip','⏭ SKIPPED',2200)})}
+ else if(kind==='top5'){['top5','bdTop5'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var box=el.closest('.card,.bd-box')||el;box.classList.remove('top5-flash');void box.offsetWidth;box.classList.add('top5-flash')});
+  layers().forEach(function(l){add(l,'fx-label','⭐ TOP 5 ⭐',2200)})}
+ else if(kind==='jury'){var jm=document.getElementById('juryMeter');if(jm){var old=jm.style.width;jm.style.width='100%';setTimeout(function(){jm.style.width=old||'0%'},1100)}
+  var f=document.getElementById('npJuryFill');if(f){f.style.width='100%';setTimeout(function(){f.style.width=''},1200)}
+  layers().forEach(function(l){add(l,'fx-label','⚖️ THE OUTLAW JURY',2200)})}
+ else if(kind==='spotlight'){var st=document.getElementById('npStage');if(st){st.classList.add('np-on','np-playing');setTimeout(function(){st.classList.remove('np-playing')},3200)}
+  layers().forEach(function(l){add(l,'fx-label','🔦 SPOTLIGHT',2200)})}
+ var m=document.getElementById('fxMsg');if(m)m.textContent='✨ Classic Effect: '+kind+' — showing on your preview and the Backdrop screen.';
+ try{localStorage.setItem('ogl.cfx',JSON.stringify({kind:kind,t:Date.now()}))}catch(e){}
+};
+document.querySelectorAll('#cfxBar button[data-cfx]').forEach(function(b){
+ b.addEventListener('click',function(){window.oglClassic(b.getAttribute('data-cfx'))})});
+window.addEventListener('storage',function(e){
+ if(e.key!=='ogl.cfx'||!e.newValue)return;
+ try{var d=JSON.parse(e.newValue);if(d&&Date.now()-d.t<8000&&document.body.classList.contains('backdrop-mode'))window.oglClassic(d.kind)}catch(err){}});
+// sound pad pulse
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-pad],#testSfx,#djTest');
+ if(b){b.classList.remove('sfx-pulse');void b.offsetWidth;b.classList.add('sfx-pulse')}});
 })();
 </script>
 </body></html>

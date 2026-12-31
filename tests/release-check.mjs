@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="reaction-fx-1">', 'build version marker');
+has('<meta name="hub-build" content="classic-fx-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -137,6 +137,16 @@ for (const s of ['id="fxBar"','data-fx="fire"','🔥 Fire','data-fx="crown"','�
   "oglFx('crown')","oglFx('fire')"]) has(s, `reaction fx: ${s}`);
 check((html.match(/data-fx=/g)||[]).length>=8,'8 reaction buttons on front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'reaction fx adds no payment link');
+
+// Classic Effects restored: burst, streak, petals, stamp, Top5 flash, skip stamp, Jury, spotlight, pulses, Low FX.
+for (const s of ['id="cfxBar"','data-cfx="crownburst"','👑 Crown Burst','data-cfx="streak"','SKIPPED THE LINE',
+  'data-cfx="petals"','🌹 Rose Petals','data-cfx="stamp"','CROWNED 10/10','data-cfx="top5"','⭐ Top 5 Flash',
+  'data-cfx="skipstamp"','⏭ SKIPPED','data-cfx="jury"','⚖️ Jury Meter','data-cfx="spotlight"','🔦 Spotlight',
+  'fx-burst','fx-streak','fx-stamp','top5-flash','aiPulse','sfx-pulse','window.oglClassic','ogl.cfx',
+  "oglClassic('streak')","oglClassic('skipstamp')","oglClassic('top5')","oglClassic('stamp')",
+  'Classic Effects row']) has(s, `classic fx: ${s}`);
+check((html.match(/data-cfx=/g)||[]).length>=8,'8 classic effect test buttons');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'classic fx adds no payment link');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
