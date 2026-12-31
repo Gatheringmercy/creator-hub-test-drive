@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="pro-upgrades-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="host-pip-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -847,6 +847,27 @@ body.effects-off.np-playing #bdBg,body.effects-off.np-playing #feedBg{filter:non
 body.effects-off .np-lyrics span,body.effects-off .bd-lyrics span{animation:none!important;padding-left:0}
 body.effects-off .top5-flash,body.effects-off .sfx-pulse,body.effects-off #aiBadge.on .bdot,body.effects-off #alert.show .burst{animation:none!important}
 </style>
+<style>
+/* Host small screen (picture-in-picture): included for EVERY host, not Pro.
+   While a song/stage effects play, the host stays showing in a small corner
+   screen. Drag to move, drag the corner to resize, toggle show/hide. */
+.host-pip{position:absolute;z-index:8;width:27%;min-width:104px;max-width:62%;aspect-ratio:16/10;border:2px solid rgba(245,196,81,.9);border-radius:12px;overflow:hidden;background:#0B0F14;box-shadow:0 10px 28px rgba(0,0,0,.55);cursor:grab;touch-action:none;display:none}
+.host-pip:active{cursor:grabbing}
+.host-pip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);pointer-events:none}
+.host-pip .pip-label{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(0,0,0,.72);color:#FBE9BE;font-size:10px;font-weight:800;letter-spacing:.12em;text-align:center;padding:2px 4px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.host-pip .pip-resize{position:absolute;right:0;bottom:0;z-index:3;width:22px;height:22px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 52%,rgba(245,196,81,.95) 54%,rgba(245,196,81,.95) 66%,transparent 68%,transparent 76%,rgba(245,196,81,.95) 78%);border-radius:0 0 10px 0}
+#hostPip{right:10px;bottom:64px}
+#feedStage.cam-on.pip-showing #hostPip{display:block}
+#feedStage.np-on.cam-on.pip-showing #feedVideo{opacity:.16}
+#pipToggle{border:2px solid #F5C451;font-weight:800}
+#pipToggle.off{border-color:#64748B;color:#CBD5E1}
+#bdHostPip{position:fixed;right:2.5vw;bottom:3vh;width:24vw;min-width:170px;max-width:380px;z-index:9}
+body.backdrop-mode.pip-showing #bdHostPip{display:block}
+#bdHostPip .pip-cam{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:10px;background:rgba(8,11,16,.82);color:#E8EDF3;font-size:13px}
+#bdHostPip.cam-on .pip-cam{display:none}
+#bdPipCamBtn{min-height:44px;font-size:15px;font-weight:800;border:2px solid #F5C451;background:linear-gradient(180deg,#3b2f14,#241c0c);color:#FBE9BE;border-radius:9px;padding:8px 14px;cursor:pointer}
+@media(max-width:640px){#hostPip{width:38%}#bdHostPip{width:44vw;min-width:140px}}
+</style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
@@ -1030,10 +1051,12 @@ body.effects-off .top5-flash,body.effects-off .sfx-pulse,body.effects-off #aiBad
 <div id="feedReview"><div class="rv-stars" id="feedRvStars"></div><div class="rv-text" id="feedRvText"></div><div class="rv-who" id="feedRvWho"></div></div>
 <div id="npStage" data-style="vinyl" aria-hidden="true"><div class="np-beam b1"></div><div class="np-beam b2"></div><div class="np-glow"></div><div class="np-title"><div class="np-kicker">★ NOW PLAYING ★</div><div class="np-song" id="npSong">Your Song</div><div class="np-artist" id="npArtist">Artist</div></div><canvas id="npEq" width="720" height="180"></canvas><div class="np-jury"><i id="npJuryFill"></i></div><div class="np-jury-label" id="npJuryLabel">THE OUTLAW JURY — NO VOTES YET</div><div class="np-lyrics" id="npLyrics"><span id="npLyricsText"></span></div></div>
 <div id="feedFx" class="fx-layer" aria-hidden="true"></div>
+<div id="hostPip" class="host-pip" aria-label="Host small screen — drag to move it, drag the gold corner to resize"><video id="hostPipVideo" autoplay muted playsinline></video><span class="pip-label">🎙️ HOST — YOU</span><span class="pip-resize" id="hostPipResize" title="Drag to resize your small screen"></span></div>
 <div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
-<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button>
-<small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok.</small></div>
+<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
+<small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok. <b>Your small Host Screen is included for every host — not a Pro extra.</b> While a song plays you stay showing in the corner: drag it to move it, drag its gold corner to resize it.</small></div>
+<small id="pipMsg"></small>
 <small id="feedMsg"></small>
 <div id="firePassRow"><button id="bigFireBtn" aria-label="Fire effect — tap for flames">🔥 FIRE — TAP FOR FLAMES 🔥</button><button id="bigNotFireBtn" aria-label="Not fire — pass, next song up">❄️ NOT FIRE / PASS ⏭</button></div>
 <small id="bigFireHint">Song is FIRE? Tap 🔥 FIRE — flames fill your preview and the Backdrop screen. Not this one? Tap ❄️ NOT FIRE / PASS — kind and clear: thank you, next song up.</small>
@@ -1393,7 +1416,14 @@ body.effects-off .top5-flash,body.effects-off .sfx-pulse,body.effects-off #aiBad
 <li><b>🎬 Creator Pro</b> is for creators: hook/caption packs in your Host Vibe, polls and Top Contributors, guest stage presets, clip titles, and show recaps.</li>
 <li>When Pro opens, each upgrade unlocks per buyer with your license key — one buyer, one hub, no resale.</li>
 </ul></details>
-<details open><summary>24) HONEST NOTES</summary><ul>
+<details><summary>24) HOST SMALL SCREEN — YOU STAY SHOWING WHILE THE SONG PLAYS</summary><ul>
+<li><b>Included for every host — not a Pro extra.</b> While a song and the stage effects play, you stay showing in a small screen in the corner of the preview, so the show never loses you.</li>
+<li>Tap <b>Turn On Camera</b> under Live Feed Preview and tap <b>Allow</b> when your browser asks. Camera only, no microphone — nothing is recorded or sent, it stays on your device.</li>
+<li><b>Drag</b> the small screen to move it anywhere in the preview. <b>Drag its gold corner</b> to make it bigger or smaller. Your spot and size are saved on this device.</li>
+<li>Tap <b>🪟 Host Screen: ON/OFF</b> beside Turn On Camera to show or hide it. Your choice carries to the Backdrop screen too.</li>
+<li>On the <b>Backdrop screen</b> your small screen sits in the corner for your audience. The first time, tap <b>📷 Turn On Host Camera</b> on that screen and tap <b>Allow</b> — each screen asks once, because browsers never share a camera between tabs. Drag and resize work there too.</li>
+<li>Effects OFF still keeps you showing — the small Host Screen is you, not an effect.</li></ul></details>
+<details open><summary>25) HONEST NOTES</summary><ul>
 <li>Bring your own accounts and keys. Never share or resell AI access.</li>
 <li>Paste each key once. Test-drive keys are stored only in your browser on your device and stay saved when you reopen the Hub. A key is removed only when you click its Disconnect button.</li>
 <li>Local models work only on the same PC running Ollama/LM Studio.</li>
@@ -1409,7 +1439,9 @@ body.effects-off .top5-flash,body.effects-off .sfx-pulse,body.effects-off #aiBad
 <div class="bdp-foot"><button id="bdOpenLive">Open Live Backdrop Screen</button><span id="bdApplied"></span></div>
 </div></div>
 <div id="bdFx" aria-hidden="true"></div>
-<div id="backdrop"><div id="bdBg"></div><div id="bdScrim"></div><div id="bdOverlay">
+<div id="backdrop">
+<div id="bdHostPip" class="host-pip" aria-label="Host small screen on the Backdrop — drag to move it, drag the gold corner to resize"><video id="bdHostPipVideo" autoplay muted playsinline></video><div class="pip-cam"><span>🎙️ Your small Host Screen</span><button id="bdPipCamBtn">📷 Turn On Host Camera</button><small>Tap Allow when asked. Camera only — nothing is recorded or sent.</small></div><span class="pip-label">🎙️ HOST</span><span class="pip-resize" id="bdHostPipResize" title="Drag to resize your small screen"></span></div>
+<div id="bdBg"></div><div id="bdScrim"></div><div id="bdOverlay">
 <h1 style="font-size:42px" id="bdShow">Midnight Outlaw Gospels</h1>
 <div class="label">Outlaw Gospels Live — Founding Host Free Test-Drive, not for sale yet. © Outlaw Gospels / Mercy.</div>
 <div id="bdBrb" style="display:none;text-align:center;padding:10px;margin:10px 0" class="bd-box"><div style="font-size:34px;font-weight:900">Be Right Back</div><div style="font-size:20px" id="bdBrbShow"></div><div>Short break — queue and Jury keep running. For a long break, use TikTok Pause LIVE.</div></div>
@@ -2651,7 +2683,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='pro-upgrades-1';function $(id){return document.getElementById(id)}
+var BUILD='host-pip-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2681,6 +2713,7 @@ async function run(){
  }catch(e){navOk=false}
  add([navOk,'Settings opens; Esc and Close return','If this is red, open the fresh ?v= link and check again.']);
  add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq')&&document.querySelectorAll('[data-stage-style]').length===6,'Now Playing stage ready','Pick a Stage Style, then tap Test With A Song under Live Feed Preview to see it move.']);
+ add([clickable('pipToggle')&&!!$('hostPip')&&!!$('hostPipVideo')&&!!$('bdHostPip'),'Host small screen ready','Tap Turn On Camera — while a song plays you stay showing in the corner. Drag it to move, gold corner resizes, 🪟 Host Screen ON/OFF shows or hides it. Included for every host, not Pro.']);
  add([clickable('npEffectsToggle')&&!!$('npEffectsMsg'),'Effects ON/OFF toggle ready','Tap ✨ Effects: ON/OFF near Stage Style — OFF is a clean preview and Backdrop with no stage animation, ON brings the show back. Low FX is separate.']);
  add([document.querySelectorAll('[data-dj-preset]').length>=10&&clickable('djTest')&&!!$('djBass')&&!!$('djLimiter'),'DJ Sound presets ready','Tap DJ / Singer / Talk / Seller under Live Feed Preview, or open Settings → Audio.']);
  add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
@@ -3041,5 +3074,103 @@ document.addEventListener('click',function(e){
 if(b)b.addEventListener('click',function(){if(window.oglFx)oglFx('fire')});
 var n=document.getElementById('bigNotFireBtn');
 if(n)n.addEventListener('click',function(){if(window.oglFx)oglFx('notfire')});})();
+</script>
+<script>
+/* Host small screen (picture-in-picture) — included for EVERY host, not Pro.
+   While a song/stage effects play the host stays showing in a corner screen
+   in the preview and on the Backdrop. Drag to move, gold corner resizes,
+   toggle show/hide. Spot/size/choice saved on device + synced cross-tab.
+   Camera only, no microphone, nothing recorded or sent. */
+(function(){
+function $(id){return document.getElementById(id)}
+var KEY='hub.hostPip';
+var state={on:true,x:null,y:null,w:null,bx:null,by:null,bw:null};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in state)if(saved[k]!==undefined)state[k]=saved[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var isBackdrop=document.body.classList.contains('backdrop-mode');
+function applyPos(el,x,y,w){
+ if(!el)return;
+ if(w){el.style.width=w+'%'}else{el.style.width=''}
+ if(x!==null&&x!==undefined&&y!==null&&y!==undefined){el.style.left=x+'%';el.style.top=y+'%';el.style.right='auto';el.style.bottom='auto'}
+ else{el.style.left='';el.style.top='';el.style.right='';el.style.bottom=''}}
+function apply(){
+ document.body.classList.toggle('pip-showing',!!state.on);
+ var st=$('feedStage');if(st)st.classList.toggle('pip-showing',!!state.on);
+ var b=$('pipToggle');
+ if(b){b.textContent=state.on?'🪟 Host Screen: ON':'🪟 Host Screen: OFF';b.setAttribute('aria-pressed',state.on?'true':'false');b.classList.toggle('off',!state.on)}
+ applyPos($('hostPip'),state.x,state.y,state.w);
+ applyPos($('bdHostPip'),state.bx,state.by,state.bw);
+}
+function msg(t){var m=$('pipMsg');if(m)m.textContent=t}
+var toggle=$('pipToggle');
+if(toggle)toggle.addEventListener('click',function(){
+ state.on=!state.on;save();apply();
+ msg(state.on?'🪟 Host Screen ON — while a song plays you stay showing in the corner. Drag it to move it, drag its gold corner to resize. Included for every host, not Pro.'
+             :'🪟 Host Screen OFF — your small corner screen is hidden here and on the Backdrop. Tap 🪟 Host Screen: OFF to bring yourself back.')});
+/* Share the preview camera stream into the small screen. */
+function syncPipStream(){
+ var main=$('feedVideo'),pip=$('hostPipVideo');
+ if(main&&pip&&pip.srcObject!==main.srcObject){pip.srcObject=main.srcObject||null;if(pip.srcObject)pip.play().catch(function(){})}}
+setInterval(syncPipStream,700);syncPipStream();
+/* Drag to move + corner-drag to resize (mouse and touch via pointer events). */
+function makeDraggable(el,handleId,keys,container){
+ if(!el)return;
+ var handle=$(handleId);
+ function start(e,resizing){
+  if(e.target.closest&&e.target.closest('button'))return;
+  e.preventDefault();
+  var box=container(),rect=el.getBoundingClientRect(),bre=box.getBoundingClientRect();
+  var sx=e.clientX,sy=e.clientY,sl=rect.left-bre.left,st2=rect.top-bre.top,sw=rect.width;
+  function move(ev){
+   if(resizing){
+    var nw=Math.max(84,Math.min(bre.width*.72,sw+(ev.clientX-sx)));
+    state[keys.w]=Math.round(nw/bre.width*1000)/10;
+   }else{
+    var nx=Math.max(0,Math.min(bre.width-rect.width,sl+(ev.clientX-sx)));
+    var ny=Math.max(0,Math.min(bre.height-rect.height,st2+(ev.clientY-sy)));
+    state[keys.x]=Math.round(nx/bre.width*1000)/10;
+    state[keys.y]=Math.round(ny/bre.height*1000)/10;
+   }
+   apply();
+  }
+  function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);save();
+   msg('🪟 Small Host Screen saved in its new spot — it stays there next time you open the Hub.')}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
+ }
+ el.addEventListener('pointerdown',function(e){if(handle&&e.target===handle)return;start(e,false)});
+ if(handle)handle.addEventListener('pointerdown',function(e){e.stopPropagation();start(e,true)});
+}
+makeDraggable($('hostPip'),'hostPipResize',{x:'x',y:'y',w:'w'},function(){return $('feedStage')});
+makeDraggable($('bdHostPip'),'bdHostPipResize',{x:'bx',y:'by',w:'bw'},function(){return document.documentElement});
+/* Backdrop screen: browsers never share a camera between tabs, so that
+   screen asks once with its own plain button. Camera only, no recording. */
+var bdStream=null;
+function bdCamSet(on,text){
+ var pip=$('bdHostPip');if(pip)pip.classList.toggle('cam-on',on);
+ var note=pip?pip.querySelector('.pip-cam small'):null;if(note&&text)note.textContent=text;
+ var b=$('bdPipCamBtn');if(b)b.textContent=on?'📷 Turn Off Host Camera':'📷 Turn On Host Camera';
+}
+var bdBtn=$('bdPipCamBtn');
+if(bdBtn)bdBtn.addEventListener('click',async function(){
+ if(bdStream){bdStream.getTracks().forEach(function(t){t.stop()});bdStream=null;$('bdHostPipVideo').srcObject=null;bdCamSet(false,'Camera off. Tap Turn On Host Camera when you want to show again.');return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){bdCamSet(false,'This browser cannot show a camera. Open the Backdrop in Chrome, Edge, or Safari.');return}
+ bdCamSet(false,'Asking your browser for camera permission…');
+ try{
+  bdStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});
+  $('bdHostPipVideo').srcObject=bdStream;await $('bdHostPipVideo').play().catch(function(){});
+  bdStream.getVideoTracks().forEach(function(t){t.onended=function(){bdStream=null;$('bdHostPipVideo').srcObject=null;bdCamSet(false,'Camera stopped.')}});
+  bdCamSet(true,'');
+ }catch(e){
+  bdStream=null;
+  bdCamSet(false,e&&e.name==='NotAllowedError'?'Camera permission was not allowed. Tap Turn On Host Camera and choose Allow — or check the camera icon in the address bar.':e&&e.name==='NotFoundError'?'No camera found on this device.':'Camera could not start. Close other apps using the camera, then try again.');
+ }
+});
+window.addEventListener('beforeunload',function(){if(bdStream)bdStream.getTracks().forEach(function(t){t.stop()})});
+window.addEventListener('storage',function(e){
+ if(e.key!==KEY||!e.newValue)return;
+ try{var s=JSON.parse(e.newValue);if(s){for(var k in state)if(s[k]!==undefined)state[k]=s[k];apply()}}catch(err){}
+});
+apply();
+})();
 </script>
 </body></html>

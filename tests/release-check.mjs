@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="pro-upgrades-1">', 'build version marker');
+has('<meta name="hub-build" content="host-pip-1">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')<html.indexOf('id="djFront"')&&html.indexOf(
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('pro-upgrades-1','pro-upgrades build marker');
+has('host-pip-1','host-pip build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HONEST NOTES','pro-upgrades-1'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','25) HONEST NOTES','host-pip-1'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -228,3 +228,27 @@ check(!/square\.link|buy\.stripe\.com/i.test(html), 'pro upgrades add no payment
 check(html.indexOf('id="proUpgrades"')<html.indexOf('id="cardFeedPreview"'),'Pro Upgrades in Settings section, not on front');
 if (failures.length) { console.error(`\nRELEASE BLOCKED (pro upgrades): ${failures.length}`); process.exit(1); }
 console.log('PRO UPGRADES CHECKS PASSED.');
+
+// Host small screen (picture-in-picture): included for EVERY host, not Pro.
+// Host stays showing in a corner screen in the feed preview AND on the
+// Backdrop while a song/stage effects play; drag to move, gold corner
+// resizes, toggle show/hide, saved + cross-tab, camera-only plain words.
+for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pipToggle"',
+  '🪟 Host Screen: ON','🪟 Host Screen: OFF','id="pipMsg"','id="bdHostPip"','id="bdHostPipVideo"',
+  'id="bdHostPipResize"','id="bdPipCamBtn"','📷 Turn On Host Camera','hub.hostPip',
+  'included for every host — not a Pro extra','Included for every host — not a Pro extra',
+  'while a song plays you stay showing in the corner','drag its gold corner to resize',
+  '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
+  '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
+  'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
+  'browsers never share a camera between tabs','host-pip-1'])
+  has(s, `host small screen: ${s}`);
+check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
+check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
+check((html.match(/id="bdHostPip"/g)||[]).length===1,'exactly one Backdrop host small screen');
+check(html.indexOf('id="hostPip"')>html.indexOf('id="feedStage"')&&html.indexOf('id="hostPip"')<html.indexOf('id="firePassRow"'),'host small screen inside feed preview stage');
+check(html.indexOf('id="pipToggle"')>html.indexOf('id="feedCamBtn"')&&html.indexOf('id="pipToggle"')<html.indexOf('id="firePassRow"'),'Host Screen toggle beside Turn On Camera, front, never buried');
+check(html.indexOf('id="bdHostPip"')>html.indexOf('<div id="backdrop">'),'host small screen on Backdrop screen for the audience');
+check(!/square\.link|buy\.stripe\.com/i.test(html), 'host small screen adds no payment link');
+if (failures.length) { console.error(`\nRELEASE BLOCKED (host small screen): ${failures.length}`); process.exit(1); }
+console.log('HOST SMALL SCREEN CHECKS PASSED.');
