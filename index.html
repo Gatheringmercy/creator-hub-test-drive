@@ -1409,7 +1409,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li>No song handy? Tap <b>▶ Play Demo Beat</b> to see the stage move. Tap <b>⏹ Stop</b> to end the test.</li>
 <li>Songs already in the Hub player (Settings → Audio, or a queue song with an .mp3 link) light the stage automatically when they play. Pause and Resume work like always.</li>
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
-<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is OFF by default — one real scene stays for the whole song with only a slow, subtle pan and glow, no blinking or flashing. Tick Auto-Rotate in Settings only if you want scenes to slowly cross-fade about every 45 seconds; tap any style to lock it in. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real barn stage at sunset), <b>Gospel</b> (real church, stained-glass light), <b>R&amp;B</b> (real velvet lounge, grand piano), <b>Indie</b> (real loft, string lights), <b>DJ</b> (real nightclub booth, lasers). A subtle beat glow and equalizer move over the real scene. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and off by default; if you tick it, scenes slowly cross-fade while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
+<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is OFF by default — one real scene stays for the whole song with only a slow, subtle pan and glow, no blinking or flashing. Tick Auto-Rotate in Settings only if you want scenes to slowly cross-fade about every 45 seconds; tap any style to lock it in. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real barn stage at sunset), <b>Gospel</b> (real church, stained-glass light), <b>R&amp;B</b> (real velvet lounge, grand piano), <b>Indie</b> (real loft, string lights), <b>DJ</b> (real nightclub booth, lasers). A subtle beat glow moves over the real scene, with a thin synthesizer (equalizer bars and wave) along the bottom that moves smoothly with the song — the scene itself stays steady, no blinking. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and off by default; if you tick it, scenes slowly cross-fade while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
 <li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the steady stage scene, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers. Low FX is separate from Effects ON/OFF — Low FX calms the effects, Effects OFF turns them off completely.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
@@ -2693,7 +2693,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='real-visuals-steady-1';function $(id){return document.getElementById(id)}
+var BUILD='synth-restore-1';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2889,13 +2889,13 @@ function npVal(data,i,bars,t,low){if(low)return .22+.12*Math.sin(i/3);
  if(data)return Math.pow(data[Math.floor(i/bars*data.length*.72)]/255,1.25);
  return playing?(.28+.55*Math.abs(Math.sin(t*2.6+i*.55))*Math.abs(Math.sin(t*1.3+i*.21))):.06}
 
-var genreImgs={},genreVisualsLoading=false;
+var genreImgs={},genreVisualsLoading=false,synthSmooth={}; /* smoothed synthesizer values per canvas — smooth, never blinking */
 function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)return;genreVisualsLoading=true;
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-steady-1']
-  :['visuals.js?v=real-visuals-steady-1','https://creator-hub-test-drive.vercel.app/visuals.js?v=real-visuals-steady-1'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=synth-restore-1']
+  :['visuals.js?v=synth-restore-1','https://creator-hub-test-drive.vercel.app/visuals.js?v=synth-restore-1'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -2915,6 +2915,22 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   c.beginPath();for(var j=0;j<=72;j++){var px=j/72*W;
    var py=yBase+Math.sin(j/4.2+t*3.4+phase)*(3+level*amp)*(low?.25:1)+Math.sin(j/1.7-t*5+phase)*level*amp*.35;
    j?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();c.shadowBlur=0}
+ function synthBottom(tint){/* thin synthesizer bars + wave along the bottom over the real scene */
+  var n=42,top=H*.84,bottom=H*.985,bw=W/n,key=cv.id||'npEq';
+  if(!synthSmooth[key])synthSmooth[key]=new Array(n).fill(.08);
+  var sm=synthSmooth[key],pts=[];
+  for(var i=0;i<n;i++){var target=low?.16+.05*Math.sin(i/3):npVal(data,i,n,t*.55,low);
+   sm[i]+=(target-sm[i])*(low?1:.16); /* ease toward target: smooth motion, no flashing */
+   var bh=Math.max(3,sm[i]*(bottom-top)),x=i*bw+bw*.22,y=bottom-bh;
+   var g=c.createLinearGradient(0,bottom,0,top);
+   g.addColorStop(0,'rgba('+tint+',.28)');g.addColorStop(.65,'rgba('+tint+',.72)');g.addColorStop(1,'rgba(255,255,255,.92)');
+   c.fillStyle=g;c.shadowColor='rgba('+tint+',.8)';c.shadowBlur=low?0:6;
+   c.beginPath();if(c.roundRect)c.roundRect(x,y,bw*.56,bh,3);else c.rect(x,y,bw*.56,bh);c.fill();
+   pts.push([x+bw*.28,y])}
+  c.shadowBlur=low?0:8;c.strokeStyle='rgba(255,255,255,.88)';c.lineWidth=2.5;c.lineJoin='round';c.lineCap='round';
+  c.beginPath();pts.forEach(function(pt,j){if(!j)c.moveTo(pt[0],pt[1]-4);
+   else{var pr=pts[j-1];c.quadraticCurveTo(pr[0],pr[1]-4,(pr[0]+pt[0])/2,(pr[1]+pt[1])/2-4)}});
+  c.stroke();c.shadowBlur=0}
  if(style==='custom'){
   bars(H*.62,H*.96,['rgba(20,16,8,.55)','rgba(120,80,20,.65)','rgba(245,196,81,.9)']);
   wave(H*.58,14,'rgba(255,255,255,.85)',3,0);
@@ -3002,7 +3018,8 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   c.fillStyle=shade;c.fillRect(0,0,W,H);
   if(!low){var glowA=.05+.025*Math.sin(t*.35);var glow=c.createRadialGradient(W/2,H*.52,10,W/2,H*.52,W*.55);
    glow.addColorStop(0,'rgba('+tint+','+glowA.toFixed(3)+')');glow.addColorStop(1,'rgba('+tint+',0)');
-   c.fillStyle=glow;c.fillRect(0,0,W,H)} /* slow subtle glow only — no flashing bars/wave on real scenes */
+   c.fillStyle=glow;c.fillRect(0,0,W,H)} /* slow subtle glow; scene stays steady, no blinking */
+  synthBottom(tint); /* cool thin synthesizer bars + wave along the bottom, smoothed */
  }else{ /* concert */
   bars(H*.14,H*.96,['rgba(124,58,237,.92)','rgba(217,30,42,.92)','rgba(245,196,81,.98)']);
   wave(H*.52,20,'rgba(255,255,255,.9)',3,0);
