@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="backdrop-fix-18-radio-stable">', 'build version marker');
+has('<meta name="hub-build" content="backdrop-fix-19-radio-flagship">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexO
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('backdrop-fix-18-radio-stable','test-song-permanent build marker');
+has('backdrop-fix-19-radio-flagship','test-song-permanent build marker');
 // Photoreal radio plates, drawn props gone
 for(const s of ['assets/radio-v16/radio-bg.webp','assets/radio-v16/radio-fg.png','📻 Radio Show Studio'])has(s,'radio photo: '+s);
 check(!html.includes('radio-onair')&&!html.includes('micMetal')&&!html.includes('radio-console'),'drawn radio props absent');
@@ -226,7 +226,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','backdrop-fix-18-radio-stable'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','backdrop-fix-19-radio-flagship'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -247,7 +247,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','backdrop-fix-18-radio-stable'])
+  'browsers never share a camera between tabs','backdrop-fix-19-radio-flagship'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -265,7 +265,7 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
   'You overrode Auto-Detect','Auto-Detect picked','photorealistic, premium real-looking stages',
-  'Genre + your own song visuals ready','backdrop-fix-18-radio-stable'])
+  'Genre + your own song visuals ready','backdrop-fix-19-radio-flagship'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
 check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
@@ -279,7 +279,7 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','backdrop-fix-18-radio-stable'])
+  'plays behind the song in the preview and on the Backdrop','backdrop-fix-19-radio-flagship'])
   has(s, `own visual: ${s}`);
 check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
@@ -297,7 +297,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     check(front.includes(s),`front declutter: ${s} stays front`);
   check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
   check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
-  check(html.includes('backdrop-fix-18-radio-stable'),'test-song-permanent build marker');
+  check(html.includes('backdrop-fix-19-radio-flagship'),'test-song-permanent build marker');
   if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
   console.log('FRONT DECLUTTER CHECKS PASSED.');
 }
@@ -315,7 +315,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     has(s,`real visuals: ${s}`);
   check(!html.includes('function bolt(')&&!html.includes('function guitar('),'cartoon genre drawings removed');
   check(!/square\.link|buy\.stripe\.com/i.test(html+vis),'real visuals add no payment link');
-  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-18-radio-stable','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
+  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-19-radio-flagship','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
     has(s,`real visual fills preview/localhost: ${s.slice(0,50)}`);
   check(!html.includes('height:44%}'),'no generic strip canvas');
   if(failures.length){console.error(`\nRELEASE BLOCKED (real visuals): ${failures.length}`);process.exit(1)}
@@ -368,8 +368,8 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     '☐ <b>Song + stage:</b>','☐ <b>Host screen:</b>','☐ <b>Backdrop:</b>',
     '☐ <b>Effects:</b>','☐ <b>Sound:</b>','☐ <b>Queue:</b>',
     '☐ <b>Show Assistant:</b>','☐ <b>Self-check:</b>',
-    '26) HONEST NOTES','backdrop-fix-18-radio-stable',
-    '<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    '26) HONEST NOTES','backdrop-fix-19-radio-flagship',
+    '<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`permanent test song: ${s.slice(0,60)}`);
   check(html.indexOf('25) PRE-SHOW TEST CHECKLIST')<html.indexOf('26) HONEST NOTES'),'pre-show checklist before Honest Notes');
   check(!/square\.link|buy\.stripe\.com/i.test(html),'permanent test song adds no payment link');
@@ -385,7 +385,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'data-avenue="tarot"','🔮 Spiritual Reader / Tarot','Reading Queue','id="tarotPanel"','id="tarotKind"',
     'Free — 1-card pull','Paid reading — jumps free','Skip the Line — next','id="tarotCards"','id="tarotTimer"',
     'entertainment and spiritual reflection only','no medical, legal, death',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`focus/tarot: ${s.slice(0,60)}`);
   const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
   for(const s of ['id="presenceBox"','Presence — automatic, no host step','id="presenceStatus"',
@@ -413,7 +413,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'vote in The Outlaw Jury to participate before your song plays','Not Voted song does not play',
     'auto-held/skipped until they vote','turn the rule off in Settings','No extra host step',
     'Jury vote counted for','participation confirmed','voter_name:voterName',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`participation-voting: ${s.slice(0,60)}`);
   check((html.match(/status-badge/g)||[]).length>=4,'one clear status badge in both queue render paths + paint + CSS');
   check(!html.includes('presence-badge')&&!html.includes('vote-badge'),'one clear status per queue row — no competing badges');
@@ -438,7 +438,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'window.hubPreShowCheck','window.hubFixSound','setInterval(soundHealthCheck,4000)',
     'setInterval(saveShowSnapshot,5000)','beforeunload','visibilitychange',
     'No-pause sound protection ready','No-pause protection:','One tap: <b>🔧 Fix Sound</b>',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`no-pause: ${s.slice(0,60)}`);
   const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
   check(front.includes('id="fixSoundBtn"')&&front.includes('id="soundHealthStatus"'),'no-pause: Fix Sound + plain status on front, decluttered');
@@ -461,7 +461,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'Test With A Song = your pre-show opportunity','Pre-show checklist result: ',
     'Everything is working properly and set your way','your opportunity, before anybody is watching',
     'make sure the program is working properly and everything is set the right way you want it',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`reliability: ${s.slice(0,60)}`);
   check(!html.includes("crewOnline[w]!==false"),'reliability: no false-green AI badge from a merely saved key');
   check((html.match(/checkLocal\(true\)/g)||[]).length>=3,'reliability: silent auto-reconnect on load, interval, online/visible');
@@ -485,7 +485,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'body.lowfx #npStage .np-title{backdrop-filter:none}',
     'body.effects-off #npStage{opacity:0!important;visibility:hidden}',
     'id="hostPip"','thin synthesizer (equalizer bars and wave) along the bottom',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`signature-stage: ${s.slice(0,60)}`);
   check((html.match(/signatureStage\(/g)||[]).length>=3,'signature motion on genre + custom scenes');
   check(!html.includes('drawRock')&&!html.includes('cartoon guitar'),'signature adds no cartoon drawings');
@@ -506,7 +506,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'real outdoor festival stage, string lights, crowd in front',
     '🎙️ Midnight Outlaw Stage','🎸 Indie Festival Stage','🛍️ Seller Live Stage',
     '✨ Luxe Seller Stage','🎙️ Late-Night Talk Show Stage','📸 Creator Live Stage','◐ Minimal Stage',
-    'stages and events, never rooms','backdrop-fix-18-radio-stable'])
+    'stages and events, never rooms','backdrop-fix-19-radio-flagship'])
     has(s,`stage-backdrops: ${s.slice(0,60)}`);
   for(const bad of ['Indie Artist Loft','Seller Merch Showroom','Luxe Boutique','Late-Night Talk Studio',
     'Creator Studio — Ring Light','Minimal Studio','real barn stage','real velvet lounge','real loft'])
@@ -528,7 +528,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     "kind!=='fire'||fireSoundOn",
     'FIRE burst is visual only by default: no noise interrupting the song',
     'visual only with no noise interrupting the song',
-    'backdrop-fix-18-radio-stable','<meta name="hub-build" content="backdrop-fix-18-radio-stable">'])
+    'backdrop-fix-19-radio-flagship','<meta name="hub-build" content="backdrop-fix-19-radio-flagship">'])
     has(s,`fire-visual-only: ${s.slice(0,60)}`);
   check(!/id="fireSound" checked/.test(html),'fire-visual-only: FIRE sound unchecked by default');
   const settings=html.slice(html.indexOf('id="songVisualSettings"'),html.indexOf('id="cardFeedPreview"'));
@@ -545,7 +545,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
 // backdrop, host not duplicated, foreground covers the real desk.
 {
   for(const s of ['id="feedCutout"','id="feedForeground"','id="vbgToggle"',
-    'Put Me In The Backdrop','backdrop-fix-18-radio-stable',
+    'Put Me In The Backdrop','backdrop-fix-19-radio-flagship',
     '#feedStage.cam-on.cutout-on #feedCutout{display:block}',
     '#feedStage.cam-on.pip-showing #hostPip{display:none}',
     '#feedStage.np-on.cam-on.pip-showing #hostPip{display:block}',
@@ -625,4 +625,15 @@ console.log('STEADY VISUALS CHECKS PASSED.');
   check(!/square\.link|buy\.stripe\.com/i.test(html),'radio-stable adds no payment link');
   if(failures.length){console.error(`\nRELEASE BLOCKED (radio-stable): ${failures.length}`);process.exit(1)}
   console.log('RADIO STABILITY + LAYOUT CHECKS PASSED.');
+}
+
+// RADIO FLAGSHIP FINISH (Mercy: top notch, so good it alone brings them in).
+{
+  for(const s of ['Flagship finish','radial-gradient(ellipse 46% 58%',
+    'linear-gradient(180deg,#FFF3C4','background-clip:text',
+    'border-top:2px solid rgba(245,201,102,.95)','.radio-tag{top:16.5%'])
+    has(s,`radio-flagship: ${s.slice(0,60)}`);
+  check(!html.includes('<h3>⚖️')&&!html.includes('<h3>🎵'),'radio-flagship: no emoji panel headers');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (radio-flagship): ${failures.length}`);process.exit(1)}
+  console.log('RADIO FLAGSHIP CHECKS PASSED.');
 }
