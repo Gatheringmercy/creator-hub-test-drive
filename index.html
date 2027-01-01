@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-20-radio-reset-bigstage"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-21-neon-solid"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -960,6 +960,25 @@ body.portrait-stage .radio-jury{left:2%}body.portrait-stage .radio-submit{right:
 body.portrait-stage #feedCutout{width:54%;height:42%;bottom:8%}
 body.portrait-stage #feedVideo{width:42%;height:34%;bottom:10%}
 body.portrait-stage #frameGuide{width:54%;height:42%;bottom:8%}
+
+/* Neon flagship (Mercy: different design, solid no glitching, neon background,
+   top notch alone brings them in). Static plate + static CSS only: no
+   animation, no backdrop-filter, contain paint — nothing repaints per frame. */
+#feedStage.neon-set #feedBg{filter:none}
+#feedStage.neon-set #radioSet::before{background:radial-gradient(ellipse 38% 42% at 56% 74%,rgba(0,229,255,.14),transparent 68%)}
+#feedStage.neon-set #radioSet::after{box-shadow:inset 0 0 0 1px rgba(0,229,255,.35),inset 0 0 90px rgba(0,0,0,.5)}
+#feedStage.neon-set .radio-title{color:#EAFBFF;font-family:Arial,Helvetica,sans-serif}
+#feedStage.neon-set .radio-title b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#F2FEFF;letter-spacing:.18em;text-shadow:0 0 6px rgba(0,229,255,.95),0 0 18px rgba(0,229,255,.75),0 0 42px rgba(255,0,168,.65),0 2px 12px #000;filter:none}
+#feedStage.neon-set .radio-title span{color:#FFD7F2;text-shadow:0 0 8px rgba(255,0,168,.9),0 0 22px rgba(255,0,168,.55)}
+#feedStage.neon-set .radio-title::after{background:linear-gradient(90deg,transparent,rgba(0,229,255,.95),rgba(255,0,168,.95),transparent);height:2px;box-shadow:0 0 12px rgba(0,229,255,.8)}
+#feedStage.neon-set .radio-panel{background:linear-gradient(165deg,rgba(3,16,34,.92),rgba(16,3,30,.94));border:1px solid rgba(0,229,255,.65);border-top:2px solid rgba(255,0,168,.9);color:#EAFBFF;box-shadow:0 0 18px rgba(0,229,255,.28),0 8px 22px rgba(0,0,0,.5)}
+#feedStage.neon-set .radio-panel h3{color:#A5F3FC;border-bottom:1px solid rgba(0,229,255,.4);text-shadow:0 0 10px rgba(0,229,255,.8)}
+#feedStage.neon-set .radio-submit{border-color:rgba(255,0,168,.65);border-top-color:rgba(0,229,255,.9)}
+#feedStage.neon-set .radio-submit h3{color:#FBCFE8;border-bottom-color:rgba(255,0,168,.4);text-shadow:0 0 10px rgba(255,0,168,.8)}
+#feedStage.neon-set .jury-scale i{color:#EAFBFF;border-color:rgba(0,229,255,.7);background:radial-gradient(circle at 50% 35%,rgba(0,229,255,.35),rgba(255,0,168,.12));box-shadow:0 0 10px rgba(0,229,255,.35)}
+#feedStage.neon-set .radio-tag{color:#EAFBFF;background:rgba(3,10,26,.72);border-color:rgba(255,0,168,.7);text-shadow:0 0 10px rgba(255,0,168,.85);box-shadow:0 0 14px rgba(255,0,168,.35)}
+.neon-synth{position:absolute;left:6%;right:6%;bottom:9.5%;height:7%;contain:layout paint;transform:translateZ(0);opacity:.9;background:repeating-linear-gradient(90deg,rgba(0,229,255,.85) 0 5px,transparent 5px 14px),repeating-linear-gradient(90deg,rgba(255,0,168,.7) 0 5px,transparent 5px 22px);background-size:100% 55%,100% 100%;background-position:bottom left,bottom left;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 55%);mask-image:linear-gradient(180deg,transparent 0,#000 55%)}
+.neon-desk{position:absolute;left:0;right:0;bottom:0;height:9%;contain:layout paint;transform:translateZ(0);background:linear-gradient(180deg,rgba(0,229,255,.95) 0 2px,rgba(255,0,168,.55) 3px,transparent 8px),linear-gradient(180deg,#0A1226 0%,#05070F 60%,#02030A 100%);box-shadow:0 -12px 28px rgba(0,0,0,.55),0 -2px 18px rgba(0,229,255,.35)}
 </style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -1153,7 +1172,7 @@ body.portrait-stage #frameGuide{width:54%;height:42%;bottom:8%}
 <div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
-<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>◆ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>◆ WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-20-radio-reset-bigstage" alt=""></div>
+<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>◆ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>◆ WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><div class="neon-synth" aria-hidden="true"></div><div class="neon-desk" aria-hidden="true"></div></div>
 <div id="frameGuide" aria-hidden="true"><span>Sit back until your head &amp; shoulders fit here</span></div><div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
@@ -1464,7 +1483,7 @@ body.portrait-stage #frameGuide{width:54%;height:42%;bottom:8%}
 <li><b>Drops:</b> little gifts like roses and salutes show as a Hub alert on the Backdrop. They are separate from TikTok coins and gifts.</li>
 <li><b>Mute / Block / Report-Ban:</b> also under Mod on each person. Blocking closes their chat, removes them from the queue, and stops new submissions.</li></ul></details>
 <details open><summary>13) BACKDROPS &amp; GUEST BOXES — YOUR LIVE SET</summary><ol>
-<li><b>You inside the set:</b> tap <b>Turn On Camera</b> and <b>✨ Put Me In The Backdrop</b> separates you from your room, puts you up front inside the set with the scenery behind and around you, and the stage front at the bottom covers your real desk. No desk, chair or couch behind you. If separation cannot load on your device, you still show framed in front of the set — the backdrop always stays visible around you. The name at the top right of the preview is the set you picked. The 📻 Radio Show Studio set puts an ON AIR sign, broadcast mic and radio console in front of you; use Smaller/Bigger and Left/Center/Right under the preview to fit yourself in the set.</li><li><b>Pick your set:</b> tap <b>Backdrop</b> at the top (or Settings → Backdrop Vault). Tap a set preview — Music, Seller Merch, or Guest Speaker. That set is what your live crowd sees behind you.</li>
+<li><b>You inside the set:</b> tap <b>Turn On Camera</b> and <b>✨ Put Me In The Backdrop</b> separates you from your room, puts you up front inside the set with the scenery behind and around you, and the stage front at the bottom covers your real desk. No desk, chair or couch behind you. If separation cannot load on your device, you still show framed in front of the set — the backdrop always stays visible around you. The name at the top right of the preview is the set you picked. The 🌃 Neon Outlaw Stage set puts a neon sign, Jury panel and glowing stage front around you; use Smaller/Bigger and Left/Center/Right under the preview to fit yourself in the set.</li><li><b>Pick your set:</b> tap <b>Backdrop</b> at the top (or Settings → Backdrop Vault). Tap a set preview — Music, Seller Merch, or Guest Speaker. That set is what your live crowd sees behind you.</li>
 <li><b>You are the center:</b> your camera sits big in the middle of the set, framed like you are really there. Keep your face in the center box.</li>
 <li><b>Guests match you:</b> every set has a matching guest version. When a guest joins, their box shows your set behind them — never their apartment or messy room.</li>
 <li><b>Guest rows:</b> guests appear in neat boxes in rows around you, like Hollywood Squares, each with their name under their box. Add guests in the Co-Host / Guest queue; the first guest takes the chair, the rest fill the boxes.</li>
@@ -2152,7 +2171,7 @@ const THEMES=[
 ['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
 ['🎸 Indie Festival Stage',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
 ['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
-['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-20-radio-reset-bigstage) center/cover no-repeat','Radio Show'],
+['🌃 Neon Outlaw Stage','url(https://creator-hub-test-drive.vercel.app/assets/neon-v21/neon-bg.webp?v=backdrop-fix-21-neon-solid) center/cover no-repeat','Neon Flagship'],
 ['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
 ['🛍️ Seller Live Stage',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
 ['✨ Luxe Seller Stage',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
@@ -2171,7 +2190,7 @@ const THEME_ACCENTS=['#D4AF37','#00E5FF','#F59E0B','#2DD4BF','#FF00A8','#FFB454'
 // Every host backdrop has a matching guest-box version: guest boxes reuse the exact same background.
 function bdTile([n,g,k],i){return '<button class="bdp-tile" data-theme="'+i+'" title="Apply '+n+' — host + matching guest boxes"><div class="bdp-thumb" style="background:'+g+'"><span class="bdp-host">🎙️</span><span class="bdp-guest l"></span><span class="bdp-guest r"></span><span class="bdp-check">✓ On</span><span class="bdp-star" data-fav="'+i+'" title="Star as one of your Favorite 4">☆</span></div><div class="bdp-name">'+n+'</div><div class="bdp-kind">'+k+' · guests match</div></button>'}
 $('themes').innerHTML=THEMES.map(bdTile).join('');
-(function(){const groups=['Radio Show','Music Live','Seller Merch','Guest Speaker','Creator / Guests','Outdoor / City','Any Live'];
+(function(){const groups=['Neon Flagship','Music Live','Seller Merch','Guest Speaker','Creator / Guests','Outdoor / City','Any Live'];
  $('bdPickerGrid').innerHTML=groups.map(gr=>{const tiles=THEMES.map((t,i)=>t[2]===gr?bdTile(t,i):'').join('');
   return tiles?'<div class="bdp-group">'+gr+'</div><div class="bdp-grid">'+tiles+'</div>':''}).join('')})();
 
@@ -2205,7 +2224,7 @@ function bdGradient(c1,c2,preset){
   default:return 'radial-gradient(circle at 20% 0%,'+c2+'55,transparent 42%),linear-gradient(150deg,'+c1+',#0d0a10 72%)';}}
 function bdLum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (.2126*r+.7152*g+.0722*b)/255}
 let bdState=LS.get('hub2.backdrop',{type:'theme',theme:+(localStorage.getItem('hub2.theme')||0),c1:'#9E2A2B',c2:'#D49A5A',preset:'Outlaw',scrim:.45});
-if(!localStorage.getItem('hub2.radio18')){bdState={...bdState,type:'theme',theme:5};localStorage.setItem('hub2.radio18','1');localStorage.setItem('hub2.theme','5')}
+if(!localStorage.getItem('hub2.neon21')){bdState={...bdState,type:'theme',theme:5};localStorage.setItem('hub2.neon21','1');localStorage.setItem('hub2.theme','5')}
 let hubMatch=localStorage.getItem('hub2.hubMatch')==='1'; // default: permanent neutral Hub Back Office for everybody; Match My Backdrop optional
 function paintHubMatch(){const b=$('hubMatchBtn');if(b)b.textContent=hubMatch?'🎨 Match My Backdrop':'🗂️ Hub Back Office';
  const on=$('hubMatchOn'),off=$('hubMatchOff'),note=$('hubMatchNote');
@@ -2243,7 +2262,7 @@ function applyBackdrop(save=true){
  paintHubMatch();paintBdTiles();if(window.__paintFavs)window.__paintFavs();
  const setName=bdState.type==='theme'?THEMES[bdState.theme||0][0]:bdState.type==='upload'?'🖼️ Your Own Background':'🎨 Auto-Theme Set';
  const fsh=$('feedShow');if(fsh)fsh.textContent=setName;
- const fst=$('feedStage');if(fst){fst.dataset.backdrop=setName;fst.dataset.theme=bdState.type==='theme'?(bdState.theme||0):'';fst.classList.toggle('radio-set',bdState.type==='theme'&&bdState.theme===5)}
+ const fst=$('feedStage');if(fst){fst.dataset.backdrop=setName;fst.dataset.theme=bdState.type==='theme'?(bdState.theme||0):'';fst.classList.toggle('radio-set',bdState.type==='theme'&&bdState.theme===5);fst.classList.toggle('neon-set',bdState.type==='theme'&&bdState.theme===5)}
  const ap=$('bdApplied');if(ap)ap.textContent=bdState.type==='theme'?'✓ '+(THEMES[bdState.theme||0][0])+' is on — host + guest boxes match.':bdState.type==='upload'?'✓ Your own background is on — guest boxes match.':'✓ Auto-theme is on — guest boxes match.';
  $('backdrop').style.setProperty('--bd-accent',accent);
  $('bdScrim').style.background='linear-gradient(180deg,rgba(18,13,10,'+(scrim*.75)+'),rgba(18,13,10,'+scrim+'))';
@@ -2864,7 +2883,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='backdrop-fix-20-radio-reset-bigstage';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-21-neon-solid';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -3070,8 +3089,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-20-radio-reset-bigstage']
-  :['visuals.js?v=backdrop-fix-20-radio-reset-bigstage','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-20-radio-reset-bigstage'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-21-neon-solid']
+  :['visuals.js?v=backdrop-fix-21-neon-solid','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-21-neon-solid'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
