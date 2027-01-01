@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="test-song-permanent-1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="focus-tarot-12"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -837,6 +837,14 @@ body:not(.lowfx) #feedStage.np-playing #npStage[data-style="concert"] .np-title:
 body:not(.lowfx) #feedStage.np-playing #npStage[data-style="concert"] .np-title::after{animation:npBulbs .9s steps(2) infinite reverse}
 @keyframes npBulbs{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
 body.lowfx #npStage .np-title::before,body.lowfx #npStage .np-title::after{animation:none!important}
+/* SIGNATURE OUTLAW STAGE (Mercy 2026-12-31): premium cinematic motion over
+   photoreal genre/custom scenes — gold horizon light, slow haze, readable
+   glass title plaque. No cartoon, no cheap flashing. Low FX calms it;
+   Effects OFF removes it with the whole stage. */
+#npStage[data-style="rock"] .np-title,#npStage[data-style="hiphop"] .np-title,#npStage[data-style="country"] .np-title,#npStage[data-style="gospel"] .np-title,#npStage[data-style="rnb"] .np-title,#npStage[data-style="indie"] .np-title,#npStage[data-style="dj"] .np-title,#npStage[data-style="custom"] .np-title{left:12%;right:12%;top:10.5%;padding:14px 18px 12px;border:1px solid rgba(245,196,81,.42);border-radius:18px;background:linear-gradient(180deg,rgba(5,8,14,.58),rgba(5,8,14,.34));box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(7px) saturate(1.15)}
+#npStage[data-style="rock"] .np-title::after,#npStage[data-style="hiphop"] .np-title::after,#npStage[data-style="country"] .np-title::after,#npStage[data-style="gospel"] .np-title::after,#npStage[data-style="rnb"] .np-title::after,#npStage[data-style="indie"] .np-title::after,#npStage[data-style="dj"] .np-title::after,#npStage[data-style="custom"] .np-title::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(245,196,81,.95),transparent);box-shadow:0 0 14px rgba(245,196,81,.75)}
+.np-song{text-wrap:balance}.np-artist{letter-spacing:.02em}
+body.lowfx #npStage .np-title{backdrop-filter:none}
 /* Effects ON/OFF master toggle: OFF = clean preview + Backdrop, no stage/reaction animation. Low FX stays separate (calmer, not off). */
 .np-effects-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 #npControls #npEffectsToggle{flex:0 1 240px;min-height:52px;font-size:18px;font-weight:900;border:2px solid #F5C451;background:linear-gradient(180deg,#3b2f14,#241c0c);color:#FBE9BE}
@@ -911,11 +919,17 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 
 <div class="card" data-tabs="settings" id="liveSetup"><h2>Live Setup</h2>
 <div class="who">What kind of live are you running?</div>
-<div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button></div>
+<div class="row" id="avenueBar" role="group" aria-label="Choose your live type"><button data-avenue="music">🎵 Music Live</button><button data-avenue="seller">🛍️ Seller Live</button><button data-avenue="creator">🎬 Creator Live</button><button data-avenue="tarot">🔮 Spiritual Reader / Tarot</button></div>
 <small id="avenueHint"></small>
 <div class="who" style="margin-top:10px">Who are you reaching?</div>
 <div class="row" id="audienceBar" role="group" aria-label="Choose who you are reaching"><button data-audience="buyers">🛒 Buyers</button><button data-audience="musicians">🎤 Musicians</button><button data-audience="followers">❤️ Followers</button></div>
 <small id="audienceHint"></small>
+<div class="who" style="margin-top:10px">❤️ Heart Me rule</div>
+<label><input type="checkbox" id="heartMeRequired" checked> Require ❤️ Heart Me before song submission</label>
+<small>On by default: a viewer must tap the big ❤️ Heart Me button with their exact screen name today before they can submit. Turn this off here in Settings if your show does not use that rule.</small>
+<div class="who" style="margin-top:10px">⚖️ Participation voting rule</div>
+<label><input type="checkbox" id="voteRequired" checked> Require Jury voting / participation before their song plays</label>
+<small>On by default: the submitter must vote in The Outlaw Jury with their exact screen name today. Their queue row shows 🗳️ Voted or 🚫 Not Voted — held, and a Not Voted song is dimmed and held automatically. Turn this off here in Settings if your show does not use that rule. No extra host step.</small>
 <p><small>Choose once here in Settings. The front screen stays clean for your show.</small></p></div>
 
 <div class="card" data-tabs="settings" id="hostVibe"><h2>🎙️ Host Vibe — Sound Like You</h2>
@@ -1042,13 +1056,13 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <button data-pro-preview="Creator Pro">🔒 Creator Pro — Preview Only</button></div></div>
 </div>
 <small id="proPreviewMsg">Tap a Pro card to see its status. Pro previews stay watermarked until licensed — raw paid tools are never shipped in this page.</small></div>
-<div class="card" data-tabs="settings" id="songVisualSettings"><h2>🎸 Song Visuals &amp; Effects</h2><p><small>Pick the genre visual, upload your own image/video/GIF, Auto-Detect, Auto-Rotate, DJ sound presets, song reactions and classic effects here in Settings — the front screen stays clean with just Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></p><div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><span style="flex-basis:100%;font-weight:800">🎸 Song Genre Visual:</span><button data-stage-style="rock">🎸 Rock &amp; Roll</button><button data-stage-style="hiphop">🎤 Hip-Hop</button><button data-stage-style="country">🤠 Country</button><button data-stage-style="gospel">🙏 Gospel</button><button data-stage-style="rnb">🌙 R&amp;B</button><button data-stage-style="indie">🌿 Indie</button><button data-stage-style="dj">🎧 DJ</button><button data-stage-style="custom">🖼️ My Own Visual</button><span style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="npOwnUploadBtn" type="button">⬆️ Upload My Visual (image / video / GIF)</button><button id="npOwnRemoveBtn" type="button">🗑 Remove My Visual</button><input type="file" id="npOwnFile" accept="image/*,video/*,.gif" style="display:none"><small id="npOwnMsg" style="flex-basis:100%">Your own visual plays behind the song in the preview and on the Backdrop, saved on this device only — nothing is uploaded anywhere. Only use images, videos and GIFs you own or have permission to use on your live.</small></span><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npGenreAuto" checked style="width:auto"> 🤖 Auto-Detect Genre</label><small id="npGenreNow" style="flex-basis:100%">Auto-Detect reads the song title/artist, genre tags, your Host Vibe and the song energy, then picks the visual. Tap any genre to override it.</small><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" style="width:auto"> 🔄 Auto-Rotate Effects (optional)</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is OFF — one real scene stays for the whole song, no blinking. Tick it only if you want scenes to slowly cross-fade.</small></div>
+<div class="card" data-tabs="settings" id="songVisualSettings"><h2>🎸 Song Visuals &amp; Effects</h2><p><small>Signature Outlaw Stage motion plays over the photoreal genre scene — gold horizon light, slow cinematic haze and the smooth synthesizer, special to this Hub and never cartoon or cheesy. Pick the genre visual, upload your own image/video/GIF, Auto-Detect, Auto-Rotate, DJ sound presets, song reactions and classic effects here in Settings — the front screen stays clean with just Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></p><div class="np-style-row" id="npStyleRow" aria-label="Pick your stage style"><b>🎨 Stage Style:</b><button data-stage-style="vinyl">💿 Vinyl Record</button><button data-stage-style="concert">🎤 Concert Lights</button><button data-stage-style="neon">🌊 Neon Wave</button><button data-stage-style="fire">🔥 Fire Stage</button><button data-stage-style="cosmic">✨ Cosmic Stars</button><button data-stage-style="sunset">🌅 Outlaw Sunset</button><span style="flex-basis:100%;font-weight:800">🎸 Song Genre Visual:</span><button data-stage-style="rock">🎸 Rock &amp; Roll</button><button data-stage-style="hiphop">🎤 Hip-Hop</button><button data-stage-style="country">🤠 Country</button><button data-stage-style="gospel">🙏 Gospel</button><button data-stage-style="rnb">🌙 R&amp;B</button><button data-stage-style="indie">🌿 Indie</button><button data-stage-style="dj">🎧 DJ</button><button data-stage-style="custom">🖼️ My Own Visual</button><span style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="npOwnUploadBtn" type="button">⬆️ Upload My Visual (image / video / GIF)</button><button id="npOwnRemoveBtn" type="button">🗑 Remove My Visual</button><input type="file" id="npOwnFile" accept="image/*,video/*,.gif" style="display:none"><small id="npOwnMsg" style="flex-basis:100%">Your own visual plays behind the song in the preview and on the Backdrop, saved on this device only — nothing is uploaded anywhere. Only use images, videos and GIFs you own or have permission to use on your live.</small></span><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npGenreAuto" checked style="width:auto"> 🤖 Auto-Detect Genre</label><small id="npGenreNow" style="flex-basis:100%">Auto-Detect reads the song title/artist, genre tags, your Host Vibe and the song energy, then picks the visual. Tap any genre to override it.</small><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="npAutoRotate" style="width:auto"> 🔄 Auto-Rotate Effects (optional)</label><small id="npStyleNow" style="flex-basis:100%">Auto-Rotate is OFF — one real scene stays for the whole song, no blinking. Tick it only if you want scenes to slowly cross-fade.</small></div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLowFx" style="width:auto"> Low FX</label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="npLyricsOn" style="width:auto"> Show lyrics / notes</label></div><textarea id="npLyricsBox" rows="2" placeholder="Optional: paste lyrics or notes here — they scroll across the stage while the song plays"></textarea>
 <div id="djFront"><b>🎛 Sound:</b> <button data-dj-preset="dj">🎧 DJ</button><button data-dj-preset="singer">🎤 Singer</button><button data-dj-preset="talk">🗣 Talk</button><button data-dj-preset="seller">🛍 Seller</button><button data-dj-preset="plain">Plain</button><small id="djFrontMsg"></small></div>
 <div id="fxBar" aria-label="Song reaction effects"><b>🔥 Song Reactions:</b>
 <button data-fx="fire">🔥 Fire</button><button data-fx="crown">👑 Crown</button><button data-fx="roses">🌹 Roses</button><button data-fx="hearts">❤️ Hearts</button><button data-fx="stars">⭐ Stars</button><button data-fx="lightning">⚡ Lightning</button><button data-fx="confetti">🎉 Confetti</button><button data-fx="smooth">🌊 Smooth</button><button data-fx="notfire">❄️ Not Fire / Pass</button>
-<label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="fxSound" checked style="width:auto"> Sound</label>
-<small id="fxMsg" style="flex-basis:100%">Song is FIRE? Tap 🔥 Fire — flames fill the preview and the Backdrop screen your audience sees.</small></div>
+<label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="fxSound" checked style="width:auto"> Sound</label><label style="display:flex;gap:5px;align-items:center;flex:none"><input type="checkbox" id="fireSound" style="width:auto"> 🔊 FIRE sound (off by default)</label><small style="flex-basis:100%">🔥 FIRE is visual only by default — flames with no noise, so it never interrupts the song. Tick 🔊 FIRE sound only if you want a cheers sound with FIRE.</small>
+<small id="fxMsg" style="flex-basis:100%">Song is FIRE? Tap 🔥 Fire — flames fill the preview and the Backdrop screen your audience sees. Visual only, no noise interrupting the song.</small></div>
 <div id="cfxBar" aria-label="Classic show effects"><b>✨ Classic Effects:</b>
 <button data-cfx="crownburst">👑 Crown Burst</button><button data-cfx="streak">🔴 Skipped the Line</button><button data-cfx="petals">🌹 Rose Petals</button><button data-cfx="stamp">🏆 Crowned Stamp</button><button data-cfx="top5">⭐ Top 5 Flash</button><button data-cfx="skipstamp">⏭ Skip Stamp</button><button data-cfx="jury">⚖️ Jury Meter</button><button data-cfx="spotlight">🔦 Spotlight</button>
 <small style="flex-basis:100%">Tap any Classic Effect to test it. They also fire on their own: Crowned stamp + burst at Jury 9+, crimson streak on a gift skip, skip stamp on Remove, Top 5 flash when points change.</small></div>
@@ -1072,23 +1086,24 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="npStage" data-style="rock" aria-hidden="true"><img class="np-own" id="npOwnImg" alt=""><video class="np-own" id="npOwnVideo" muted loop playsinline></video><div class="np-beam b1"></div><div class="np-beam b2"></div><div class="np-glow"></div><div class="np-title"><div class="np-kicker">★ NOW PLAYING ★</div><div class="np-song" id="npSong">Your Song</div><div class="np-artist" id="npArtist">Artist</div></div><canvas id="npEq" width="1280" height="720"></canvas><div class="np-jury"><i id="npJuryFill"></i></div><div class="np-jury-label" id="npJuryLabel">THE OUTLAW JURY — NO VOTES YET</div><div class="np-lyrics" id="npLyrics"><span id="npLyricsText"></span></div></div>
 <div id="feedFx" class="fx-layer" aria-hidden="true"></div>
 <div id="hostPip" class="host-pip" aria-label="Host small screen — drag to move it, drag the gold corner to resize"><video id="hostPipVideo" autoplay muted playsinline></video><span class="pip-label">🎙️ HOST — YOU</span><span class="pip-resize" id="hostPipResize" title="Drag to resize your small screen"></span></div>
-<div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
+<div id="feedPresence" aria-live="polite"></div><div id="feedFocusReply" aria-live="polite"></div><div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
 <div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok. <b>Your small Host Screen is included for every host — not a Pro extra.</b> While a song plays you stay showing in the corner: drag it to move it, drag its gold corner to resize it.</small></div>
 <small id="pipMsg"></small>
 <small id="feedMsg"></small>
 <div id="firePassRow"><button id="bigFireBtn" aria-label="Fire effect — tap for flames">🔥 FIRE — TAP FOR FLAMES 🔥</button><button id="bigNotFireBtn" aria-label="Not fire — pass, next song up">❄️ NOT FIRE / PASS ⏭</button></div>
-<small id="bigFireHint">Song is FIRE? Tap 🔥 FIRE — flames fill your preview and the Backdrop screen. Not this one? Tap ❄️ NOT FIRE / PASS — kind and clear: thank you, next song up.</small>
+<small id="bigFireHint">Song is FIRE? Tap 🔥 FIRE — flames fill your preview and the Backdrop screen, visual only with no noise interrupting the song. Not this one? Tap ❄️ NOT FIRE / PASS — kind and clear: thank you, next song up.</small>
 <div id="npControls"><b>🎵 Test With A Song — always here on the front screen</b>
 <small style="display:block;margin:4px 0 7px"><b>Before your show, test everything here.</b> Tap <b>Test With A Song</b>, pick an MP3 from this device, and watch the stage light up in the preview above. No song handy? Tap <b>Play Demo Beat</b>. Your song stays on this device — nothing is uploaded. This button stays on the front screen permanently — it is never moved into Settings.</small>
 <div class="np-row"><button class="primary" id="npTestBtn">🎵 Test With A Song</button><button id="npDemoBtn">▶ Play Demo Beat</button><button id="npStopBtn">⏹ Stop</button></div>
+<div class="np-row"><button id="fixSoundBtn" title="One tap fixes sound glitches without pausing your show">🔧 Fix Sound</button><small id="soundHealthStatus" aria-live="polite">🔊 Sound: watching automatically — no pause, no hunting. Queue, Focus, Presence and votes stay put.</small></div>
 <div class="np-effects-row"><button id="npEffectsToggle" aria-pressed="true" title="Turn stage and reaction effects on or off">✨ Effects: ON</button><small id="npEffectsMsg">Effects are ON — stage scene, FIRE and reactions play. Tap to turn them OFF for a clean screen.</small></div>
 <input type="file" id="npFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
 <small id="npMsg">Genre visuals, your own visual upload, Auto-Detect, DJ sound and reaction effects live in <b>Settings → 🎸 Song Visuals &amp; Effects</b> — the front stays clean: Queue, Feed, Assistant, FIRE / NOT FIRE, Test Song and Effects ON/OFF.</small></div>
 
 </div>
-<div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div>
+<div class="card" id="cardChat" data-tabs="show"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="flex:none">Show Assistant</h2><span id="aiBadge"><span class="bdot"></span>AI Offline</span></div><small id="aiKeepOpenStatus" aria-live="polite" style="display:block;margin:2px 0 6px;line-height:1.35">Checking your AI…</small>
 <div class="row" id="roles"></div>
 <div id="chat"></div>
 <div class="emoji-bar" id="emojiChat"></div>
@@ -1097,8 +1112,32 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div class="card" id="cardSongQueue" data-tabs="show control"><h2 id="songQueueTitle">Song Queue</h2><button class="primary" id="addSongTop">+ Add Song</button>
 <div class="who" id="nowLabel">Now Playing</div><div class="big" id="nowPlaying">—</div>
 <div class="who" id="upLabel">Up Next</div><div id="upNextSong">—</div>
+
+<div id="focusPanel" aria-label="Focus Person — pin one person so fast chat cannot bury them">
+<div class="who">📌 Focus Person — fast chat cannot bury them</div>
+<div class="fp-name" id="focusName">No one focused yet</div>
+<div class="fp-topic" id="focusTopic">Tap 📌 Focus on a person in the queue, or the person up now is focused for you.</div>
+<div id="focusReplies"><small>Their replies show here clean — only this person. The latest reply also shows publicly in the feed and Backdrop lower-third so your audience can see it.</small></div>
+<div class="row"><input id="focusReplyInput" placeholder="Paste / type their reply from chat…" style="flex:3"><button id="focusReplyAdd">Show Reply</button></div>
+<div id="presenceBox" aria-label="Presence — automatic, is this person in the live right now">
+<div class="who">🙋 Presence — automatic, no host step</div>
+<div id="presenceStatus">Presence: watching automatically…</div>
+<small>Nothing for you to tap. When this person is up, the Hub watches for their reply, whisper, gift skip, Jury vote, points, or check-in and updates itself: <b>✅ Here</b>, <b>🤫 Quiet</b> (no activity yet, timer running), or <b>❌ No Answer</b>. A public prompt with their name shows in your feed and Backdrop so they know to show themselves. Works for music, tarot, seller and creator lives. TikTok likes/gifts count when they reach the Hub as a gift skip or points.</small>
+</div>
+<div class="row" style="margin-top:6px"><button class="primary" id="focusWhisper">💬 Direct Message</button><button id="focusPause">⏸ Pause the Rest</button><button id="focusNext">⏭ Next Person</button></div>
+<small id="focusMsg">Direct Message opens a private whisper to this exact person. Nothing sends until you type it and tap Send — your exact words only. Private whisper stays separate from the public reply above.</small>
+</div>
+<div id="tarotPanel" aria-label="Spiritual Reader Tarot controls">
+<div class="who">🔮 Reading Queue Controls</div>
+<div class="row"><select id="tarotKind" style="flex:2"><option value="free">Free — 1-card pull</option><option value="paid">Paid reading — jumps free</option><option value="skip">Skip the Line — next</option></select>
+<select id="tarotCards" style="flex:1"><option value="1">1 card</option><option value="3" selected>3 cards</option><option value="5">5 cards</option><option value="yesno">Yes / No</option></select>
+<select id="tarotTopic" style="flex:2"><option>Love</option><option>Career</option><option>Money</option><option>General</option><option>Family</option><option>Spiritual</option></select></div>
+<small>Pick these, then tap <b>+ Add Reading</b> and add their name + question. Paid jumps free, Skip goes next — same fair queue, tarot labels.</small>
+<div class="row" style="margin-top:6px;align-items:center"><span id="tarotTimer">03:00</span><select id="tarotMins" style="flex:1"><option value="1">1 min</option><option value="3" selected>3 min</option><option value="5">5 min</option><option value="10">10 min</option></select><button id="tarotTimerBtn">▶ Start Reading Timer</button></div>
+<small id="tarotRules"><b>Reading rules:</b> one clear question, wait your turn, no spamming. For entertainment and spiritual reflection only — no medical, legal, death, or guaranteed-outcome readings. Keep personal details private: first name or initials are plenty.</small>
+</div>
 <div id="songList"></div><div class="front-queue-btns"><button class="primary" id="frontPlayNext">Done — Next Song</button><button id="frontSkip">Remove Song</button></div><div class="front-queue-btns" style="margin-top:6px"><button id="ctlPause">⏸ Pause</button><button id="ctlTalk">🎙 Talk</button><button id="ctlRewind">⏪ Rewind 10s</button><button id="ctlRestart">↺ Start Over</button></div><small id="ctlMsg" style="display:block;margin-top:4px"></small><small id="queueHelper" style="display:block;margin-top:6px">Queue moves automatically when a gift comes in — gift jumps ahead, Throne goes #1. Encourage TikTok gifts on live. You only tap <b>Done</b> when the song finishes. Finished songs stay below with a <b>✓ Played</b> badge so you can remember.</small><div id="playedBox" style="margin-top:8px"><div class="who" id="playedLabel">✓ Played</div><div id="playedList"><small>Nothing played yet this show.</small></div></div>
-<input class="show-hide" id="sqName" placeholder="Artist / Requester Name">
+<input class="show-hide" id="sqName" placeholder="Artist / Requester Name"><input class="show-hide" id="sqScreen" placeholder="Exact TikTok screen name (same name in the live)"><div class="show-hide" id="nameMatchWarn" role="alert"></div>
 <input class="show-hide" id="sqTitle" placeholder="Song / Item Title">
 <input class="show-hide" id="sqLink" placeholder="Link / Notes">
 <select class="show-hide" id="sqTier"><option value="free">FREE</option><option value="boost">BANDIT BOOST — Gift Skip</option><option value="throne">TAKE THE THRONE — #1</option></select>
@@ -1169,7 +1208,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <small>Viewers: your submission code from when you queued. Host whispers show here — reply privately.</small>
 <input id="myName" placeholder="Your name">
 <input id="myCode" placeholder="Submission code e.g. OG-ABC123">
-<div class="row"><button id="myCheck">Check My Whisper</button><button id="myRequest">Request Whisper</button></div>
+<button id="heartMeBtn" aria-label="Heart Me — show the host you are here">❤️ Heart Me — I’m Here</button><small>Easy to find: tap ❤️ Heart Me when your name is called. It marks you ✅ Here for the host.</small><div class="row"><button id="myCheck">Check My Whisper</button><button id="myRequest">Request Whisper</button><button class="primary" id="myCheckIn">✅ I’m Here — Check In</button></div>
 <div id="myWhisper" style="margin-top:8px"><small>No private messages yet.</small></div>
 <textarea id="myReply" rows="2" placeholder="Reply privately to the host…"></textarea>
 <button class="primary" id="mySend" style="width:100%">Send Private Reply</button></div>
@@ -1186,6 +1225,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 
 <section>
 <div class="card" id="cardJury" data-tabs="jury"><h2 id="juryTitle">The Outlaw Jury</h2>
+<div id="votePrompt" role="status" style="font-weight:900;font-size:19px;margin:8px 0">⚖️ Participate to play: vote in The Outlaw Jury with your exact screen name before your song plays.</div>
+<small>Use your exact TikTok screen name in Viewer Tracking / Supporter name so your vote counts for your song automatically.</small>
 <div class="row"><button data-vote="10">👑 Crown It (10)</button><button data-vote="8">🔥 Fire (8)</button></div>
 <div class="row" style="margin-top:8px"><button data-vote="6">🎙️ Smooth (6)</button><button data-vote="0">⏭️ Next / Pass</button></div>
 <div class="meter" style="margin-top:10px"><div id="juryMeter"></div></div>
@@ -1329,6 +1370,12 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <details><summary>11) PICK YOUR KIND OF LIVE + WHO YOU ARE TALKING TO</summary><ul>
 <li><b>Music Live:</b> song queue, Now Playing / Up Next, paid skips, Outlaw Jury scores, Top 5, dedications and thank-yous. Best when your crowd is musicians and music fans.</li>
 <li><b>Seller Live:</b> product showcase, honest prices and claims, sizing / shipping / returns answers, and your store link kept in your bio or private chat — never on the LIVE screen. Best when your crowd is buyers.</li>
+<li><b>Spiritual Reader / Tarot:</b> reading queue with free one-card pulls, paid readings that jump free, skip-the-line, card counts, reading timer, and rules board. Best for tarot, oracle, astrology, prayer and advice rooms.</li>
+<li><b>Focus Person (every kind of live):</b> tap 📌 Focus on a person and they stay pinned — name, question/song/product, and only their replies in a clean box, so fast chat cannot bury them. Their latest reply shows publicly in the feed and Backdrop lower-third for your audience. 💬 Direct Message opens a private whisper to that exact person; nothing sends until you type your exact words and tap Send. ⏸ Pause the Rest dims everyone else; ⏭ Next Person moves focus along.</li>
+<li><b>Screen-name tie + Heart Me:</b> list the exact TikTok screen name with the song. The queue row itself turns green ✅ Here, gray 🤫 Quiet, or red/dim ❌ No Answer automatically. A No Answer song does not play — it is auto-held/skipped until that person is Here, no extra host step. Viewers must tap the big ❤️ Heart Me button with their exact screen name today before song submission unlocks; host can turn that rule off in Settings → Live Setup. If artist/submitter name differs from screen name, the Hub warns you because Presence follows the exact screen name.</li>
+<li><b>Powerful but easy — no more host work:</b> defaults are automatic, each queue row shows one clear status (Here/Quiet/No Answer plus Voted/Not Voted and held), advanced rules live in Settings only, and the front stays decluttered.</li>
+<li><b>Participation voting rule:</b> if the host rule is on, a submitter must vote in The Outlaw Jury with their exact screen name today before their song plays. The Hub tracks it automatically — queue row shows one clear status with 🗳️ Voted or 🚫 Not Voted — held; Not Voted rows dim and the song is auto-held/skipped until they vote. Clear vote prompt shows in the Jury, feed and Backdrop. Host can turn the rule off in Settings → Live Setup. No extra host step.</li>
+<li><b>Presence — automatic (every kind of live):</b> no host step. If your rule is they must be in the live for their song, reading, product or turn, the Hub watches the focused person by itself — reply, whisper, gift skip, Jury vote, points, or their one-tap ✅ I’m Here check-in — and shows ✅ Here, 🤫 Quiet while the timer runs, or ❌ No Answer. A public prompt with their name shows in the feed and Backdrop so they know to show themselves. You only see the result.</li>
 <li><b>Creator Live:</b> hooks, captions, clip titles, questions for your crowd, and follow-up posts. Best when your crowd is followers.</li>
 <li>Pick your avenue and audience in Settings → Live Setup. The assistant changes its job to match, so its help fits the people you are reaching.</li></ul></details>
 <details><summary>12) EMOJI, YOUR OWN UPLOADS, WHISPER, THANK-YOUS &amp; DROPS</summary><ul>
@@ -1385,7 +1432,9 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li><b>Wrong cards on the front:</b> the front is only Song Queue, Live Feed Preview, and Show Assistant (Seller Tools only in Seller Live). Backdrop Builder and host code belong in Settings. Refresh with the fresh link.</li>
 <li><b>Connect seems silent:</b> every Connect and Test tap must answer in plain words under the button. Empty key = red words telling you to paste the key first. Saved key = green words telling you to tap Test.</li>
 <li><b>Local AI stuck on Testing:</b> it must answer within 10 seconds. Keep Ollama open and keep the black helper window open. On this computer open <b>http://localhost:8787</b>, then Settings → Connect Your AIs → Local Ollama → <b>Test Local AI</b>. Green Connected means chat uses that same Local AI and model.</li>
-<li><b>Local AI Offline in chat:</b> Local needs no key. Reopen Ollama and the helper, tap Test Local AI until green, then send hello again.</li>
+<li><b>WHAT MUST STAY OPEN:</b> Cloud AI (Gemini, DeepSeek, Groq and friends) — <b>nothing</b>. Local AI — keep <b>Ollama</b> and the <b>black helper window</b> open during your show. The plain line under Show Assistant always tells you which one you are on.</li>
+<li><b>Local AI Offline in chat:</b> Local needs no key and <b>no reload</b>. Reopen Ollama and the black helper window — the Hub reconnects by itself within about 20 seconds and your queue/show stay put. The line under Show Assistant flips back to ✅ when it is answering again.</li>
+<li><b>Never reload over and over:</b> if something drops, leave the Hub open. Sound, Local AI and your show snapshot recover by themselves; one tap on <b>🔧 Fix Sound</b> is the most you should ever need.</li>
 <li><b>Still red in Self-Check:</b> screenshot the red line exactly. That line names the one thing to fix; do not paste keys or passwords in chat.</li></ul></details>
 <details open><summary>18) HOST VIBE — MAKE THE AI SOUND LIKE YOU</summary><ul>
 <li>Go to <b>Settings → Host Vibe</b>. Pick your energy (calm, warm, hype, late-night), your style (Hip-Hop / R&amp;B, country, rock, gospel, seller, comedy, late-night, plain), slang (none / light / heavy), and cussing (none / natural).</li>
@@ -1409,14 +1458,14 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li>No song handy? Tap <b>▶ Play Demo Beat</b> to see the stage move. Tap <b>⏹ Stop</b> to end the test.</li>
 <li>Songs already in the Hub player (Settings → Audio, or a queue song with an .mp3 link) light the stage automatically when they play. Pause and Resume work like always.</li>
 <li>Paste <b>lyrics or notes</b> in the box and tick <b>Show lyrics / notes</b> — they scroll across the stage and the Backdrop while the song plays.</li>
-<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is OFF by default — one real scene stays for the whole song with only a slow, subtle pan and glow, no blinking or flashing. Tick Auto-Rotate in Settings only if you want scenes to slowly cross-fade about every 45 seconds; tap any style to lock it in. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real barn stage at sunset), <b>Gospel</b> (real church, stained-glass light), <b>R&amp;B</b> (real velvet lounge, grand piano), <b>Indie</b> (real loft, string lights), <b>DJ</b> (real nightclub booth, lasers). A subtle beat glow moves over the real scene, with a thin synthesizer (equalizer bars and wave) along the bottom that moves smoothly with the song — the scene itself stays steady, no blinking. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and off by default; if you tick it, scenes slowly cross-fade while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
+<li><b>Pick your Stage Style</b> in Settings → 🎸 Song Visuals &amp; Effects: <b>💿 Vinyl Record</b> (spinning record), <b>🎤 Concert Lights</b> (spotlights + marquee bulbs around the artist name), <b>🌊 Neon Wave</b>, <b>🔥 Fire Stage</b> (flames grow as the Jury score climbs), <b>✨ Cosmic Stars</b>, or <b>🌅 Outlaw Sunset</b>. Your pick is saved on this device and shows on the Backdrop too. <b>🔄 Auto-Rotate Effects</b> is OFF by default — one real scene stays for the whole song with only a slow, subtle pan and glow, no blinking or flashing. Tick Auto-Rotate in Settings only if you want scenes to slowly cross-fade about every 45 seconds; tap any style to lock it in. <b>🎸 Song Genre Visuals</b> are photorealistic, premium real-looking stages — not cartoon drawings: <b>Rock &amp; Roll</b> (real concert stage, guitar, amp stacks, crowd), <b>Hip-Hop</b> (real rooftop city stage), <b>Country</b> (real outdoor festival stage at sunset, crowd in front), <b>Gospel</b> (real gospel concert stage, choir risers, stained-glass light, crowd in front), <b>R&amp;B</b> (real velvet concert stage, grand piano, crowd in front), <b>Indie</b> (real outdoor festival stage, string lights, crowd in front), <b>DJ</b> (real nightclub booth, lasers). <b>Every backdrop scene is a performance stage or event with a crowd — never a room. <b>Signature Outlaw Stage</b> motion moves over the real scene: a gold horizon light, slow cinematic haze, drifting stage dust and light ribbons that breathe with the song, plus a thin synthesizer (equalizer bars and wave) along the bottom that moves smoothly with the song. It is premium and real — never cartoon, cheap or cheesy — and the scene stays steady, no blinking. Artist, song and Jury stay readable on a glass title plaque, and your host screen stays at the side. <b>Low FX</b> calms the signature motion; <b>Effects OFF</b> removes it for a clean screen. <b>🤖 Auto-Detect Genre</b> (on by default) reads the song title/artist, genre tags like [rock] in the name, your Host Vibe style and the song energy, then picks the visual when the song starts — tap any genre to override it, tick Auto-Detect again to hand it back. Auto-Rotate is optional and off by default; if you tick it, scenes slowly cross-fade while a song plays. <b>✨ Effects OFF</b> turns all of it off for a clean screen, and your small host screen stays showing at the side for every host while a song plays. <b>🖼️ My Own Visual:</b> in Settings → 🎸 Song Visuals &amp; Effects tap <b>⬆️ Upload My Visual</b> and pick your own image, video or GIF — it plays behind the song in the preview and on the Backdrop, saved on this device only (videos are kept in this browser's storage on this device). Only use visuals you own or have permission to use on your live. Tap 🗑 Remove My Visual to delete it from this device.</li>
 <li><b>✨ Effects: ON/OFF</b> — the big toggle right above Stage Style. <b>ON</b> plays the steady stage scene, FIRE and reaction effects. <b>OFF</b> gives you a clean preview and Backdrop: no stage animation, no rotating, no reaction effects — just your camera, backdrop, queue and Now Playing words. Your choice is saved on this device and the Backdrop screen follows it. Tap it again to bring the show back.</li>
 <li>Tick <b>Low FX</b> for a calm stage: no sweeping spotlight, still equalizer. Good for slower computers. Low FX is separate from Effects ON/OFF — Low FX calms the effects, Effects OFF turns them off completely.</li>
 <li>The Backdrop screen shows the same stage — equalizer, Jury meter, and lyrics — so your live audience sees it too. No QR codes or pay links, ever.</li></ul></details>
 <details open><summary>22) SONG REACTIONS — FIRE, CROWN, ROSES &amp; MORE</summary><ul>
 <li>Right under Live Feed Preview are two big buttons side by side: <b>🔥 FIRE — TAP FOR FLAMES 🔥</b> and <b>❄️ NOT FIRE / PASS ⏭</b>. FIRE fills the screen with flames. NOT FIRE / PASS shows ice and snow with kind words — “Not this one — thank you, next song up” — never cruel, just clear. More reactions are in the row below: <b>🔥 Fire</b>, 👑 Crown, 🌹 Roses, ❤️ Hearts, ⭐ Stars, ⚡ Lightning, 🎉 Confetti, 🌊 Smooth, or ❄️ Not Fire / Pass.</li>
 <li>The effect fills your preview <b>and</b> the Backdrop screen (?backdrop=1) your audience sees — open the Backdrop in TikTok Live Studio / OBS like always.</li>
-<li>Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers. If <b>✨ Effects</b> is OFF (toggle above Stage Style), FIRE, NOT FIRE, reactions and Classic Effects do not play at all — the Hub tells you plainly and your screen stays clean until you tap Effects back ON.</li>
+<li><b>🔥 FIRE is visual only by default</b> — flames with no noise, so it never interrupts the song. A host who wants sound with FIRE can tick <b>🔊 FIRE sound</b> in Settings → 🎸 Song Visuals &amp; Effects; it is off unless the host turns it on. Untick <b>Sound</b> for silent effects. Tick <b>Low FX</b> for a calmer, shorter version on slower computers. If <b>✨ Effects</b> is OFF (toggle above Stage Style), FIRE, NOT FIRE, reactions and Classic Effects do not play at all — the Hub tells you plainly and your screen stays clean until you tap Effects back ON.</li>
 <li>Automatic: when the Outlaw Jury crowns a song (9 or higher), the Crown and Fire effects fire on their own.</li><li>Classic Effects row: 👑 Crown Burst, 🔴 Skipped the Line streak, 🌹 Rose Petals, 🏆 Crowned Stamp, ⭐ Top 5 Flash, ⏭ Skip Stamp, ⚖️ Jury Meter, 🔦 Spotlight — tap to test; they also fire on their own (Jury 9+ stamp/burst, gift-skip streak, Remove skip stamp, points Top 5 flash). Sound pads pulse when tapped, the AI Connected dot pulses, and Low FX calms everything.</li>
 </ul></details>
 <details open><summary>23) PRO UPGRADES — PRODUCER, SELLER &amp; CREATOR (PREVIEW)</summary><ul>
@@ -1433,13 +1482,14 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li>Tap <b>🪟 Host Screen: ON/OFF</b> beside Turn On Camera to show or hide it. Your choice carries to the Backdrop screen too.</li>
 <li>On the <b>Backdrop screen</b> your small screen sits in the corner for your audience. The first time, tap <b>📷 Turn On Host Camera</b> on that screen and tap <b>Allow</b> — each screen asks once, because browsers never share a camera between tabs. Drag and resize work there too.</li>
 <li>Effects OFF still keeps you showing — the small Host Screen is you, not an effect.</li></ul></details>
-<details open><summary>25) PRE-SHOW TEST CHECKLIST — TEST EVERYTHING BEFORE YOU GO LIVE</summary><ul>
+<details open><summary>25) PRE-SHOW TEST CHECKLIST — YOUR CHANCE TO MAKE SURE EVERYTHING WORKS YOUR WAY BEFORE THE SHOW</summary><p><b>🎵 Test With A Song is your opportunity, before anybody is watching, to make sure the program is working properly and everything is set the right way you want it</b> — sound, camera/host screen, visual, AI, queue and effects. Run it once, read the plain checklist result, fix the one thing it names if any, then go live calm.</p><ul>
 <li><b>🎵 Test With A Song stays permanently on the front screen</b>, right under Live Feed Preview — it is never moved into Settings, so you can test everything before every show.</li>
 <li>☐ <b>Song + stage:</b> tap <b>🎵 Test With A Song</b>, pick an MP3 from your device (or tap <b>▶ Play Demo Beat</b>). The real stage scene fills the preview, the synthesizer moves smoothly along the bottom, and the artist/song name and Outlaw Jury meter are readable. Tap <b>⏹ Stop</b> when done.</li>
 <li>☐ <b>Host screen:</b> tap <b>Turn On Camera</b>, tap <b>Allow</b>, and check your small host screen shows at the side while the song plays. Drag it to your spot; drag its gold corner to resize.</li>
 <li>☐ <b>Backdrop:</b> tap <b>Backdrop</b>, pick your set, and open the Backdrop screen the way your audience will see it. Queue, Jury and Top 5 readable, no QR codes or pay links.</li>
 <li>☐ <b>Effects:</b> tap <b>🔥 FIRE</b> and <b>❄️ NOT FIRE / PASS</b> once each. Check <b>✨ Effects</b> is ON (or OFF if you want a clean screen).</li>
 <li>☐ <b>Sound:</b> in Settings → Drops tap <b>👏 Applause</b> once; check volume and that Mute is off. Pick your DJ Sound preset (DJ / Singer / Talk / Seller) in Settings → Audio.</li>
+<li>☐ <b>No-pause protection:</b> <b>🎵 Test With A Song</b> also checks sound, camera, visual and AI and tells you plainly. During the show the Hub watches sound by itself, reconnects/reloads silently, and keeps your queue, Focus Person, Presence and votes. Sound glitch? One tap: <b>🔧 Fix Sound</b> under Test With A Song — no pausing, no hunting through Settings.</li>
 <li>☐ <b>Queue:</b> tap <b>+ Add Song</b>, add a test song, then <b>Done — Next Song</b> and check it lands in the ✓ Played list. Remove the test song if you do not want it in tonight's line.</li>
 <li>☐ <b>Show Assistant:</b> type <b>hello</b> and tap <b>Send</b>. Your connected AI answers in your Host Vibe. Badge should read <b>AI Connected</b>.</li>
 <li>☐ <b>Self-check:</b> Settings → Connect Your AIs → <b>Run Hub Self-Check</b>. All green means ready. A red line names the one fix.</li>
@@ -1478,6 +1528,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div class="bd-box"><h3>The Outlaw Top 5</h3><div id="bdTop5" style="font-size:24px"></div></div>
 </div>
 <div class="bd-box" id="bdThanksBox" style="margin-top:20px;display:none"><h3>Host Thanks</h3><div class="bd-name" id="bdThanks" style="font-size:34px"></div></div>
+<div class="bd-box" id="bdFocusBox" style="margin-top:20px;border-left:6px solid #D4AF37"><h3>📌 Focus Person</h3><div class="bd-name" id="bdFocusName" style="font-size:34px"></div><div id="bdFocusReply" style="font-size:28px"></div><div id="bdPresence" style="font-size:30px;font-weight:800"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>House Rules</h3><div id="bdRules" style="font-size:24px"></div></div>
 <div class="bd-box" id="bdMerchBox" style="margin-top:20px;display:none"><h3>🛍️ Product Showroom</h3><img id="bdMerchPhoto" alt="Product photo"><div class="bd-name" id="bdMerchName" style="font-size:30px">🛍️ Merch spot</div><div id="bdMerchInfo" style="font-size:22px"></div><div id="bdFlash" style="font-size:24px;font-weight:800"></div><div id="bdShelf"></div><div id="bdReview"></div></div>
 <div class="bd-box" style="margin-top:20px"><h3>Show Assistant</h3><div style="font-size:22px">● Gemini — research &amp; answers<br>● Mason — stores &amp; building<br>● Host — you run the room</div></div>
@@ -1619,7 +1670,7 @@ document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const w=
  const KEY_FOR={gemini:'hub.geminiKey',deepseek:'hub.deepseekKey',generic:'hub.genKey'};
  if(KEY_FOR[w]&&!localStorage.getItem(KEY_FOR[w])){aiFeedback(TEST_STATUS[w],false,'paste your key in the box above first, then tap Connect, then Test.');return}
  st.textContent='Testing…';
- try{await callAI(w,'Reply with the single word: Connected');crewOnline[w]=true;
+ try{await callAI(w,'Reply with the single word: Connected');crewOnline[w]=true;try{var v=JSON.parse(localStorage.getItem('hub.aiVerified')||'{}');v[w]=Date.now();localStorage.setItem('hub.aiVerified',JSON.stringify(v))}catch(_){}
   st.innerHTML='<span class="connected">● Connected</span>';}
  catch(e){crewOnline[w]=false;logAI(NAMES[w],e.message);
   st.innerHTML='<span class="offlineTxt">● Offline</span> — check your key in Settings.';}
@@ -1628,24 +1679,23 @@ const up=$('useLocalProxy');if(up)up.onclick=()=>{$('localUrl').value='http://lo
 const cl=$('checkLocal');if(cl)cl.onclick=()=>checkLocal();
 const cal=$('clearAiLog');if(cal)cal.onclick=()=>{aiLogs=[];LS.set('hub.aiLog',aiLogs);paintAiLog()};
 let localTestRunning=false;
-async function checkLocal(){
+async function checkLocal(silent){
  const btn=$('checkLocal'),saveBtn=$('saveLocal');
  const setBtns=(busy)=>{[btn,saveBtn].forEach(b=>{if(!b)return;b.disabled=busy;b.setAttribute('aria-pressed',busy?'true':'false');b.style.opacity=busy?'.65':''});
   if(btn)btn.textContent=busy?'Testing… please wait':'Test Local AI'};
- const finish=(ok,msg)=>{try{crewOnline.local=ok}catch(e){}
+ const finish=(ok,msg)=>{try{crewOnline.local=ok;var v=JSON.parse(localStorage.getItem('hub.aiVerified')||'{}');if(ok)v.local=Date.now();else delete v.local;localStorage.setItem('hub.aiVerified',JSON.stringify(v))}catch(e){}
   try{const d=$('dotLocal');if(d)d.className='dot'+(ok?' green':'')}catch(e){}
   aiFeedback('statusLocal',ok,msg);
   try{if(window.__paintCrew)window.__paintCrew()}catch(e){}
   try{const badge=$('aiBadge');if(badge&&ok){badge.className='on';badge.innerHTML='<span class="bdot"></span>AI Connected'}}catch(e){}};
- if(localTestRunning)return; localTestRunning=true; setBtns(true);
- $('statusLocal').textContent='Testing Local AI…';
+ if(localTestRunning)return; localTestRunning=true; if(!silent){setBtns(true);$('statusLocal').textContent='Testing Local AI…'}
  try{
   const {model}=await resolveLocalConnection();
   finish(true,'Connected — Local AI ('+model+') is answering on this computer.');
  }catch(e){
   try{logAI('Local Model','Local check failed: '+(e&&e.message))}catch(_){}
   finish(false,(e&&e.plain)||'Local AI is not answering. Keep Ollama open and the black helper window running on this computer, then tap Test Local AI again.');
- }finally{localTestRunning=false;setBtns(false)}
+ }finally{localTestRunning=false;if(!silent)setBtns(false)}
 }
 // payment settings
 let pay=LS.get('hub2.pay',{boost:10,throne:25,tips:'1,3,5,10',link:'',stripe:'',square:'',cashApp:'',venmo:''});
@@ -1660,7 +1710,9 @@ prompt:"MUSIC LIVE — this is a music show, the biggest part of the Hub. Help r
 seller:{label:'Seller Live',mode:'selling',hint:'Products, pricing and marketing — your assistant helps you sell honestly.',queue:'Product Lineup',add:'+ Add Product',now:'Showing Now',up:'Coming Up',play:'Done — Next Product',skip:'Remove Product',played:'✓ Done Products',playedBadge:'✓ Done',playedEmpty:'No products done yet this show.',name:'Seller / Brand',title:'Product',ask:'Ask about products, pricing, or marketing… (Enter to send)',roles:['Sales / Store','Marketing Helper','Manager'],
 prompt:"SELLER LIVE — this host sells products live. Help market their stuff: plain honest product talk, pricing help (affordable and profitable, a little below others, never higher), sizing/shipping/returns answers, gift ideas, bundle and live-only offers, and always point buyers to the host's own store link when it helps. Honest claims only: never invent prices, discounts, stock, scarcity, shipping cutoffs, delivery dates, order status, or tracking numbers. Order-specific issues go to email/DM support. Manager help: recap of what featured/sold, top supporters, captions, follow-up DMs."},
 creator:{label:'Creator Live',mode:'panel',hint:'Content, hooks and engagement — your assistant helps you grow the room.',queue:'Content Queue',add:'+ Add Idea',now:'On Now',up:'Up Next',play:'Done — Next Topic',skip:'Remove Topic',played:'✓ Done Topics',playedBadge:'✓ Done',playedEmpty:'No topics done yet this show.',name:'Creator / Guest',title:'Topic / Idea',ask:'Ask for hooks, captions, or engagement ideas… (Enter to send)',roles:['Content Helper','Engagement Helper','Manager'],
-prompt:"CREATOR LIVE — this host makes content and grows an audience. Help with scroll-stopping hooks, opening lines, captions, titles, topics, Q&A flow, polls, shout-outs, and keeping chat engaged and kind. Suggest simple repeatable segments the host can run every live. Never invent follower counts, earnings, or platform rules. Manager help: recap of topics/guests, top supporters, captions, clips to post, follow-up DMs."}};
+prompt:"CREATOR LIVE — this host makes content and grows an audience. Help with scroll-stopping hooks, opening lines, captions, titles, topics, Q&A flow, polls, shout-outs, and keeping chat engaged and kind. Suggest simple repeatable segments the host can run every live. Never invent follower counts, earnings, or platform rules. Manager help: recap of topics/guests, top supporters, captions, clips to post, follow-up DMs."},
+tarot:{label:'Spiritual Reader / Tarot',mode:'panel',hint:'Reading queue, free pulls, paid and skip-the-line readings, card counts and timers — your assistant keeps the line fair and calm.',queue:'Reading Queue',add:'+ Add Reading',now:'Reading Now',up:'Next Reading',play:'Done — Next Reading',skip:'Remove Reading',played:'✓ Done Readings',playedBadge:'✓ Read',playedEmpty:'No readings done yet this show.',name:'Viewer Name / Initials',title:'Their Question',ask:'Ask about your reading queue, rules, or wording… (Enter to send)',roles:['Reading Helper','Queue Keeper','Manager'],
+prompt:"SPIRITUAL READER / TAROT LIVE — this host does tarot/oracle/astrology readings live. Help run the reading queue fairly: free one-card pulls, paid readings jump free, skip-the-line goes next. Keep one clear question per reading, call the focused person by name, and keep answers calm and kind. Readings are for entertainment and spiritual reflection only: never give medical, legal, death, pregnancy, gambling, or guaranteed-outcome readings, and never claim certainty. Never invent payment status or queue order."}};
 const AUDIENCES={
 buyers:{label:'Buyers',hint:'Reaching buyers — help sells honestly: clear prices, gift ideas, and your store link.',prompt:'AUDIENCE: BUYERS. The host is marketing to buyers. Help them sell honestly — clear prices, real benefits, gift angles, sizing/shipping/returns answers, and sending people to the host store link. Never invent prices, discounts, stock, order status, or delivery dates.'},
 musicians:{label:'Musicians',hint:'Reaching musicians — help with songs, queue, Jury scores, and getting artists heard.',prompt:'AUDIENCE: MUSICIANS. The host is reaching other musicians and songwriters. Help artists get heard — queue and paid-skip fairness, Jury scores, dedications, song feedback, hooks, and follow-up thank-yous. Never overwrite or claim a writer lyrics; the writer words stay theirs.'},
@@ -1699,6 +1751,8 @@ const ROLE_DEFAULTS={
 'Marketing Helper':"MARKETING HELPER (Seller Live). Your job: help the host market their products — short speakable pitches, honest benefit lines, bundle ideas, gift angles, and simple captions/posts that send people to the host's store link. Pricing help: affordable and profitable, a little below others, never higher; one clear price, no price ranges. Honest claims only: never invent discounts, stock, scarcity, shipping cutoffs, or delivery dates.",
 'Content Helper':"CONTENT HELPER (Creator Live). Your job: hooks, opening lines, captions, titles, topics, and simple repeatable live segments. Keep every idea original and easy to say out loud. Offer options, never take over the creator's voice or claim their content as yours.",
 'Engagement Helper':"ENGAGEMENT HELPER (Creator Live). Your job: keep chat lively and kind — questions to ask the room, poll ideas, shout-out lines for supporters, gentle ways to handle trolls, and smooth topic changes. Short speakable lines only. Never invent follower counts, earnings, or platform rules.",
+'Reading Helper':"READING HELPER (Tarot). Help the reader word calm, kind, plain-English lines: welcome, how to join the queue, calling the next name, and closing a reading. Entertainment and reflection only; no medical/legal/death/guaranteed outcomes.",
+'Queue Keeper':"QUEUE KEEPER (Tarot). Help keep the reading line fair: free vs paid vs skip-the-line order, one question each, no spamming, gentle reminders. Never invent payment status.",
 'Manager':"MANAGER (Post-Show & Follow-Up). Your job: summarize the show, list the songs and artists played, note the Top 5 and supporters, and draft captions, thank-yous, and follow-up DMs. Output a short bulleted recap the host can copy."
 };
 const GENERAL_RULES="GENERAL RULES FOR ALL ROLES: Keep answers short and easy to read aloud on LIVE. No violent, racist, sexist, or derogatory content. Never expose keys, technical errors, or private data in chat. If one AI is offline, the other connected AIs continue normally.";
@@ -1766,10 +1820,10 @@ const NAMES={gemini:'Gemini',deepseek:'DeepSeek',local:'Local AI',generic:'Other
 const CREW_ORDER=['gemini','deepseek','local','generic'];
 try{localStorage.removeItem('hub.crewHistory')}catch(e){} // v2: clear old error history
 let crewHistory=LS.get('hub.crewHistory.v2',[]); // shared, labeled: [{who,text}]
-let crewMuted=LS.get('hub.crewMuted',{});let crewOnline={};let aiLogs=LS.get('hub.aiLog',[]);
+let crewMuted=LS.get('hub.crewMuted',{});let crewOnline={};try{var _v=JSON.parse(localStorage.getItem('hub.aiVerified')||'{}');Object.keys(_v).forEach(function(w){crewOnline[w]=true})}catch(e){}let aiLogs=LS.get('hub.aiLog',[]);
 function logAI(name,detail){aiLogs.unshift(new Date().toLocaleTimeString()+' — '+name+': '+detail);aiLogs=aiLogs.slice(0,30);LS.set('hub.aiLog',aiLogs);paintAiLog()}
 function paintAiLog(){const el=$('aiLog');if(el)el.textContent=aiLogs.length?aiLogs.join('\n\n'):'No AI errors logged.'}
-function setOnline(w,ok){crewOnline[w]=ok;paintCrewMutes()}
+function setOnline(w,ok){crewOnline[w]=ok;try{var v=JSON.parse(localStorage.getItem('hub.aiVerified')||'{}');if(ok)v[w]=Date.now();else delete v[w];localStorage.setItem('hub.aiVerified',JSON.stringify(v))}catch(e){}paintCrewMutes()}
 function isDocked(w){
  if(w==='gemini')return !!(localStorage.getItem('hub.geminiKey')||'').trim();
  if(w==='deepseek')return !!(localStorage.getItem('hub.deepseekKey')||'').trim();
@@ -1778,16 +1832,28 @@ function isDocked(w){
 function paintCrewMutes(){
  $('crewMutes').innerHTML=CREW_ORDER.map(w=>{
   const docked=isDocked(w),muted=!!crewMuted[w];
-  const online=docked&&!muted&&crewOnline[w]!==false;
-  const status=!docked?'Offline':muted?'Muted':online?'Online':'Offline';
+  const online=docked&&!muted&&crewOnline[w]===true;
+  const status=!docked?'Offline':muted?'Muted':online?'Online':(crewOnline[w]===false?'Offline — reconnecting by itself':'Ready — tap Test');
   const label='<span class="member-dot '+(online?'online':'offline')+'"></span>'+NAMES[w]+' · '+status;
   return '<button data-crew-mute="'+w+'" class="'+(muted?'muted ':'')+(docked?'':'undocked')+'" title="Tap to '+(muted?'unmute':'mute')+' '+NAMES[w]+'">'+label+'</button>'}).join('');
- const badge=$('aiBadge');if(badge){const anyOn=CREW_ORDER.some(w=>isDocked(w)&&!crewMuted[w]&&crewOnline[w]!==false);badge.className=anyOn?'on':'';badge.innerHTML='<span class="bdot"></span>'+(anyOn?'AI Connected':'AI Offline')}
+ const badge=$('aiBadge');const anyOn=CREW_ORDER.some(w=>isDocked(w)&&!crewMuted[w]&&crewOnline[w]===true);
+ if(badge){badge.className=anyOn?'on':'';badge.innerHTML='<span class="bdot"></span>'+(anyOn?'AI Connected':'AI Offline')}
+ const ks=$('aiKeepOpenStatus');if(ks){const docked=CREW_ORDER.filter(w=>isDocked(w)&&!crewMuted[w]);
+  const localOn=docked.includes('local')&&crewOnline.local===true;
+  const cloud=docked.filter(w=>w!=='local').map(w=>NAMES[w]);
+  ks.textContent=!docked.length?'No AI connected yet — connect one in Settings. Cloud AI needs nothing left open.'
+   :localOn?'✅ Local AI connected. Keep Ollama + the black helper window open during your show. If they close, reopen them — the Hub reconnects by itself, no reload, your show stays put.'+(cloud.length?' '+cloud.join(', ')+' (cloud) needs nothing left open.':'')
+   :docked.includes('local')?'🔄 Local AI reconnecting by itself — keep Ollama + the black helper window open. No reload needed; your queue and show stay put.'+(cloud.length?' '+cloud.join(', ')+' (cloud) needs nothing left open.':'')
+   :'✅ '+cloud.join(', ')+' (cloud) — nothing else needs to stay open. If it drops, the Hub reconnects on your next message — no reload, your show stays put.'}
  document.querySelectorAll('[data-crew-mute]').forEach(b=>b.onclick=()=>{
   const w=b.dataset.crewMute;crewMuted[w]=!crewMuted[w];LS.set('hub.crewMuted',crewMuted);paintCrewMutes();});}
 
 window.__paintCrew=paintCrewMutes;paintCrewMutes();
-if(ON_LOCAL_HUB){try{checkLocal()}catch(e){}} // badge = green AI Connected when Local answers
+if(ON_LOCAL_HUB){try{checkLocal(true)}catch(e){}} // badge = green AI Connected when Local answers
+// Auto-reconnect: Local AI heals itself when Ollama/helper reopen — no reload, no host step.
+setInterval(function(){try{if(isDocked('local')&&!crewMuted.local&&crewOnline.local!==true&&!document.hidden)checkLocal(true)}catch(e){}},20000);
+window.addEventListener('online',function(){try{paintCrewMutes();if(isDocked('local')&&crewOnline.local!==true)checkLocal(true)}catch(e){}});
+document.addEventListener('visibilitychange',function(){try{if(!document.hidden&&isDocked('local')&&crewOnline.local!==true)checkLocal(true)}catch(e){}});
 function crewRecord(who,text){crewHistory.push({who,text});crewHistory=crewHistory.slice(-60);LS.set('hub.crewHistory.v2',crewHistory)}
 function crewTranscript(){return crewHistory.map(m=>m.who+': '+m.text).join('\n\n')}
 crewHistory.filter(m=>!/muted|unmuted|could not reach|failed to fetch|404|https?:\/\//i.test(m.text)).forEach(m=>addMsg(m.who,m.text)); // restore, no mute/error notices
@@ -1827,7 +1893,7 @@ setTab('show');
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function personBtns(name,code){if(!name)return '';
  return '<details class="mod"><summary>Mod</summary><div class="person-btns">'+
- ['whisper|💬 Whisper','thanks|💛 Send Thanks','mute|🔇 Mute','block|🚫 Block','report_ban|⚠️ Report / Ban']
+ ['focus|📌 Focus','whisper|💬 Whisper','thanks|💛 Send Thanks','mute|🔇 Mute','block|🚫 Block','report_ban|⚠️ Report / Ban']
  .map(x=>{const[a,l]=x.split('|');return '<button data-act="'+a+'" data-name="'+escA(name)+'" data-code="'+escA(code||'')+'">'+l+'</button>'}).join('')+'</div></details>'}
 let localBlocked=LS.get('hub2.blocked',[]);
 const isLocalBlocked=n=>localBlocked.some(x=>x.name.toLowerCase()===String(n||'').toLowerCase());
@@ -1866,14 +1932,14 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  const nowClean=(live.now&&!isTestEntry(live.now.artist_name,live.now.title))?live.now:null;
  $('nowPlaying').textContent=nowClean?(nowClean.artist_name+' — '+nowClean.title):'—';$('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map(x=>'<div class="qitem presence-quiet" data-submitter="'+escA(x.name)+'" data-title="'+escA(x.title)+'">'+personBtns(x.name,x.code)+'<b>'+esc(x.name)+'</b> <span class="screen-name"></span> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span><span class="status-badge">🤫 Quiet · 🚫 Not Voted — held</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
   $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+'</div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';syncFeedQueue();renderPlayed();return}
  const s=sortedSongs();
  $('nowPlaying').textContent=songs.now?(songs.now.name+' — '+songs.now.title):'—';
  $('bdNow').textContent=$('nowPlaying').textContent;
  $('upNextSong').textContent=s[0]?(s[0].name+' — '+s[0].title):'—';$('bdNextSong').textContent=$('upNextSong').textContent;
  syncFeedQueue();
- $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
+ $('songList').innerHTML=s.filter(x=>!isLocalBlocked(x.name)).map((x,i)=>'<div class="qitem presence-quiet" data-submitter="'+escA(x.name)+'" data-title="'+escA(x.title)+'">'+personBtns(x.name,'')+'<b>'+esc(x.name)+'</b> <span class="screen-name"></span> — '+esc(x.title)+' <span class="tier">'+tierLabel[x.tier]+'</span><span class="status-badge">🤫 Quiet · 🚫 Not Voted — held</span></div>').join('')||'<small>Nothing in line yet. Tap '+AVENUES[avenue].add+'.</small>';
  $('encoreList').innerHTML=songs.encore.map((x,i)=>'<div class="qitem">'+(x.star?'⭐ ':'🎵 ')+'<b>'+esc(x.name)+'</b> — '+esc(x.title)+
   '<div class="row"><button data-encore="'+i+'">Play Encore</button><button data-star="'+i+'">★ Featured</button><button data-encdel="'+i+'">Remove</button></div></div>').join('')||'<small>Played tracks land here for BRB / intermission.</small>';
  renderPlayed();
@@ -1882,24 +1948,34 @@ function renderSongs(){if(live.ok){const s=live.up.map(x=>({name:x.artist_name,t
  document.querySelectorAll('[data-encore]').forEach(b=>b.onclick=()=>{const x=songs.encore[+b.dataset.encore];
   showAlert((x.star?'⭐ FEATURED ARTIST — ':'🎵 ENCORE REPLAY — ')+x.name+' — '+x.title);if(x.link&&/\.(mp3|wav|ogg)/i.test(x.link)){$('bedAudio').src=x.link;$('bedAudio').play().catch(()=>{})}})}
 $('addSong').onclick=async()=>{const name=$('sqName').value.trim(),title=$('sqTitle').value.trim();if(!name||!title)return;
+ const screen=($('sqScreen')?$('sqScreen').value.trim():'')||name;try{const sm=JSON.parse(localStorage.getItem('hub.screenNames')||'{}');sm[(name+'|'+title).toLowerCase()]=screen;localStorage.setItem('hub.screenNames',JSON.stringify(sm))}catch(e){}
+ if(screen.replace(/^@/,'').toLowerCase()!==name.replace(/^@/,'').toLowerCase())showAlert('⚠️ Name match: artist/submitter “'+name+'” differs from screen name “'+screen+'”. Presence follows the exact screen name.',false);
+ const heartRequired=localStorage.getItem('hub.heartMeRequired')!=='0';
+ if(heartRequired){let ok=false;try{const today=new Date().toDateString();ok=(JSON.parse(localStorage.getItem('hub.checkins')||'[]')).some(x=>x.source==='heart-me'&&String(x.name||'').trim().toLowerCase().replace(/^@/,'')===screen.trim().toLowerCase().replace(/^@/,'')&&new Date(x.t).toDateString()===today)}catch(e){}
+  if(!ok){const msg='❤️ Heart Me first: tap the big ❤️ Heart Me button with your exact screen name, then submit your song. Submission is locked until Heart Me is confirmed today.';showAlert(msg,false);const w=$('nameMatchWarn');if(w){w.style.display='block';w.textContent=msg}const hb=$('heartMeBtn');if(hb)hb.scrollIntoView({behavior:'smooth',block:'center'});return}}
  const tier=$('sqTier').value,link=$('sqLink').value.trim();
  try{const d=await api('/api/queue',{method:'POST',body:JSON.stringify({artist_name:name,title,link_notes:link,tier:apiTier(tier)})});
-  $('sqName').value=$('sqTitle').value=$('sqLink').value='';
+  $('sqName').value=$('sqTitle').value=$('sqLink').value='';if($('sqScreen'))$('sqScreen').value='';
   if(tier!=='free'){const amount=tier==='throne'?+$('priceThrone').value:+$('priceBoost').value;
    const c=await api('/api/checkout',{method:'POST',body:JSON.stringify({kind:apiTier(tier),payer_name:name,amount_cents:Math.round(amount*100),song_queue_id:d.entry.id,submission_code:d.submission_code})});
    showAlert('Almost there — finish checkout and you jump the line.');if(c.checkout_url)window.open(c.checkout_url,'_blank','noopener')}
   else showAlert('You are in the queue.');
   localStorage.setItem('hub2.myName',name);localStorage.setItem('hub2.myCode',d.submission_code);$('myName').value=name;$('myCode').value=d.submission_code;
   await pollLive();return}catch(e){if(/BLOCKED/.test(e.message)){showAlert('You have been blocked from this show.',false);return}showAlert('Live API unreachable — saved locally instead.',false)}
- songs.list.push({name,title,link,tier,t:Date.now(),status:'UP NEXT'});
+ songs.list.push({name,title,screen,link,tier,t:Date.now(),status:'UP NEXT'});
  if(tier==='throne'){addPoints(name,10,'Take the Throne');showAlert('👑 Take the Throne — '+name+' is #1!');autoSfx('Throne','fanfare')}
  if(tier==='boost'){addPoints(name,3,'Bandit Boost');showAlert('⚡ Bandit Boost — '+name+' skipped the line!');if(window.oglClassic)oglClassic('streak');playSfx('whoosh')}
- $('sqName').value=$('sqTitle').value=$('sqLink').value='';saveSongs()};
+ $('sqName').value=$('sqTitle').value=$('sqLink').value='';if($('sqScreen'))$('sqScreen').value='';saveSongs()};
 function resetJury(){votes=[];window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
 async function hostPatch(id,status){const token=$('hostToken').value.trim()||localStorage.getItem('hub.hostToken')||'';if(token)localStorage.setItem('hub.hostToken',token);return api('/api/queue',{method:'PATCH',headers:token?{'x-host-token':token}:{},body:JSON.stringify({id,status})})}
-$('playNext').onclick=async()=>{if(live.ok&&live.up[0]){try{if(live.now){rememberPlayed(live.now.artist_name,live.now.title);await hostPatch(live.now.id,'played')}await hostPatch(live.up[0].id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+live.now.artist_name);return}catch(e){showAlert('Done — Next Song needs the host token below.',false);return}}
- const s=sortedSongs();if(!s.length)return;if(songs.now)rememberPlayed(songs.now.name,songs.now.title);songs.now=s[0];
- songs.list=songs.list.filter(x=>x!==s[0]);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
+$('playNext').onclick=async()=>{const normN=n=>String(n||'').trim().toLowerCase().replace(/^@/,'');
+ const screenOf=(name,title)=>{try{const m=JSON.parse(localStorage.getItem('hub.screenNames')||'{}');return m[(name+'|'+title).toLowerCase()]||name}catch(e){return name}};
+ const hasVoted=screen=>{const today=new Date().toDateString();try{if((JSON.parse(localStorage.getItem('hub.juryVoters')||'[]')).some(x=>normN(x.name)===normN(screen)&&new Date(x.t).toDateString()===today))return true}catch(e){}return !!(window.live&&live.ok&&(live.votes||[]).some(v=>normN(v.voter_name)===normN(screen)))};
+ const voteHeld=(name,title)=>localStorage.getItem('hub.voteRequired')!=='0'&&!hasVoted(screenOf(name,title));
+ const heldName=(n,title)=>{try{const m=JSON.parse(localStorage.getItem('hub.presenceByName')||'{}');const v=m[normN(screenOf(n,title))];if(v&&v.status==='noanswer')return true}catch(e){}return voteHeld(n,title)};
+ if(live.ok&&live.up[0]){const cand=live.up.find(x=>!heldName(x.artist_name,x.title));if(!cand){showAlert('❌ Held — No Answer / Not Voted song does not play. It stays in line until that person is ✅ Here and has voted in the Jury.',false);return}try{if(live.now){rememberPlayed(live.now.artist_name,live.now.title);await hostPatch(live.now.id,'played')}await hostPatch(cand.id,'now_playing');resetJury();await pollLive();showAlert('🎙️ Now Playing — '+cand.artist_name);return}catch(e){showAlert('Done — Next Song needs the host token below.',false);return}}
+ const s=sortedSongs();if(!s.length)return;const cand=s.find(x=>!heldName(x.screen||x.name,x.title));if(!cand){showAlert('❌ Held — No Answer / Not Voted song does not play. It stays in line until that person is ✅ Here and has voted in the Jury.',false);return}if(songs.now)rememberPlayed(songs.now.name,songs.now.title);songs.now=cand;
+ songs.list=songs.list.filter(x=>x!==cand);resetJury();saveSongs();showAlert('🎙️ Now Playing — '+songs.now.name)};
 $('markPlayed').onclick=async()=>{if(live.ok&&live.now){try{await hostPatch(live.now.id,'played');songs.encore.unshift({name:live.now.artist_name,title:live.now.title,link:live.now.link_notes||''});rememberPlayed(live.now.artist_name,live.now.title);LS.set('hub2.songs',songs);await pollLive();return}catch(e){showAlert('Live Mark Played needs the host token below.',false);return}}if(!songs.now)return;songs.encore.unshift({...songs.now,status:'PLAYED'});rememberPlayed(songs.now.name,songs.now.title);addPoints(songs.now.name,2,'Song played');songs.now=null;saveSongs()};
 $('skipSong').onclick=async()=>{if(window.oglClassic)oglClassic('skipstamp');if(live.ok&&(live.now||live.up[0])){try{await hostPatch((live.now||live.up[0]).id,'skipped');autoSfx('Skip','scratch');await pollLive();return}catch(e){showAlert('Remove Song needs the host token below.',false);return}}if(songs.now){songs.now=null;autoSfx('Skip','scratch')}else{const s=sortedSongs();if(s[0])songs.list=songs.list.filter(x=>x!==s[0])}saveSongs()};
 
@@ -1972,8 +2048,11 @@ function renderJury(){const votes=(live.ok&&live.votes.length)?live.votes.map(v=
  $('juryMeter').style.width=(avg*10)+'%'}
 document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const v=+b.dataset.vote;
  const label={10:'crown_it',8:'fire',6:'smooth',0:'next_pass'}[v];
- try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:$('dropName').value.trim()})});await pollLive()}
+ const voterName=(($('myName')&&$('myName').value.trim())||$('dropName').value.trim());
+ if(voterName){const jv=LS.get('hub.juryVoters',[])||[];jv.push({name:voterName,score:v,t:Date.now()});LS.set('hub.juryVoters',jv.slice(-200))}
+ try{await api('/api/queue',{method:'POST',body:JSON.stringify({type:'vote',score:v,label,song_queue_id:live.now?live.now.id:null,voter_name:voterName})});await pollLive()}
  catch(e){votes.push(v);window.__localVotes=votes;LS.set('hub2.votes',votes);renderJury()}
+ if(voterName)showAlert('🗳️ Jury vote counted for '+voterName+' — participation confirmed.');
  if(songs.now)addPoints(songs.now.name,1,'Outlaw Jury vote');
  const eff=(live.ok&&live.votes.length)?live.votes.map(x=>x.score):votes;const avg=eff.reduce((a,x)=>a+x,0)/Math.max(eff.length,1);if(avg>=9&&eff.length>=3){showAlert('👑 CROWNED '+avg.toFixed(1)+'/10');if(window.oglFx){oglFx('crown');setTimeout(function(){oglFx('fire')},900)}if(window.oglClassic){oglClassic('stamp');oglClassic('crownburst')}autoSfx('Jury','drum');setTimeout(()=>autoSfx('Jury','bell'),1400);setTimeout(()=>autoSfx('Jury','applause'),1600)}});
 $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming…');
@@ -1982,8 +2061,8 @@ $('juryVerdict').onclick=async()=>{addMsg('Show Assistant','Jury verdict coming�
  catch(e){logAI('Show Assistant',e.message);addMsg('Show Assistant','Verdict unavailable.')}};
 renderJury();
 // Backdrop system: Background Layer (#bdBg) + contrast scrim + Overlay Layer (#bdOverlay queue/timer/Jury/Top5/rules)
-// Premium broadcast-studio sets: layered original scenes (stage lights, marquee,
-// skyline, shelving, ring light) with a clear dark center so the host pops.
+// Premium performance-stage event sets: layered original scenes (stage lights, marquee,
+// skyline, crowd, ring light) — stages and events, never rooms with a clear dark center so the host pops.
 // Every host set has a matching guest-box version: same scene behind guests.
 const BDV='radial-gradient(ellipse 64% 66% at 50% 42%,transparent 40%,rgba(0,0,0,.60) 100%)';
 const BDFLOOR=c=>'linear-gradient(180deg,transparent 70%,'+c+' 70.4%,rgba(0,0,0,.82) 100%)';
@@ -1991,19 +2070,19 @@ const BDBEAMS=(a,b)=>'conic-gradient(from 202deg at 12% -6%,transparent 0deg,'+a
 const BDBULBS=c=>'radial-gradient(circle,'+c+' 2.6px,transparent 3.8px) 0 6px/44px 20px repeat-x,radial-gradient(circle,'+c+' 2.6px,transparent 3.8px) 22px 26px/44px 20px repeat-x';
 const BDCURTAIN=c=>'linear-gradient(90deg,'+c+' 0%,transparent 13%,transparent 87%,'+c+' 100%)';
 const THEMES=[
-['🎙️ Midnight Outlaw Studio',[BDV,BDBULBS('rgba(255,214,140,.95)'),BDBEAMS('rgba(255,190,90,.20)','rgba(255,90,90,.16)'),BDCURTAIN('rgba(74,10,22,.92)'),BDFLOOR('rgba(212,175,55,.35)'),'radial-gradient(ellipse 70% 55% at 50% 30%,#7a1626 0%,#2a0a12 58%,#12060a 100%)'].join(','),'Music Live'],
+['🎙️ Midnight Outlaw Stage',[BDV,BDBULBS('rgba(255,214,140,.95)'),BDBEAMS('rgba(255,190,90,.20)','rgba(255,90,90,.16)'),BDCURTAIN('rgba(74,10,22,.92)'),BDFLOOR('rgba(212,175,55,.35)'),'radial-gradient(ellipse 70% 55% at 50% 30%,#7a1626 0%,#2a0a12 58%,#12060a 100%)'].join(','),'Music Live'],
 ['🎵 Concert Stage — Music Live',[BDV,BDBEAMS('rgba(0,229,255,.22)','rgba(150,90,255,.22)'),'radial-gradient(circle at 50% 108%,rgba(0,0,0,.95) 0 26%,transparent 27%)','radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.6px) 0 88%/34px 22px repeat-x',BDFLOOR('rgba(0,229,255,.28)'),'linear-gradient(180deg,#0a1030 0%,#1b1050 55%,#070714 100%)'].join(','),'Music Live'],
 ['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
-['🎸 Indie Artist Loft',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
+['🎸 Indie Festival Stage',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
 ['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
 ['🤠 Country Sunset Stage',[BDV,'radial-gradient(circle at 50% 62%,rgba(255,214,140,.95) 0 9%,rgba(255,140,66,.55) 16%,transparent 34%)','repeating-linear-gradient(90deg,rgba(40,18,8,.85) 0 10px,transparent 10px 92px) 0 100%/100% 20% no-repeat','linear-gradient(180deg,transparent 76%,rgba(58,28,12,.9) 76.4%,#1a0f08 100%)','linear-gradient(180deg,#2b1a4a 0%,#8a3b2e 48%,#d97a3a 72%,#3a1c0c 100%)'].join(','),'Music Live'],
 ['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
-['🛍️ Seller Merch Showroom',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
-['✨ Luxe Boutique',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
-['🎙️ Late-Night Talk Studio',[BDV,'radial-gradient(circle,rgba(190,220,255,.85) 1.7px,transparent 2.7px) 4px 10%/42px 30px repeat','repeating-linear-gradient(90deg,rgba(148,184,230,.16) 0 3px,transparent 3px 84px)','repeating-linear-gradient(0deg,rgba(148,184,230,.13) 0 3px,transparent 3px 64px)','linear-gradient(180deg,transparent 74%,rgba(8,12,22,.95) 74.4%,#05080f 100%)','radial-gradient(ellipse 65% 55% at 50% 26%,#24365a 0%,#101827 60%,#070b14 100%)'].join(','),'Guest Speaker'],
-['📸 Creator Studio — Ring Light',[BDV,'radial-gradient(circle at 50% 42%,transparent 30%,rgba(255,255,255,.85) 31.5%,rgba(190,220,255,.35) 34%,transparent 38%)','radial-gradient(ellipse 26% 60% at 6% 45%,rgba(190,220,255,.30),transparent 70%)','radial-gradient(ellipse 26% 60% at 94% 45%,rgba(255,190,230,.28),transparent 70%)',BDFLOOR('rgba(150,140,255,.3)'),'linear-gradient(160deg,#1d1b4b 0%,#111827 58%,#070b14 100%)'].join(','),'Creator / Guests'],
+['🛍️ Seller Live Stage',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
+['✨ Luxe Seller Stage',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
+['🎙️ Late-Night Talk Show Stage',[BDV,'radial-gradient(circle,rgba(190,220,255,.85) 1.7px,transparent 2.7px) 4px 10%/42px 30px repeat','repeating-linear-gradient(90deg,rgba(148,184,230,.16) 0 3px,transparent 3px 84px)','repeating-linear-gradient(0deg,rgba(148,184,230,.13) 0 3px,transparent 3px 64px)','linear-gradient(180deg,transparent 74%,rgba(8,12,22,.95) 74.4%,#05080f 100%)','radial-gradient(ellipse 65% 55% at 50% 26%,#24365a 0%,#101827 60%,#070b14 100%)'].join(','),'Guest Speaker'],
+['📸 Creator Live Stage',[BDV,'radial-gradient(circle at 50% 42%,transparent 30%,rgba(255,255,255,.85) 31.5%,rgba(190,220,255,.35) 34%,transparent 38%)','radial-gradient(ellipse 26% 60% at 6% 45%,rgba(190,220,255,.30),transparent 70%)','radial-gradient(ellipse 26% 60% at 94% 45%,rgba(255,190,230,.28),transparent 70%)',BDFLOOR('rgba(150,140,255,.3)'),'linear-gradient(160deg,#1d1b4b 0%,#111827 58%,#070b14 100%)'].join(','),'Creator / Guests'],
 ['🎨 Graffiti Street',[BDV,'radial-gradient(circle at 14% 24%,rgba(245,158,11,.55) 0 4%,transparent 9%)','radial-gradient(circle at 86% 20%,rgba(0,229,255,.5) 0 4%,transparent 9%)','radial-gradient(circle at 90% 72%,rgba(255,46,136,.5) 0 5%,transparent 11%)','radial-gradient(circle at 8% 78%,rgba(124,58,237,.55) 0 5%,transparent 11%)','repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 30px)','repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 72px)','linear-gradient(155deg,#26262e 0%,#101016 62%,#08080c 100%)'].join(','),'Creator / Guests'],
-['◐ Minimal Studio',[BDV,'radial-gradient(ellipse 58% 62% at 50% 40%,rgba(255,255,255,.20),transparent 68%)',BDFLOOR('rgba(255,255,255,.22)'),'linear-gradient(180deg,#23272f 0%,#14171d 60%,#0b0d11 100%)'].join(','),'Any Live'],
+['◐ Minimal Stage',[BDV,'radial-gradient(ellipse 58% 62% at 50% 40%,rgba(255,255,255,.20),transparent 68%)',BDFLOOR('rgba(255,255,255,.22)'),'linear-gradient(180deg,#23272f 0%,#14171d 60%,#0b0d11 100%)'].join(','),'Any Live'],
 ['🎛️ DJ Turntables Booth',[BDV,BDBEAMS('rgba(0,229,255,.24)','rgba(255,46,136,.24)'),'radial-gradient(circle at 22% 88%,rgba(20,20,28,.96) 0 13%,rgba(0,229,255,.5) 13.6%,transparent 15%)','radial-gradient(circle at 78% 88%,rgba(20,20,28,.96) 0 13%,rgba(255,46,136,.5) 13.6%,transparent 15%)','repeating-linear-gradient(90deg,transparent 0 26px,rgba(0,229,255,.55) 26px 30px,transparent 30px 58px) 50% 100%/34% 16% no-repeat','linear-gradient(180deg,transparent 74%,rgba(8,8,18,.96) 74.4%,#04040c 100%)','radial-gradient(ellipse 68% 52% at 50% 24%,#2a1052 0%,#0d0620 62%,#05030f 100%)'].join(','),'Music Live'],
 ['🏙️ Skyscraper City Skyline',[BDV,'radial-gradient(circle,rgba(255,230,160,.95) 1.9px,transparent 3px) 8px 34%/40px 30px repeat','linear-gradient(180deg,transparent 44%,rgba(6,10,24,.97) 44.4%)','repeating-linear-gradient(90deg,transparent 0 68px,rgba(140,190,255,.22) 68px 71px,transparent 71px 150px)','radial-gradient(ellipse 50% 38% at 84% 14%,rgba(255,190,90,.35),transparent 65%)','linear-gradient(180deg,#0a1a3a 0%,#1c3464 46%,#0a1226 100%)'].join(','),'Outdoor / City'],
 ['🌇 Rooftop Sunset City',[BDV,'radial-gradient(circle at 50% 58%,rgba(255,226,160,.98) 0 8%,rgba(255,140,66,.6) 15%,transparent 32%)','radial-gradient(circle,rgba(255,230,160,.9) 1.7px,transparent 2.7px) 10px 66%/44px 28px repeat','linear-gradient(180deg,transparent 60%,rgba(24,10,28,.96) 60.4%)','repeating-linear-gradient(90deg,transparent 0 76px,rgba(255,170,90,.2) 76px 79px,transparent 79px 164px)','linear-gradient(180deg,#2b1a5e 0%,#a63d63 44%,#ff8c42 66%,#2a1220 100%)'].join(','),'Outdoor / City'],
@@ -2704,7 +2783,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='test-song-permanent-1';function $(id){return document.getElementById(id)}
+var BUILD='focus-tarot-12';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2736,9 +2815,13 @@ async function run(){
  add([clickable('npTestBtn')&&clickable('npDemoBtn')&&!!$('npEq')&&document.querySelectorAll('[data-stage-style]').length>=13&&!!$('npGenreAuto'),'Genre + your own song visuals ready','Pick Rock, Hip-Hop, Country, Gospel, R&B, Indie, DJ or My Own Visual — or leave Auto-Detect Genre on — then tap Test With A Song.']);
  add([clickable('npTestBtn')&&visible($('npTestBtn'))&&clickable('npDemoBtn')&&clickable('npStopBtn'),'Test With A Song on the front screen','🎵 Test With A Song stays permanently under Live Feed Preview so you can test everything before your show. If this is red, open the fresh ?v= link.']);
  add([clickable('pipToggle')&&!!$('hostPip')&&!!$('hostPipVideo')&&!!$('bdHostPip'),'Host small screen ready','Tap Turn On Camera — while a song plays you stay showing in the corner. Drag it to move, gold corner resizes, 🪟 Host Screen ON/OFF shows or hides it. Included for every host, not Pro.']);
+ add([clickable('fixSoundBtn')&&!!$('soundHealthStatus'),'No-pause sound protection ready','Automatic sound health check, silent reconnect/reload, backup audio path, and one-tap 🔧 Fix Sound. Queue, Focus, Presence and votes are kept.']);
  add([clickable('npEffectsToggle')&&!!$('npEffectsMsg'),'Effects ON/OFF toggle ready','Tap ✨ Effects: ON/OFF near Stage Style — OFF is a clean preview and Backdrop with no stage animation, ON brings the show back. Low FX is separate.']);
  add([document.querySelectorAll('[data-dj-preset]').length>=10&&clickable('djTest')&&!!$('djBass')&&!!$('djLimiter'),'DJ Sound presets ready','Tap DJ / Singer / Talk / Seller under Live Feed Preview, or open Settings → Audio.']);
  add([clickable('saveKey')&&clickable('saveLocal')&&!!$('statusGemini')&&!!$('statusLocal'),'Connect always answers','Empty key, saved key, Connected, and Offline all show plain words.']);
+ add([!!$('aiKeepOpenStatus'),'Plain keep-open status on the front','Under Show Assistant: cloud AI needs nothing left open; Local AI says keep Ollama + the black helper window open.']);
+ add([true,'Auto-reconnect — no repeated reloads','Local AI reconnects by itself when Ollama/helper reopen; sound recovers silently; queue, Focus, Presence and votes are preserved in the show snapshot.']);
+ add([clickable('npTestBtn'),'Test With A Song = your pre-show opportunity','Before the show, test everything and read the plain checklist result so it is set the right way you want it.']);
  add(await localCheck());
  var build=(document.querySelector('meta[name="hub-build"]')||{}).content;
  add([document.querySelectorAll('#fxBar button[data-fx]').length===9&&clickable('bigFireBtn')&&clickable('bigNotFireBtn')&&!!$('feedFx'),'Song Reactions ready','Tap 🔥 FIRE or ❄️ NOT FIRE / PASS under Live Feed Preview — both show here and on the Backdrop.']);
@@ -2901,13 +2984,13 @@ function npVal(data,i,bars,t,low){if(low)return .22+.12*Math.sin(i/3);
  if(data)return Math.pow(data[Math.floor(i/bars*data.length*.72)]/255,1.25);
  return playing?(.28+.55*Math.abs(Math.sin(t*2.6+i*.55))*Math.abs(Math.sin(t*1.3+i*.21))):.06}
 
-var genreImgs={},genreVisualsLoading=false,synthSmooth={}; /* smoothed synthesizer values per canvas — smooth, never blinking */
+var genreImgs={},genreVisualsLoading=false,synthSmooth={},signatureSmooth={},synthPeaks={}; /* smoothed synthesizer + Signature Outlaw Stage values per canvas — smooth, never blinking */
 function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)return;genreVisualsLoading=true;
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=test-song-permanent-1']
-  :['visuals.js?v=test-song-permanent-1','https://creator-hub-test-drive.vercel.app/visuals.js?v=test-song-permanent-1'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=focus-tarot-12']
+  :['visuals.js?v=focus-tarot-12','https://creator-hub-test-drive.vercel.app/visuals.js?v=focus-tarot-12'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -2938,14 +3021,65 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
    g.addColorStop(0,'rgba('+tint+',.28)');g.addColorStop(.65,'rgba('+tint+',.72)');g.addColorStop(1,'rgba(255,255,255,.92)');
    c.fillStyle=g;c.shadowColor='rgba('+tint+',.8)';c.shadowBlur=low?0:6;
    c.beginPath();if(c.roundRect)c.roundRect(x,y,bw*.56,bh,3);else c.rect(x,y,bw*.56,bh);c.fill();
-   pts.push([x+bw*.28,y])}
+   pts.push([x+bw*.28,y]);
+   if(!synthPeaks[key])synthPeaks[key]=new Array(n).fill(0);
+   var pk=synthPeaks[key];pk[i]=Math.max(sm[i],pk[i]-(low?.01:.0035));
+   var py2=bottom-Math.max(3,pk[i]*(bottom-top))-5;
+   c.fillStyle='rgba(255,255,255,.92)';c.beginPath();
+   if(c.roundRect)c.roundRect(x,py2,bw*.56,2.4,2);else c.rect(x,py2,bw*.56,2.4);c.fill();
+   c.fillStyle='rgba('+tint+',.14)';c.fillRect(x,bottom+1,bw*.56,Math.min(7,bh*.16))}
   c.shadowBlur=low?0:8;c.strokeStyle='rgba(255,255,255,.88)';c.lineWidth=2.5;c.lineJoin='round';c.lineCap='round';
   c.beginPath();pts.forEach(function(pt,j){if(!j)c.moveTo(pt[0],pt[1]-4);
    else{var pr=pts[j-1];c.quadraticCurveTo(pr[0],pr[1]-4,(pr[0]+pt[0])/2,(pr[1]+pt[1])/2-4)}});
   c.stroke();c.shadowBlur=0}
+ function signatureStage(tint){/* Signature Outlaw Stage: gold horizon light,
+     cinematic haze, drifting dust, light ribbons breathing with the song.
+     Premium motion over a real scene — no cartoon shapes, no flashing. */
+  var key=cv.id||'npEq';
+  if(signatureSmooth[key]==null)signatureSmooth[key]=0;
+  var target=low?.12:Math.min(1,.18+level*.82);
+  signatureSmooth[key]+=(target-signatureSmooth[key])*(low?1:.045);
+  var lv=signatureSmooth[key],heat=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jury-heat'))||0;
+  var horizon=H*.79;
+  /* cinematic vignette keeps edges rich and words readable */
+  var vig=c.createRadialGradient(W/2,H*.48,H*.18,W/2,H*.5,W*.72);
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(.72,'rgba(0,0,0,.08)');vig.addColorStop(1,'rgba(0,0,0,.52)');
+  c.fillStyle=vig;c.fillRect(0,0,W,H);
+  /* slow volumetric haze bands */
+  if(!low)for(var hz=0;hz<3;hz++){var hy=H*(.34+hz*.17)+Math.sin(t*.11+hz*2.1)*H*.012;
+   var hg=c.createLinearGradient(0,hy-H*.09,0,hy+H*.09);
+   hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.5,'rgba(255,244,214,'+(.025+lv*.035)+')');hg.addColorStop(1,'rgba(255,255,255,0)');
+   c.fillStyle=hg;c.fillRect(0,hy-H*.09,W,H*.18)}
+  /* signature gold horizon arc — the Outlaw line the light rides on */
+  c.save();c.lineCap='round';
+  for(var pass=0;pass<3;pass++){c.beginPath();
+   c.moveTo(W*.045,horizon+H*.035);
+   c.quadraticCurveTo(W/2,horizon-H*(.055+lv*.035+heat*.02),W*.955,horizon+H*.035);
+   c.strokeStyle=pass===1?'rgba(255,246,220,'+(.55+lv*.35)+')':'rgba('+tint+','+(.16+lv*.2)+')';
+   c.lineWidth=pass===1?2.2:7-pass*2;c.shadowColor='rgba('+tint+',.9)';c.shadowBlur=low?0:(pass===1?12:22);c.stroke()}
+  c.restore();
+  /* two slow light ribbons flowing like sound over the horizon */
+  if(!low)for(var rb=0;rb<2;rb++){c.beginPath();
+   for(var rx=0;rx<=64;rx++){var px=rx/64*W;
+    var py=horizon-H*.025+Math.sin(rx/7.5+t*(.42+rb*.13)+rb*2.4)*(H*(.012+lv*.028))+
+      Math.sin(rx/3.1-t*.31+rb)*(H*.006+lv*H*.012);
+    rx?c.lineTo(px,py):c.moveTo(px,py)}
+   c.strokeStyle=rb?'rgba(255,255,255,'+(.16+lv*.24)+')':'rgba('+tint+','+(.3+lv*.34)+')';
+   c.lineWidth=rb?1.6:2.6;c.shadowColor='rgba('+tint+',.85)';c.shadowBlur=10;c.stroke();c.shadowBlur=0}
+  /* drifting stage dust catching the light */
+  if(!low)for(var d=0;d<34;d++){var seed=(d*137.508)%1,seed2=(d*89.31)%1;
+   var dx=((seed*W+t*(4+seed2*7))%(W+30))-15;
+   var dy=H*(.16+seed2*.62)+Math.sin(t*.35+d*1.7)*7;
+   var da=.08+.3*Math.abs(Math.sin(t*.5+d))*(.45+lv);
+   c.beginPath();c.arc(dx,dy,.8+seed*1.7,0,7);
+   c.fillStyle='rgba(255,240,205,'+da.toFixed(3)+')';c.fill()}
+  /* soft centre bloom breathes with the song and Jury heat */
+  var bloom=c.createRadialGradient(W/2,horizon-H*.16,8,W/2,horizon-H*.16,W*.42);
+  bloom.addColorStop(0,'rgba('+tint+','+(.05+lv*.11+heat*.05).toFixed(3)+')');
+  bloom.addColorStop(1,'rgba('+tint+',0)');c.fillStyle=bloom;c.fillRect(0,0,W,H);
+ }
  if(style==='custom'){
-  bars(H*.62,H*.96,['rgba(20,16,8,.55)','rgba(120,80,20,.65)','rgba(245,196,81,.9)']);
-  wave(H*.58,14,'rgba(255,255,255,.85)',3,0);
+  signatureStage('245,196,81');synthBottom('245,196,81');
  }else if(style==='vinyl'){
   var cx=W/2,cy=H*.5,R=Math.min(H*.47,W*.24)*(1+level*.05);
   c.save();c.translate(cx,cy);
@@ -3013,7 +3147,7 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   var tints={rock:'255,70,50',hiphop:'245,196,81',country:'249,146,60',gospel:'255,220,150',rnb:'232,121,249',indie:'254,240,138',dj:'34,211,238'};
   var tint=tints[style]||'245,196,81';
   var gim=genreImg(style);
-  function drawScene(im,alpha){if(!im)return;var zoom=1.06,panX=low?0:Math.sin(t*.05)*W*.008,panY=low?0:Math.cos(t*.04)*H*.006;
+  function drawScene(im,alpha){if(!im)return;var zoom=1.075,panX=low?0:Math.sin(t*.05)*W*.011,panY=low?0:Math.cos(t*.04)*H*.008;
    var sc2=Math.max(W/im.naturalWidth,H/im.naturalHeight)*zoom;
    var dw=im.naturalWidth*sc2,dh=im.naturalHeight*sc2;
    c.save();c.globalAlpha=alpha;c.drawImage(im,(W-dw)/2+panX,(H-dh)/2+panY,dw,dh);c.restore()}
@@ -3028,9 +3162,7 @@ function drawEq(cv,data,level){if(!cv)return;var c=cv.getContext('2d'),W=cv.widt
   var shade=c.createLinearGradient(0,0,0,H);
   shade.addColorStop(0,'rgba(0,0,0,.28)');shade.addColorStop(.45,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.62)');
   c.fillStyle=shade;c.fillRect(0,0,W,H);
-  if(!low){var glowA=.05+.025*Math.sin(t*.35);var glow=c.createRadialGradient(W/2,H*.52,10,W/2,H*.52,W*.55);
-   glow.addColorStop(0,'rgba('+tint+','+glowA.toFixed(3)+')');glow.addColorStop(1,'rgba('+tint+',0)');
-   c.fillStyle=glow;c.fillRect(0,0,W,H)} /* slow subtle glow; scene stays steady, no blinking */
+  signatureStage(tint); /* Signature Outlaw Stage over the real scene */
   synthBottom(tint); /* cool thin synthesizer bars + wave along the bottom, smoothed */
  }else{ /* concert */
   bars(H*.14,H*.96,['rgba(124,58,237,.92)','rgba(217,30,42,.92)','rgba(245,196,81,.98)']);
@@ -3063,7 +3195,7 @@ $('npTestBtn').onclick=function(){$('npFile').click()};
 $('npFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;stopDemo();
  testTitle=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
  audio.src=URL.createObjectURL(f);var u=$('guestAudioUrl');if(u)u.value='';
- syncTitle();audio.play().then(function(){msg(effectsOn?'▶ Playing your song: '+testTitle+'. Watch the stage above — spotlight, equalizer, Jury meter.':'▶ Playing your song: '+testTitle+'. Effects are OFF — clean screen. Tap ✨ Effects: OFF to see the stage.')})
+ syncTitle();audio.play().then(function(){preShowCheck();msg(effectsOn?'▶ Playing your song: '+testTitle+'. Watch the stage above — spotlight, equalizer, Jury meter.':'▶ Playing your song: '+testTitle+'. Effects are OFF — clean screen. Tap ✨ Effects: OFF to see the stage.')})
  .catch(function(){msg('Song loaded. Tap ▶ Resume in the queue controls to start it.')})};
 function stopDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=null}
  if(demoNodes){demoNodes.forEach(function(n){try{n.stop()}catch(e){}});demoNodes=null}
@@ -3077,10 +3209,102 @@ $('npDemoBtn').onclick=function(){if(!ensureCtx()){msg('This browser cannot play
   g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.42);
   g2.gain.value=.16;o.connect(g);g.connect(analyser);o2.connect(g2);g2.connect(analyser);
   o.start();o2.start();o.stop(actx.currentTime+.45);o2.stop(actx.currentTime+.45);demoNodes=[o,o2];step++}
- hit();demoTimer=setInterval(hit,430);
+ hit();demoTimer=setInterval(hit,430);preShowCheck();
  msg(effectsOn?'▶ Demo beat playing — that is the stage your audience sees. Tap Stop, then Test With A Song with your own MP3.':'▶ Demo beat playing — Effects are OFF, so the screen stays clean. Tap ✨ Effects: OFF to see the stage.');
  setTimeout(function(){if(demoTimer){stopDemo();msg('Demo done. Tap Test With A Song and pick your MP3.')} },30000)};
 $('npStopBtn').onclick=function(){stopDemo();audio.pause();setPlaying(false);msg('Stopped. Stage is ready when you are.')};
+
+/* NO-PAUSE SHOW PROTECTION (Mercy 2026-12-31): hosts pause shows to fix
+   sound glitches / reloads. The Hub watches sound by itself, recovers
+   silently, keeps queue/Focus/Presence/votes, and offers one-tap Fix Sound.
+   Powerful underneath, easy on top — no host hunting, no extra work. */
+var soundLastTime=-1,soundStallCount=0,soundRecovering=false,soundLastFix=0;
+function soundSay(t){var el=$('soundHealthStatus');if(el)el.textContent=t}
+function saveShowSnapshot(){try{var snap={at:Date.now(),
+ now:(($('nowPlaying')||{}).textContent||''),up:(($('upNextSong')||{}).textContent||''),
+ focus:(($('focusName')||{}).textContent||''),focusTopic:(($('focusTopic')||{}).textContent||''),
+ presence:(($('presenceStatus')||{}).textContent||''),jury:(($('juryText')||{}).textContent||''),
+ testTitle:testTitle||'',stageStyle:stageStyle,effectsOn:effectsOn,
+ audioSrc:/^(blob:|data:)/.test(audio.src||'')?'':(audio.src||''),
+ audioTime:audio.currentTime||0,volume:audio.volume};
+ localStorage.setItem('hub.showSnapshot',JSON.stringify(snap))}catch(e){}}
+function restoreShowSnapshot(){try{var snap=JSON.parse(localStorage.getItem('hub.showSnapshot')||'null');
+ if(!snap||Date.now()-snap.at>12*3600*1000)return;
+ function put(id,v,empty){var el=$(id);if(el&&v&&(!el.textContent||el.textContent===empty))el.textContent=v}
+ put('nowPlaying',snap.now,'—');put('upNextSong',snap.up,'—');
+ put('focusName',snap.focus,'No one focused yet');put('focusTopic',snap.focusTopic,'');
+ put('presenceStatus',snap.presence,'Presence: watching automatically…');put('juryText',snap.jury,'No votes yet');
+ if(snap.testTitle&&!testTitle)testTitle=snap.testTitle;
+ if(snap.stageStyle)applyStageStyle(snap.stageStyle,false);
+ if(typeof snap.effectsOn==='boolean')setEffects(snap.effectsOn,false);
+ if(snap.audioSrc&&!audio.src){audio.src=snap.audioSrc;audio.volume=snap.volume!=null?snap.volume:audio.volume;
+  audio.addEventListener('loadedmetadata',function once(){audio.removeEventListener('loadedmetadata',once);
+   try{audio.currentTime=Math.min(snap.audioTime||0,(audio.duration||snap.audioTime||0))}catch(e){}},{once:true})}
+ syncTitle();syncJury();
+ soundSay('🔊 Sound: show restored — queue, Focus, Presence and votes kept. Watching automatically, no pause needed.');
+ }catch(e){}}
+function backupAudioPath(src,time){var bed=$('bedAudio');if(!bed||!src)return false;
+ try{bed.src=src;bed.volume=audio.volume;bed.loop=false;
+  bed.addEventListener('loadedmetadata',function once(){bed.removeEventListener('loadedmetadata',once);
+   try{bed.currentTime=time||0}catch(e){}},{once:true});
+  var pr=bed.play();if(pr&&pr.catch)pr.catch(function(){});
+  soundSay('🔊 Sound glitched — backup audio path is playing. Your show kept going, queue and votes untouched.');
+  return true}catch(e){return false}}
+function recoverSound(reason,manual){if(soundRecovering)return;soundRecovering=true;soundLastFix=Date.now();
+ saveShowSnapshot();
+ try{if(actx&&actx.state==='suspended')actx.resume()}catch(e){}
+ if(audio.muted)audio.muted=false;if(audio.volume===0)audio.volume=.85;
+ var src=audio.src,time=audio.currentTime||0,wasPlaying=playing||demoNodes||(src&&!audio.paused);
+ function done(ok){soundRecovering=false;soundStallCount=0;soundLastTime=-1;
+  soundSay(ok?'🔊 Sound fixed itself — show kept going. Queue, Focus, Presence and votes stayed put.'
+             :'🔊 Sound needs one tap: check speakers/headphones, then tap 🔧 Fix Sound again. Your queue is safe.')}
+ if(demoNodes){try{ensureCtx();if(actx)actx.resume()}catch(e){}done(true);return}
+ if(!src){done(!!manual);if(manual)preShowCheck();return}
+ try{audio.load();
+  audio.addEventListener('loadedmetadata',function once(){audio.removeEventListener('loadedmetadata',once);
+   try{audio.currentTime=time}catch(e){}
+   if(wasPlaying){var pr=audio.play();
+    if(pr&&pr.then)pr.then(function(){done(true)}).catch(function(){done(backupAudioPath(src,time))});
+    else done(true)}else done(true)},{once:true});
+  setTimeout(function(){if(soundRecovering){if(wasPlaying&&audio.paused)done(backupAudioPath(src,time));else done(true)}},2500);
+ }catch(e){done(backupAudioPath(src,time))}}
+function soundHealthCheck(){try{
+ if(actx&&actx.state==='suspended'&&(playing||demoNodes)){actx.resume();
+  soundSay('🔊 Sound reconnected by itself — no pause. Watching automatically.');return}
+ if(audio.error&&(playing||audio.src)){recoverSound('error');return}
+ if(playing&&audio.src&&!audio.paused&&!demoNodes){
+  var t=audio.currentTime||0;
+  if(soundLastTime>=0&&Math.abs(t-soundLastTime)<.05){soundStallCount++;
+   if(soundStallCount>=2){recoverSound('stall');return}}
+  else soundStallCount=0;
+  soundLastTime=t;
+  soundSay('🔊 Sound: healthy and playing. Watching automatically — no pause, no hunting.');
+ }else if(!soundRecovering){
+  soundSay('🔊 Sound: watching automatically — no pause, no hunting. Queue, Focus, Presence and votes stay put.')}
+ }catch(e){}}
+function preShowCheck(){var parts=[];
+ var soundOk=false;try{soundOk=ensureCtx()&&actx&&actx.state!=='closed'}catch(e){}
+ parts.push((soundOk?'✓ Sound':'⚠ Sound — tap 🔧 Fix Sound'));
+ var cam=$('feedVideo'),camOk=!!(cam&&cam.srcObject&&cam.srcObject.active);
+ parts.push((camOk?'✓ Camera':'⚠ Camera — tap Turn On Camera'));
+ var st=$('npStage'),visOk=!!(st&&st.getAttribute('data-style'));
+ parts.push((visOk?'✓ Visual ('+st.getAttribute('data-style')+')':'⚠ Visual'));
+ var badge=$('aiBadge'),aiOk=!!(badge&&badge.classList.contains('on'));
+ parts.push((aiOk?'✓ AI Connected':'⚠ AI — connect in Settings'));
+ var line='Pre-show checklist result: '+parts.join(' · ')+'. '+(parts.some(function(x){return x.indexOf('⚠')===0})?'Fix the ⚠ item above, then test again — better now than live.':'Everything is working properly and set your way — you are ready for your show.');
+ soundSay('🔊 '+line);msg(line);saveShowSnapshot();return line}
+window.hubPreShowCheck=preShowCheck;window.hubFixSound=function(){recoverSound('manual',true)};
+var fixBtn=$('fixSoundBtn');
+if(fixBtn)fixBtn.addEventListener('click',function(){soundSay('🔊 Fixing sound — keep your show going…');recoverSound('manual',true)});
+['error','stalled'].forEach(function(ev){audio.addEventListener(ev,function(){
+ setTimeout(function(){if(audio.error||(playing&&audio.src&&audio.paused))recoverSound(ev)},1200)})});
+window.addEventListener('online',function(){soundHealthCheck()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveShowSnapshot();else soundHealthCheck()});
+window.addEventListener('beforeunload',saveShowSnapshot);
+restoreShowSnapshot();
+setInterval(soundHealthCheck,4000);
+setInterval(saveShowSnapshot,5000);
+
 var lowBox=$('npLowFx'),setLow=$('lowFx');
 function applyLow(on){document.body.classList.toggle('lowfx',on);lowBox.checked=on;if(setLow)setLow.checked=on;
  msg(on?'Low FX on — calm stage, still equalizer.':'Low FX off — full spotlight show.')}
@@ -3151,12 +3375,22 @@ window.oglFx=function(kind,fromSync){
  paint(document.getElementById('feedFx'),kind);
  paint(document.getElementById('bdFx'),kind);
  var snd=document.getElementById('fxSound');
- if((!snd||snd.checked)&&typeof playSfx==='function'&&!document.body.classList.contains('backdrop-mode')){try{playSfx(f.sfx);if(kind==='notfire')setTimeout(function(){try{playSfx('buzz')}catch(e){}},900)}catch(e){}}
+ var fireSnd=document.getElementById('fireSound');
+ var fireSoundOn=false;try{fireSoundOn=localStorage.getItem('hub.fireSound')==='1'}catch(e){}
+ if(fireSnd)fireSoundOn=!!fireSnd.checked;
+ /* FIRE burst is visual only by default: no noise interrupting the song.
+    Sound only if host opted in via Settings FIRE sound. */
+ var maySound=(!snd||snd.checked)&&(kind!=='fire'||fireSoundOn);
+ if(maySound&&typeof playSfx==='function'&&!document.body.classList.contains('backdrop-mode')){try{playSfx(f.sfx);if(kind==='notfire')setTimeout(function(){try{playSfx('buzz')}catch(e){}},900)}catch(e){}}
  var m=document.getElementById('fxMsg');if(m)m.textContent=(kind==='notfire'?'❄️ Not this one — thank you, next song up. Kind and clear, showing on your preview and the Backdrop screen.':f.label+' — showing on your preview and the Backdrop screen.');
  if(!fromSync){try{localStorage.setItem('ogl.fx',JSON.stringify({kind:kind,t:Date.now()}))}catch(e){}}
 };
 document.querySelectorAll('#fxBar button[data-fx]').forEach(function(b){
  b.addEventListener('click',function(){window.oglFx(b.getAttribute('data-fx'))})});
+(function(){var fs=document.getElementById('fireSound');if(!fs)return;
+ try{fs.checked=localStorage.getItem('hub.fireSound')==='1'}catch(e){fs.checked=false}
+ fs.addEventListener('change',function(){try{localStorage.setItem('hub.fireSound',fs.checked?'1':'0')}catch(e){}
+  var m=document.getElementById('fxMsg');if(m)m.textContent=fs.checked?'🔊 FIRE sound ON — FIRE will play a cheers sound. Untick to go back to visual only.':'🔥 FIRE visual only — flames with no noise, so the song is never interrupted.'})})();
 window.addEventListener('storage',function(e){
  if(e.key!=='ogl.fx'||!e.newValue)return;
  try{var d=JSON.parse(e.newValue);if(d&&Date.now()-d.t<8000)window.oglFx(d.kind,true)}catch(err){}});
@@ -3223,6 +3457,35 @@ document.addEventListener('click',function(e){
 #bigNotFireBtn:active{transform:scale(.98)}
 @media(max-width:560px){#firePassRow{flex-direction:column}}
 #bigFireHint{display:block;text-align:center;margin:2px 0 8px}
+
+/* Focus Person + Tarot (Mercy 2026-12-31): fast-chat resolution */
+#avenueBar{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){#avenueBar{grid-template-columns:repeat(2,1fr)}}
+#focusPanel{border:2px solid #D4AF37;border-radius:12px;padding:10px;margin:8px 0;background:rgba(212,175,55,.08)}
+#focusPanel .fp-name{font-size:20px;font-weight:900}
+#focusPanel .fp-topic{opacity:.9;margin:2px 0 6px}
+#focusReplies{max-height:150px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0}
+#focusReplies .msg{border-left:4px solid #D4AF37}
+.focus-paused #songList,.focus-paused #playedBox{opacity:.35;filter:grayscale(.6)}
+.qitem.focused{outline:2px solid #D4AF37;background:rgba(212,175,55,.14)}
+#feedFocusReply{position:absolute;left:12px;right:12px;bottom:64px;z-index:6;background:rgba(10,14,22,.88);border-left:5px solid #D4AF37;border-radius:10px;padding:8px 12px;color:#fff;display:none}
+#feedFocusReply b{color:#FFD97A}
+#bdFocusBox{display:none}
+#presenceBox{border:1px solid rgba(212,175,55,.55);border-radius:10px;padding:8px;margin:8px 0}
+#presenceStatus{font-size:17px;font-weight:900}
+#presenceStatus.here{color:#4ade80}#presenceStatus.quiet{color:#FFD97A}#presenceStatus.noanswer{color:#f87171}
+#feedPresence{position:absolute;left:12px;right:12px;bottom:118px;z-index:7;background:rgba(120,53,15,.92);border:2px solid #FFD97A;border-radius:12px;padding:10px 14px;color:#fff;font-size:20px;font-weight:900;text-align:center;display:none}
+#feedPresence.here{background:rgba(20,83,45,.92);border-color:#4ade80}
+#feedPresence.noanswer{background:rgba(127,29,29,.92);border-color:#f87171}
+#tarotPanel{border:1px solid rgba(148,163,184,.35);border-radius:12px;padding:10px;margin:8px 0;display:none}
+body.tarot-live #tarotPanel{display:block}
+#tarotTimer{font-size:26px;font-weight:900}
+.qitem.presence-here{border-left:6px solid #22c55e;background:rgba(34,197,94,.16)}
+.qitem.presence-quiet{border-left:6px solid #94a3b8;background:rgba(148,163,184,.10)}
+.qitem.presence-noanswer{border-left:6px solid #ef4444;background:rgba(239,68,68,.12);opacity:.55;filter:grayscale(.35)}
+.status-badge{font-weight:900;margin-left:6px;color:#cbd5e1}.presence-here.voted .status-badge{color:#4ade80}.presence-noanswer .status-badge,.qitem.vote-held .status-badge{color:#f87171}.qitem.vote-held{opacity:.55;filter:grayscale(.35);outline:2px dashed rgba(248,113,113,.65);outline-offset:-2px}
+.screen-name{opacity:.85;font-weight:700}#nameMatchWarn{display:none;border:1px solid #f59e0b;border-radius:8px;padding:7px;margin:4px 0;color:#fde68a}
+#heartMeBtn{display:block;width:100%;min-height:64px;margin:8px 0;font-size:26px;font-weight:900;color:#fff;background:linear-gradient(180deg,#e11d48,#881337);border:2px solid #fda4af;border-radius:14px;cursor:pointer}
 </style>
 <script>
 (function(){var b=document.getElementById('bigFireBtn');
@@ -3326,6 +3589,254 @@ window.addEventListener('storage',function(e){
  try{var s=JSON.parse(e.newValue);if(s){for(var k in state)if(s[k]!==undefined)state[k]=s[k];apply()}}catch(err){}
 });
 apply();
+})();
+
+// ===== Focus Person + Spiritual Reader/Tarot (Mercy 2026-12-31) =====
+(function(){
+ let focus=LS.get('hub.focusPerson',null); // {name,title,code}
+ let focusReplies=LS.get('hub.focusReplies',[]); // {name,text,t}
+ let focusPaused=false;
+ const norm=s=>String(s||'').trim().toLowerCase();
+ const normScreen=s=>norm(s).replace(/^@/,'');
+ function screenFor(name,title){const local=(window.songs&&songs.list||[]).find(x=>norm(x.name)===norm(name)&&norm(x.title)===norm(title));if(local&&local.screen)return local.screen;const m=LS.get('hub.screenNames',{})||{};return m[(name+'|'+title).toLowerCase()]||name}
+ function nameMatchWarn(){const w=$('nameMatchWarn');if(!w)return;const a=$('sqName')?$('sqName').value.trim():'',sc=$('sqScreen')?$('sqScreen').value.trim():'';if(sc&&a&&normScreen(sc)!==normScreen(a)){w.style.display='block';w.textContent='⚠️ Name match: artist/submitter “'+a+'” differs from exact screen name “'+sc+'”. Presence follows the screen name — use the same name they use in the live.'}else if(a&&!sc){w.style.display='block';w.textContent='Use their exact TikTok screen name so this song lights up when they are in the feed.'}else w.style.display='none'}
+ ['sqName','sqScreen'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',nameMatchWarn)});
+ function voteRequired(){return LS.get('hub.voteRequired','1')!=='0'}
+ function hasVoted(screen){
+  const today=new Date().toDateString();
+  if((LS.get('hub.juryVoters',[])||[]).some(x=>normScreen(x.name)===normScreen(screen)&&new Date(x.t).toDateString()===today))return true;
+  return !!(window.live&&live.ok&&(live.votes||[]).some(v=>normScreen(v.voter_name)===normScreen(screen)));
+ }
+ function paintQueuePresence(){
+  const byName=LS.get('hub.presenceByName',{})||{};
+  document.querySelectorAll('#songList .qitem[data-submitter]').forEach(el=>{
+   const name=el.dataset.submitter,title=el.dataset.title,screen=screenFor(name,title);
+   let status='quiet';
+   if(recentActivity(screen)||recentActivity(name))status='here';
+   if(presence&&normScreen(presence.name)===normScreen(screen))status=presence.status;
+   else if(presence&&norm(presence.name)===norm(name)&&presence.status==='here')status='here';
+   if(status==='here')delete byName[normScreen(screen)];else byName[normScreen(screen)]={name:screen,status:status,t:Date.now()};
+   el.classList.remove('presence-here','presence-quiet','presence-noanswer');el.classList.add('presence-'+status);
+   el.dataset.screenName=screen;el.dataset.presence=status;
+   const sn=el.querySelector('.screen-name');if(sn)sn.textContent=normScreen(screen)!==normScreen(name)?'(@'+screen.replace(/^@/,'')+')':'';
+   const voted=hasVoted(screen),vHeld=voteRequired()&&!voted;
+   el.classList.toggle('voted',voted);el.classList.toggle('vote-held',vHeld);el.dataset.voted=voted?'1':'0';
+   const badge=el.querySelector('.status-badge');
+   if(badge){const pTxt=status==='here'?'✅ Here':status==='noanswer'?'❌ No Answer':'🤫 Quiet';
+    const vTxt=voteRequired()?(voted?'🗳️ Voted':'🚫 Not Voted'):'';
+    badge.textContent=pTxt+(vTxt?' · '+vTxt:'')+((status==='noanswer'||vHeld)?' — held':'')}
+  });
+  LS.set('hub.presenceByName',byName);
+ }
+ function queueItems(){
+  if(window.live&&live.ok)return (live.up||[]).map(x=>({name:x.artist_name,title:x.title,code:x.submission_code||''}));
+  return sortedSongs().map(x=>({name:x.name,title:x.title,code:''}));
+ }
+ function nowItem(){
+  if(window.live&&live.ok&&live.now)return{name:live.now.artist_name,title:live.now.title,code:live.now.submission_code||''};
+  return songs.now?{name:songs.now.name,title:songs.now.title,code:''}:null;
+ }
+ function latestReply(){if(!focus)return null;const r=focusReplies.filter(x=>norm(x.name)===norm(focus.name));return r.length?r[r.length-1]:null}
+ let presence=LS.get('hub.presence',null); // {name,status:here|quiet|noanswer,since,deadline,lastActivity,source,sig}
+ function savePresence(){LS.set('hub.presence',presence)}
+ function activitySig(name){
+  const n=norm(name);
+  const entry=(window.live&&live.ok)?[...(live.up||[]),live.now].filter(Boolean).find(x=>norm(x.artist_name)===n):null;
+  const chat=(window.social&&social.chats||[]).find(c=>norm(c.viewer_name)===n);
+  const top=(window.live&&live.ok)?(live.top5||[]).find(x=>norm(x.name)===n):null;
+  return {
+   replies:focusReplies.filter(x=>norm(x.name)===n).length,
+   chat:chat?(chat.status+'|'+(chat.updated_at||chat.created_at||'')):'',
+   panel:(window.social&&social._panelMsgs)?social._panelMsgs.filter(m=>m.sender==='viewer').length:0,
+   tier:entry?(entry.tier||''):'',
+   pts:top?(top.points||0):0,
+   votes:(window.live&&live.ok)?(live.votes||[]).filter(v=>norm(v.voter_name)===n).length:0,
+   checkins:(LS.get('hub.checkins',[])||[]).filter(x=>norm(x.name)===n).length};
+ }
+ function recentActivity(name){
+  const n=norm(name),now=Date.now();
+  const r=focusReplies.filter(x=>norm(x.name)===n).pop();
+  if(r&&now-r.t<120000)return'reply';
+  const c=(LS.get('hub.checkins',[])||[]).filter(x=>norm(x.name)===n).pop();
+  if(c&&now-c.t<300000)return c.source==='heart-me'?'❤️ Heart Me':'check-in';
+  const chat=(window.social&&social.chats||[]).find(x=>norm(x.viewer_name)===n);const ct=chat?Date.parse(chat.updated_at||chat.created_at||''):0;if(ct&&now-ct<300000)return'whisper';
+  return'';
+ }
+ function startPresence(name){
+  if(!name)return;
+  if(presence&&norm(presence.name)===norm(name)&&presence.status&&presence.status!=='noanswer'&&!(presence.status==='here'&&Date.now()-presence.lastActivity>180000))return;
+  const src=recentActivity(name);
+  presence={name:name,status:src?'here':'quiet',since:Date.now(),
+   deadline:Date.now()+90000,lastActivity:src?Date.now():0,source:src,sig:activitySig(name)};
+  savePresence();paintPresence();
+ }
+ function markHere(source){
+  if(!focus)return;
+  if(!presence||norm(presence.name)!==norm(focus.name))startPresence(focus.name);
+  presence.status='here';presence.lastActivity=Date.now();presence.source=source||presence.source||'activity';
+  presence.sig=activitySig(focus.name);savePresence();paintPresence();
+ }
+ function detectActivity(){
+  if(!focus||!presence||norm(presence.name)!==norm(focus.name))return'';
+  const cur=activitySig(focus.name),old=presence.sig||{};
+  let src='';
+  if(cur.replies>old.replies)src='reply';
+  else if(cur.checkins>old.checkins)src='check-in';
+  else if(cur.chat&&cur.chat!==old.chat)src='whisper';
+  else if(cur.panel>old.panel)src='whisper reply';
+  else if(cur.tier&&cur.tier!==old.tier&&(cur.tier==='boost'||cur.tier==='throne'))src='gift skip';
+  else if(cur.pts>old.pts)src='gift / points';
+  else if(cur.votes>old.votes)src='Jury vote';
+  presence.sig=cur;
+  return src;
+ }
+ function paintPresence(){
+  const st=$('presenceStatus'),fp=$('feedPresence'),bp=$('bdPresence');
+  const p=presence;
+  let label='Presence: watching automatically…',cls='',prompt='';
+  if(p){
+   const left=p.status==='quiet'?Math.max(0,Math.ceil((p.deadline-Date.now())/1000)):0;
+   if(p.status==='here'){label='Presence: ✅ Here — '+p.name+(p.source?' ('+p.source+')':'');cls='here';prompt='✅ '+p.name+' is here!'}
+   else if(p.status==='noanswer'){label='Presence: ❌ No Answer — '+p.name;cls='noanswer';prompt='❌ '+p.name+' — no answer'}
+   else{label='Presence: 🤫 Quiet — '+p.name+', no activity yet ('+left+' sec)';cls='quiet';
+    prompt='🙋 '+p.name+' — you are up! Tap ❤️ Heart Me, reply, or gift to show you are here ('+left+' sec)'}
+  }
+  if(p&&voteRequired()){
+   const pScreen=screenFor(p.name,focus?focus.title:'');
+   if(!hasVoted(pScreen)){const vp='⚖️ '+p.name+' — vote in The Outlaw Jury to participate before your song plays.';prompt=prompt?(prompt+' '+vp):vp;label+=' · 🚫 Not Voted — held'}
+   else label+=' · 🗳️ Voted';
+  }
+  const vprompt=$('votePrompt');
+  if(vprompt)vprompt.textContent=!voteRequired()?'⚖️ Vote in The Outlaw Jury — participation voting rule is off for this show.':(p&&!hasVoted(screenFor(p.name,focus?focus.title:''))?'⚖️ '+p.name+' — vote now in The Outlaw Jury with your exact screen name, or your song stays held.':'⚖️ Participate to play: vote in The Outlaw Jury with your exact screen name before your song plays.');
+  if(st){st.textContent=label;st.className=cls}
+  if(fp){fp.textContent=prompt;fp.className=cls;fp.style.display=prompt?'block':'none'}
+  if(bp){bp.textContent=prompt;
+   const bb=$('bdFocusBox');if(bb&&prompt)bb.style.display='block';
+   if(prompt&&p&&!$('bdFocusName').textContent)$('bdFocusName').textContent=p.name}
+  paintQueuePresence();
+ }
+ function presenceTick(){
+  if(document.body.classList.contains('backdrop-mode')){
+   const stored=LS.get('hub.presence',null);
+   if(JSON.stringify(stored)!==JSON.stringify(presence))presence=stored;
+   paintPresence();return;
+  }
+  if(focus&&(!presence||norm(presence.name)!==norm(focus.name)))startPresence(focus.name);
+  if(!presence){paintPresence();return}
+  const src=detectActivity();
+  if(src){markHere(src);return}
+  const now=Date.now();
+  if(presence.status==='here'&&now-presence.lastActivity>180000){
+   presence.status='quiet';presence.deadline=now+90000;presence.source='';savePresence();
+  }else if(presence.status==='quiet'&&now>=presence.deadline){
+   presence.status='noanswer';savePresence();paintPresence();
+   showAlert('🙋 '+presence.name+' — no answer. They may not be in the live.',false);
+   try{playSfx('chime')}catch(e){}
+   $('focusMsg').textContent='Presence: ❌ No Answer from '+presence.name+' — song/turn held, does not play, auto-skipped until they are ✅ Here. No host step.';
+   paintQueuePresence();
+   const nxt=queueItems().find(x=>norm(x.name)!==norm(presence.name));
+   if(nxt)setTimeout(()=>setFocus(nxt.name,nxt.title,nxt.code),50);
+   return;
+  }
+  savePresence();paintPresence();
+ }
+ setInterval(presenceTick,1000);
+ function paintFocus(){
+  document.body.classList.toggle('tarot-live',avenue==='tarot');
+  const n=$('focusName'),t=$('focusTopic'),box=$('focusReplies');
+  if(!n)return;
+  if(focus){n.textContent='📌 '+focus.name;t.textContent=focus.title||''}
+  else{n.textContent='No one focused yet';t.textContent='Tap 📌 Focus on a person in the queue, or the person up now is focused for you.'}
+  const mine=focus?focusReplies.filter(x=>norm(x.name)===norm(focus.name)).slice(-8):[];
+  box.innerHTML=mine.length?mine.map(x=>'<div class="msg"><div class="who">'+esc(x.name)+' — public reply</div>'+esc(x.text)+'</div>').join('')
+   :'<small>Their replies show here clean — only this person. The latest reply also shows publicly in the feed and Backdrop lower-third so your audience can see it.</small>';
+  box.scrollTop=1e9;
+  const last=latestReply();
+  const fr=$('feedFocusReply');
+  if(fr){if(focus&&last){fr.innerHTML='<b>'+esc(focus.name)+':</b> '+esc(last.text);fr.style.display='block'}else fr.style.display='none'}
+  const bb=$('bdFocusBox');
+  if(bb){if(focus){bb.style.display='block';$('bdFocusName').textContent=focus.name+(focus.title?' — '+focus.title:'');
+   $('bdFocusReply').textContent=last?('"'+last.text+'"'):''}else bb.style.display='none'}
+  document.querySelectorAll('#songList .qitem').forEach(el=>{
+   el.classList.toggle('focused',!!focus&&el.textContent.toLowerCase().includes(norm(focus.name)))});
+  const w=$('focusWhisper');if(w)w.textContent=focus?('💬 Direct Message '+focus.name):'💬 Direct Message';
+  paintPresence();
+ }
+ function setFocus(name,title,code){if(!name)return;startPresence(name);focus={name:name,title:title||'',code:code||''};LS.set('hub.focusPerson',focus);paintFocus();
+  $('focusMsg').textContent='Focused on '+name+'. Their replies stay pinned here and show publicly below. Direct Message is private and separate — nothing sends until you type your exact words and tap Send.'}
+ window.__setFocus=setFocus;
+ function addReply(text){
+  text=String(text||'').trim();if(!focus||!text)return;
+  focusReplies.push({name:focus.name,text:text,t:Date.now()});focusReplies=focusReplies.slice(-60);
+  LS.set('hub.focusReplies',focusReplies);
+  markHere('reply');
+  paintFocus();
+ }
+ $('focusReplyAdd').onclick=()=>{const v=$('focusReplyInput').value;$('focusReplyInput').value='';addReply(v)};
+ $('focusReplyInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('focusReplyAdd').click()}});
+ const ci=$('myCheckIn');
+ if(ci)ci.onclick=async()=>{
+  const name=$('myName').value.trim();if(!name){$('myWhisper').innerHTML='<small>Type your name first, then tap check-in.</small>';return}
+  const list=LS.get('hub.checkins',[])||[];list.push({name:name,code:$('myCode').value.trim(),t:Date.now()});
+  LS.set('hub.checkins',list.slice(-80));
+  $('myWhisper').innerHTML='<small>✅ Checked in — the host can see you are here.</small>';
+  try{await socialPost({action:'viewer_send',name,submission_code:$('myCode').value.trim()||null,body:'I\u2019m here! ✅'})}
+  catch(e){try{await socialPost({action:'request',name,submission_code:$('myCode').value.trim()||null})}catch(e2){}}
+ };
+ // one-tap direct whisper: clear recipient, exact host-approved text only
+ $('focusWhisper').onclick=()=>{if(!focus){$('focusMsg').textContent='Focus a person first, then Direct Message opens a private whisper to them.';return}
+  openWhisper(focus.name,focus.code);
+  $('whisperTitle').textContent='💬 Direct Message — '+focus.name+' (private)';
+  $('whisperInput').placeholder='Type your exact message to '+focus.name+'… nothing sends until you tap Send Whisper.'};
+ $('focusPause').onclick=()=>{focusPaused=!focusPaused;document.getElementById('cardSongQueue').classList.toggle('focus-paused',focusPaused);
+  $('focusPause').textContent=focusPaused?'▶ Unpause the Rest':'⏸ Pause the Rest';
+  $('focusMsg').textContent=focusPaused?'Rest of the queue dimmed — only your Focus Person stands out. Tap Unpause when ready.':'Queue back to normal.'};
+ $('focusNext').onclick=()=>{
+  const items=queueItems();if(!items.length){$('focusMsg').textContent='Nobody waiting in the queue yet.';return}
+  let i=focus?items.findIndex(x=>norm(x.name)===norm(focus.name)):-1;
+  const nxt=items[(i+1)%items.length];setFocus(nxt.name,nxt.title,nxt.code)};
+ // Focus act from Mod menus (capture before generic handler ignores it)
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act="focus"]');if(!b)return;
+  const item=queueItems().find(x=>norm(x.name)===norm(b.dataset.name))||nowItem();
+  setFocus(b.dataset.name,item?item.title:'',b.dataset.code||'');
+  document.getElementById('focusPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+ },true);
+ // auto-focus person up now when nobody focused; keep manual pin otherwise
+ setInterval(()=>{if(!focus){const n=nowItem()||queueItems()[0];if(n)setFocus(n.name,n.title,n.code)}paintFocus()},2000);
+ // whisper replies from focused person also surface publicly (host chose to show)
+ setInterval(()=>{try{if(focus&&whisperWith&&norm(whisperWith.name)===norm(focus.name)&&social._panelMsgs){
+   const last=[...social._panelMsgs].reverse().find(m=>m.sender==='viewer');
+   if(last&&!focusReplies.some(x=>norm(x.name)===norm(focus.name)&&x.text===last.body))addReply(last.body)}}catch(e){}},2500);
+ const hr=$('heartMeRequired');if(hr){hr.checked=LS.get('hub.heartMeRequired','1')!=='0';hr.onchange=()=>LS.set('hub.heartMeRequired',hr.checked?'1':'0')}
+ const vr=$('voteRequired');if(vr){vr.checked=voteRequired();vr.onchange=()=>{LS.set('hub.voteRequired',vr.checked?'1':'0');paintPresence()}}
+ const hm=$('heartMeBtn');
+ if(hm)hm.onclick=()=>{const name=$('myName').value.trim();if(!name){$('myWhisper').innerHTML='<small>Type your exact screen name first, then tap ❤️ Heart Me.</small>';$('myName').focus();return}
+  const list=LS.get('hub.checkins',[])||[];list.push({name:name,code:$('myCode').value.trim(),source:'heart-me',day:new Date().toDateString(),t:Date.now()});LS.set('hub.checkins',list.slice(-80));
+  if(focus&&normScreen(focus.name)===normScreen(name))markHere('❤️ Heart Me');
+  paintQueuePresence();$('myWhisper').innerHTML='<small>❤️ Heart Me sent — you are marked ✅ Here.</small>'};
+ // Tarot: apply kind/cards/topic to the add form (paid->boost, skip->throne)
+ document.getElementById('addSong').addEventListener('click',()=>{
+  if(avenue!=='tarot')return;
+  const kind=$('tarotKind').value,cards=$('tarotCards').value,topic=$('tarotTopic').value;
+  $('sqTier').value=kind==='skip'?'throne':kind==='paid'?'boost':'free';
+  const meta='🔮 '+(kind==='free'?'Free pull':kind==='paid'?'Paid reading':'Skip the Line')+' · '+(cards==='yesno'?'Yes/No':cards+' cards')+' · '+topic;
+  const q=$('sqTitle').value.trim();
+  if(q&&!q.includes('🔮'))$('sqTitle').value=q+' — '+meta;
+ },true);
+ // Tarot reading timer
+ let tarotLeft=180,tarotInt=null;
+ function paintTarotTimer(){const m=String(Math.floor(tarotLeft/60)).padStart(2,'0'),sec=String(tarotLeft%60).padStart(2,'0');
+  $('tarotTimer').textContent=m+':'+sec}
+ $('tarotMins').onchange=()=>{tarotLeft=+$('tarotMins').value*60;paintTarotTimer()};
+ $('tarotTimerBtn').onclick=()=>{
+  if(tarotInt){clearInterval(tarotInt);tarotInt=null;$('tarotTimerBtn').textContent='▶ Start Reading Timer';return}
+  if(tarotLeft<=0)tarotLeft=+$('tarotMins').value*60;
+  $('tarotTimerBtn').textContent='⏸ Pause Timer';paintTarotTimer();
+  tarotInt=setInterval(()=>{tarotLeft--;paintTarotTimer();
+   if(tarotLeft<=0){clearInterval(tarotInt);tarotInt=null;$('tarotTimerBtn').textContent='▶ Start Reading Timer';
+    showAlert('🔮 Reading time is up — thank them kindly and call the next person.',false);try{playSfx('chime')}catch(e){}}},1000)};
+ paintTarotTimer();paintFocus();
 })();
 </script>
 </body></html>

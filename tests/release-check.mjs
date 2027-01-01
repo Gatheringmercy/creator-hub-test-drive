@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="test-song-permanent-1">', 'build version marker');
+has('<meta name="hub-build" content="focus-tarot-12">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexO
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('test-song-permanent-1','test-song-permanent build marker');
+has('focus-tarot-12','test-song-permanent build marker');
 
 if (failures.length) {
   console.error(`\nRELEASE BLOCKED: ${failures.length} check(s) failed. Fix before deploy.`);
@@ -220,7 +220,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','test-song-permanent-1'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','focus-tarot-12'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -241,7 +241,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','test-song-permanent-1'])
+  'browsers never share a camera between tabs','focus-tarot-12'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -259,7 +259,7 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
   'You overrode Auto-Detect','Auto-Detect picked','photorealistic, premium real-looking stages',
-  'Genre + your own song visuals ready','test-song-permanent-1'])
+  'Genre + your own song visuals ready','focus-tarot-12'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
 check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
@@ -273,7 +273,7 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','test-song-permanent-1'])
+  'plays behind the song in the preview and on the Backdrop','focus-tarot-12'])
   has(s, `own visual: ${s}`);
 check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
@@ -291,7 +291,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     check(front.includes(s),`front declutter: ${s} stays front`);
   check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
   check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
-  check(html.includes('test-song-permanent-1'),'test-song-permanent build marker');
+  check(html.includes('focus-tarot-12'),'test-song-permanent build marker');
   if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
   console.log('FRONT DECLUTTER CHECKS PASSED.');
 }
@@ -309,7 +309,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     has(s,`real visuals: ${s}`);
   check(!html.includes('function bolt(')&&!html.includes('function guitar('),'cartoon genre drawings removed');
   check(!/square\.link|buy\.stripe\.com/i.test(html+vis),'real visuals add no payment link');
-  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=test-song-permanent-1','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
+  for(const s of ['creator-hub-test-drive.vercel.app/visuals.js?v=focus-tarot-12','#npEq{position:absolute;inset:0;width:100%;height:100%}','width="1280" height="720"','rot=GENRE_STYLES.concat','ensureGenreVisuals();\nfunction syncTitle'])
     has(s,`real visual fills preview/localhost: ${s.slice(0,50)}`);
   check(!html.includes('height:44%}'),'no generic strip canvas');
   if(failures.length){console.error(`\nRELEASE BLOCKED (real visuals): ${failures.length}`);process.exit(1)}
@@ -357,16 +357,179 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'This button stays on the front screen permanently — it is never moved into Settings.',
     'Test With A Song on the front screen',
     "clickable('npTestBtn')&&visible($('npTestBtn'))",
-    '25) PRE-SHOW TEST CHECKLIST — TEST EVERYTHING BEFORE YOU GO LIVE',
+    '25) PRE-SHOW TEST CHECKLIST — YOUR CHANCE TO MAKE SURE EVERYTHING WORKS YOUR WAY BEFORE THE SHOW',
     '🎵 Test With A Song stays permanently on the front screen',
     '☐ <b>Song + stage:</b>','☐ <b>Host screen:</b>','☐ <b>Backdrop:</b>',
     '☐ <b>Effects:</b>','☐ <b>Sound:</b>','☐ <b>Queue:</b>',
     '☐ <b>Show Assistant:</b>','☐ <b>Self-check:</b>',
-    '26) HONEST NOTES','test-song-permanent-1',
-    '<meta name="hub-build" content="test-song-permanent-1">'])
+    '26) HONEST NOTES','focus-tarot-12',
+    '<meta name="hub-build" content="focus-tarot-12">'])
     has(s,`permanent test song: ${s.slice(0,60)}`);
   check(html.indexOf('25) PRE-SHOW TEST CHECKLIST')<html.indexOf('26) HONEST NOTES'),'pre-show checklist before Honest Notes');
   check(!/square\.link|buy\.stripe\.com/i.test(html),'permanent test song adds no payment link');
   if(failures.length){console.error(`\nRELEASE BLOCKED (permanent test song): ${failures.length}`);process.exit(1)}
   console.log('PERMANENT TEST SONG CHECKS PASSED.');
+}
+
+// FOCUS PERSON + TAROT (Mercy 2026-12-31)
+{
+  for(const s of ['id="focusPanel"','📌 Focus Person','id="focusReplies"','id="focusWhisper"','💬 Direct Message',
+    'nothing sends until you type','id="focusPause"','⏸ Pause the Rest','id="focusNext"','⏭ Next Person',
+    'id="feedFocusReply"','id="bdFocusBox"','public reply','lower-third',
+    'data-avenue="tarot"','🔮 Spiritual Reader / Tarot','Reading Queue','id="tarotPanel"','id="tarotKind"',
+    'Free — 1-card pull','Paid reading — jumps free','Skip the Line — next','id="tarotCards"','id="tarotTimer"',
+    'entertainment and spiritual reflection only','no medical, legal, death',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`focus/tarot: ${s.slice(0,60)}`);
+  const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
+  for(const s of ['id="presenceBox"','Presence — automatic, no host step','id="presenceStatus"',
+    'id="feedPresence"','id="bdPresence"','Presence: ✅ Here','Presence: 🤫 Quiet','Presence: ❌ No Answer',
+    'hub.presence','presenceTick','startPresence','detectActivity','markHere','activitySig','hub.checkins',
+    'id="myCheckIn"','I’m Here — Check In','no host step','You only see the result','gift skip','Jury vote'])
+    has(s,`presence: ${s.slice(0,60)}`);
+  check(!html.includes('id="presenceAsk"')&&!html.includes('id="presenceHere"')&&!html.includes('id="presenceAuto"'),
+    'presence needs no host tap');
+  for(const s of ['id="sqScreen"','Exact TikTok screen name','id="nameMatchWarn"','Name match: artist/submitter','hub.screenNames','screenFor','paintQueuePresence','presence-here','presence-quiet','presence-noanswer','data-submitter','status-badge','❌ No Answer','No Answer song does not play','auto-held/skipped until that person is Here','id="heartMeBtn"','❤️ Heart Me — I’m Here','Tap ❤️ Heart Me','source:\'heart-me\'','hub.presenceByName','heldName'])
+    has(s,`screen-presence: ${s.slice(0,60)}`);
+  for(const s of ['id="heartMeRequired"','Require ❤️ Heart Me before song submission','hub.heartMeRequired','Heart Me first: tap the big ❤️ Heart Me button','Submission is locked until Heart Me is confirmed today','turn that rule off in Settings'])
+    has(s,`heart-me-gate: ${s.slice(0,60)}`);
+  check(front.includes('id="npTestBtn"'),'focus/tarot keeps Test Song front');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'focus/tarot adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (focus/tarot): ${failures.length}`);process.exit(1)}
+  console.log('FOCUS PERSON + TAROT CHECKS PASSED.');
+}
+
+// PARTICIPATION VOTING RULE (Mercy 2026-12-31)
+{
+  for(const s of ['id="voteRequired"','Require Jury voting / participation before their song plays','hub.voteRequired',
+    'hub.juryVoters','function hasVoted(screen)','function voteRequired()','status-badge','🗳️ Voted','🚫 Not Voted — held',
+    'vote-held','id="votePrompt"','Participate to play: vote in The Outlaw Jury with your exact screen name before your song plays',
+    'vote in The Outlaw Jury to participate before your song plays','Not Voted song does not play',
+    'auto-held/skipped until they vote','turn the rule off in Settings','No extra host step',
+    'Jury vote counted for','participation confirmed','voter_name:voterName',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`participation-voting: ${s.slice(0,60)}`);
+  check((html.match(/status-badge/g)||[]).length>=4,'one clear status badge in both queue render paths + paint + CSS');
+  check(!html.includes('presence-badge')&&!html.includes('vote-badge'),'one clear status per queue row — no competing badges');
+  for(const s of ['Powerful but easy — no more host work','defaults are automatic','one clear status','advanced rules live in Settings only','front stays decluttered'])has(s,'easy-automatic: '+s);
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'participation-voting adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (participation voting): ${failures.length}`);process.exit(1)}
+  console.log('PARTICIPATION VOTING CHECKS PASSED.');
+}
+
+// NO-PAUSE SHOW PROTECTION (Mercy 2026-12-31): sound glitches/reloads must
+// not pause the show. Automatic health check, silent recovery, backup audio,
+// one-tap Fix Sound, snapshot keeps queue/Focus/Presence/votes, pre-show
+// Test Song checks sound/camera/visual/AI. No host hunting.
+{
+  for(const s of ['id="fixSoundBtn"','🔧 Fix Sound','id="soundHealthStatus"',
+    'Sound: watching automatically — no pause, no hunting','Queue, Focus, Presence and votes stay put',
+    'NO-PAUSE SHOW PROTECTION','function soundHealthCheck()','function recoverSound(',
+    'function backupAudioPath(','backup audio path is playing','Sound fixed itself — show kept going',
+    'function saveShowSnapshot()','function restoreShowSnapshot()','hub.showSnapshot',
+    'show restored — queue, Focus, Presence and votes kept',
+    'function preShowCheck()','Pre-show checklist result: ','✓ Sound','Camera — tap Turn On Camera','✓ Visual (','AI Connected',
+    'window.hubPreShowCheck','window.hubFixSound','setInterval(soundHealthCheck,4000)',
+    'setInterval(saveShowSnapshot,5000)','beforeunload','visibilitychange',
+    'No-pause sound protection ready','No-pause protection:','One tap: <b>🔧 Fix Sound</b>',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`no-pause: ${s.slice(0,60)}`);
+  const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
+  check(front.includes('id="fixSoundBtn"')&&front.includes('id="soundHealthStatus"'),'no-pause: Fix Sound + plain status on front, decluttered');
+  check(front.indexOf('id="npTestBtn"')<front.indexOf('id="fixSoundBtn"'),'no-pause: Fix Sound right with Test With A Song');
+  check((html.match(/preShowCheck\(\);/g)||[]).length>=2,'no-pause: pre-show check runs on Test Song and Demo Beat');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'no-pause adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (no-pause): ${failures.length}`);process.exit(1)}
+  console.log('NO-PAUSE SHOW PROTECTION CHECKS PASSED.');
+}
+
+// RELIABILITY AUDIT (Mercy 2026-12-31): runs well, no glitches/bugs, plain
+// keep-open status, auto-reconnect AI/helper, no repeated reloads, show
+// preserved, buyer self-check + guide first-open, Test Song opportunity.
+{
+  for(const s of ['id="aiKeepOpenStatus"','Keep Ollama + the black helper window open during your show',
+    'nothing else needs to stay open','reconnecting by itself','No reload needed; your queue and show stay put',
+    'WHAT MUST STAY OPEN','Never reload over and over','hub.aiVerified','Ready — tap Test',
+    'async function checkLocal(silent)','checkLocal(true)','window.addEventListener(\'online\'',
+    'Plain keep-open status on the front','Auto-reconnect — no repeated reloads',
+    'Test With A Song = your pre-show opportunity','Pre-show checklist result: ',
+    'Everything is working properly and set your way','your opportunity, before anybody is watching',
+    'make sure the program is working properly and everything is set the right way you want it',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`reliability: ${s.slice(0,60)}`);
+  check(!html.includes("crewOnline[w]!==false"),'reliability: no false-green AI badge from a merely saved key');
+  check((html.match(/checkLocal\(true\)/g)||[]).length>=3,'reliability: silent auto-reconnect on load, interval, online/visible');
+  check(!/location\.reload\(\)/.test(html),'reliability: Hub never forces a reload');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'reliability adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (reliability): ${failures.length}`);process.exit(1)}
+  console.log('RELIABILITY AUDIT CHECKS PASSED.');
+}
+
+// SIGNATURE OUTLAW STAGE GRAPHICS (Mercy 2026-12-31): special, unique, cool,
+// premium real — never cheap/cheesy/cartoon. Gold horizon light, cinematic
+// haze, drifting dust, light ribbons breathing with the song over photoreal
+// genre/custom scenes; glass title plaque keeps artist/song/Jury readable;
+// host side screen stays; Effects OFF clean; Low FX calms.
+{
+  for(const s of ['SIGNATURE OUTLAW STAGE','function signatureStage(tint)','signatureStage(tint);',
+    "signatureStage('245,196,81')",'signatureSmooth','synthPeaks','gold horizon light',
+    'slow cinematic haze','drifting stage dust','light ribbons that breathe with the song',
+    'premium and real — never cartoon, cheap or cheesy','glass title plaque',
+    'special to this Hub and never cartoon or cheesy','backdrop-filter:blur(7px)',
+    'body.lowfx #npStage .np-title{backdrop-filter:none}',
+    'body.effects-off #npStage{opacity:0!important;visibility:hidden}',
+    'id="hostPip"','thin synthesizer (equalizer bars and wave) along the bottom',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`signature-stage: ${s.slice(0,60)}`);
+  check((html.match(/signatureStage\(/g)||[]).length>=3,'signature motion on genre + custom scenes');
+  check(!html.includes('drawRock')&&!html.includes('cartoon guitar'),'signature adds no cartoon drawings');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'signature-stage adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (signature-stage): ${failures.length}`);process.exit(1)}
+  console.log('SIGNATURE OUTLAW STAGE CHECKS PASSED.');
+}
+
+// PERFORMANCE STAGE BACKDROPS (Mercy 2026-12-31): backdrop scenes must look
+// like a performance/stage event, never a room. Room-looking genre scenes
+// (barn interior, church room, lounge, loft) replaced with festival/arena
+// stages and crowds; room/studio backdrop set names renamed to stages.
+{
+  for(const s of ['Every backdrop scene is a performance stage or event with a crowd — never a room',
+    'real outdoor festival stage at sunset, crowd in front',
+    'real gospel concert stage, choir risers, stained-glass light, crowd in front',
+    'real velvet concert stage, grand piano, crowd in front',
+    'real outdoor festival stage, string lights, crowd in front',
+    '🎙️ Midnight Outlaw Stage','🎸 Indie Festival Stage','🛍️ Seller Live Stage',
+    '✨ Luxe Seller Stage','🎙️ Late-Night Talk Show Stage','📸 Creator Live Stage','◐ Minimal Stage',
+    'stages and events, never rooms','focus-tarot-12'])
+    has(s,`stage-backdrops: ${s.slice(0,60)}`);
+  for(const bad of ['Indie Artist Loft','Seller Merch Showroom','Luxe Boutique','Late-Night Talk Studio',
+    'Creator Studio — Ring Light','Minimal Studio','real barn stage','real velvet lounge','real loft'])
+    check(!html.includes(bad),'stage-backdrops: no room scene '+bad);
+  const vis2=fs.readFileSync(path.join(root,'visuals.js'),'utf8');
+  check(vis2.includes('performance-stage event scenes — no rooms'),'stage-backdrops: visuals.js stage-event scenes');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (stage-backdrops): ${failures.length}`);process.exit(1)}
+  console.log('PERFORMANCE STAGE BACKDROP CHECKS PASSED.');
+}
+
+
+// FIRE VISUAL ONLY (Mercy 2026-12-31): FIRE burst makes no noise by
+// default so it never interrupts the song. Host opt-in in Settings only.
+{
+  for(const s of ['id="fireSound"','🔊 FIRE sound (off by default)',
+    'FIRE is visual only by default','never interrupts the song',
+    "localStorage.getItem('hub.fireSound')==='1'",
+    "localStorage.setItem('hub.fireSound'",
+    "kind!=='fire'||fireSoundOn",
+    'FIRE burst is visual only by default: no noise interrupting the song',
+    'visual only with no noise interrupting the song',
+    'focus-tarot-12','<meta name="hub-build" content="focus-tarot-12">'])
+    has(s,`fire-visual-only: ${s.slice(0,60)}`);
+  check(!/id="fireSound" checked/.test(html),'fire-visual-only: FIRE sound unchecked by default');
+  const settings=html.slice(html.indexOf('id="songVisualSettings"'),html.indexOf('id="cardFeedPreview"'));
+  check(settings.includes('id="fireSound"'),'fire-visual-only: opt-in lives in Settings only');
+  const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
+  check(!front.includes('id="fireSound"'),'fire-visual-only: no FIRE sound toggle cluttering front');
+  check(!/square\.link|buy\.stripe\.com/i.test(html),'fire-visual-only adds no payment link');
+  if(failures.length){console.error(`\nRELEASE BLOCKED (fire-visual-only): ${failures.length}`);process.exit(1)}
+  console.log('FIRE VISUAL ONLY CHECKS PASSED.');
 }
