@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-19-radio-flagship"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-20-radio-reset-bigstage"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -891,8 +891,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
    real desk. Camera must NEVER full-bleed over the backdrop (that hid every
    set behind a black/room camera picture). No furniture behind the host. */
 #feedBg{z-index:0}
-#feedVideo{position:absolute;z-index:1;left:50%;bottom:10%;width:28%;height:54%;object-fit:cover;object-position:center 18%;transform:translateX(-50%) scaleX(-1);border-radius:18px;border:3px solid rgba(245,196,81,.85);box-shadow:0 18px 44px rgba(0,0,0,.55)}
-#feedCutout{position:absolute;z-index:1;left:50%;bottom:4%;width:38%;height:68%;object-fit:cover;transform:translateX(-50%) scaleX(-1) translateZ(0);backface-visibility:hidden}
+#feedVideo{position:absolute;z-index:1;left:56%;bottom:12%;width:24%;height:38%;object-fit:cover;object-position:center 18%;transform:translateX(-50%) scaleX(-1);border-radius:18px;border:3px solid rgba(245,196,81,.85);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#feedCutout{position:absolute;z-index:1;left:56%;bottom:9%;width:31%;height:45%;object-fit:contain;transform:translateX(-50%) scaleX(-1) translateZ(0);backface-visibility:hidden}
 #feedCutout{display:none;box-shadow:none;border-radius:0}
 #feedStage.cam-on.cutout-on #feedCutout{display:block}
 #feedStage.cam-on.cutout-on #feedVideo{opacity:0}
@@ -914,13 +914,13 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 #feedStage.radio-set #radioSet{display:block}
 #feedStage.radio-set #feedForeground{display:none}
 #radioSet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0);backface-visibility:hidden}
-.radio-title{position:absolute;top:2%;left:50%;width:48%;transform:translateX(-50%);contain:layout paint;text-align:center;color:#F5D98B;text-shadow:0 2px 14px #000;font-family:Georgia,serif;letter-spacing:.14em}
+.radio-title{position:absolute;top:2%;left:50%;width:64%;transform:translateX(-50%);contain:layout paint;text-align:center;color:#F5D98B;text-shadow:0 2px 14px #000;font-family:Georgia,serif;letter-spacing:.14em}
 .radio-title b{display:block;font-size:clamp(14px,2.3vw,27px);line-height:1.08;font-weight:800}
 .radio-title span{font-size:clamp(8px,1vw,12px);letter-spacing:.34em;color:#E8EEF9}
-.radio-panel{position:absolute;top:27%;width:17.5%;box-sizing:border-box;padding:8px 9px;border:1px solid rgba(245,201,102,.75);border-radius:10px;background:rgba(5,14,34,.9);color:#F3E9CF;box-shadow:0 6px 18px rgba(0,0,0,.45);contain:layout paint;transform:translateZ(0)}
+.radio-panel{position:absolute;top:22%;width:20%;box-sizing:border-box;padding:8px 9px;border:1px solid rgba(245,201,102,.75);border-radius:10px;background:rgba(5,14,34,.9);color:#F3E9CF;box-shadow:0 6px 18px rgba(0,0,0,.45);contain:layout paint;transform:translateZ(0)}
 .radio-panel h3{margin:0 0 5px;font-size:clamp(10px,1.25vw,15px);line-height:1.25;letter-spacing:.12em;color:#F5D98B}
 .radio-panel p{margin:0;font-size:clamp(8px,1vw,12px);line-height:1.4;overflow-wrap:break-word}
-.radio-jury{left:1.5%}.radio-submit{right:1.5%}
+.radio-jury{left:2%}.radio-submit{right:2%}
 .jury-scale{display:flex;justify-content:space-between;margin:8px 0 4px;font-weight:900;color:#fff}
 .jury-scale i{font-style:normal;width:18%;text-align:center;padding:4px 0;border:1px solid rgba(245,201,102,.6);border-radius:6px;background:rgba(255,255,255,.06)}
 .radio-tag{position:absolute;bottom:17.5%;contain:layout paint;left:50%;transform:translateX(-50%);padding:5px 16px;border:1px solid rgba(245,201,102,.7);border-radius:99px;background:rgba(5,14,34,.72);color:#F5D98B;letter-spacing:.3em;font-size:clamp(9px,1.2vw,14px);font-weight:800;white-space:nowrap}
@@ -931,14 +931,35 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 /* Flagship finish (Mercy: top notch, so good it alone brings them in):
    cinematic key light + vignette, gold-gradient title, elegant panels. */
 #feedStage.radio-set #feedBg{filter:brightness(1.07) saturate(1.06)}
-#radioSet::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 58% at 50% 42%,rgba(255,196,96,.14),transparent 68%)}
+#radioSet::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 46% at 56% 72%,rgba(255,196,96,.16),transparent 68%)}
 #radioSet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 92% 88% at 50% 46%,transparent 62%,rgba(2,6,18,.52) 100%);box-shadow:inset 0 0 0 1px rgba(245,201,102,.32),inset 0 0 90px rgba(0,0,0,.45)}
 .radio-title b{background:linear-gradient(180deg,#FFF3C4 0%,#F5D98B 42%,#C9962E 72%,#F0CE7E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.75))}
 .radio-title::after{content:"";display:block;height:1px;margin:5px auto 0;width:72%;background:linear-gradient(90deg,transparent,rgba(245,201,102,.9),transparent)}
-.radio-panel{top:31%;background:linear-gradient(165deg,rgba(10,24,54,.92),rgba(4,10,28,.94));border-top:2px solid rgba(245,201,102,.95);border-radius:12px}
+.radio-panel{top:22%;background:linear-gradient(165deg,rgba(10,24,54,.92),rgba(4,10,28,.94));border-top:2px solid rgba(245,201,102,.95);border-radius:12px}
 .radio-panel h3{border-bottom:1px solid rgba(245,201,102,.35);padding-bottom:5px}
 .jury-scale i{border-radius:50%;padding:5px 0;color:#F5D98B;background:radial-gradient(circle at 50% 35%,rgba(245,201,102,.28),rgba(245,201,102,.05))}
-.radio-tag{top:16.5%;bottom:auto;background:rgba(4,10,28,.55);border-color:rgba(245,201,102,.45)}
+.radio-tag{top:15.5%;bottom:auto;background:rgba(4,10,28,.55);border-color:rgba(245,201,102,.45)}
+/* Composition reset (Mercy: big head in middle of a room): info zone upper
+   55%, host anchored lower center/right in lower 45%, framing guide shows
+   where head/shoulders belong. */
+#frameGuide{position:absolute;z-index:7;left:56%;bottom:9%;width:31%;height:45%;transform:translateX(-50%);border:2px dashed rgba(245,201,102,.85);border-radius:18px;pointer-events:none;display:none}
+#frameGuide span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(4,10,28,.85);color:#FBE9BE;border:1px solid rgba(245,201,102,.7);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800}
+#feedStage.cam-on.guide-on #frameGuide{display:block}
+#bigStageBtn,#portraitBtn,#exitBigBtn{border:2px solid #F5C451;font-weight:900}
+#exitBigBtn{display:none}
+body.big-stage #exitBigBtn{display:inline-block}
+body.big-stage{overflow:hidden}
+body.big-stage #cardFeedPreview{position:fixed;inset:0;z-index:90;overflow-y:auto;background:#070B14;margin:0;padding:10px;border-radius:0}
+body.big-stage #feedStage{width:min(98vw,calc((100vh - 150px)*16/9));margin:0 auto}
+body.big-stage .feed-controls,body.big-stage .host-frame-controls{max-width:min(98vw,calc((100vh - 150px)*16/9));margin-left:auto;margin-right:auto}
+body.big-stage.portrait-stage #feedStage{aspect-ratio:9/16;width:min(96vw,calc((100vh - 150px)*9/16))}
+body.portrait-stage .radio-title{width:94%}
+body.portrait-stage .radio-tag{top:13%}
+body.portrait-stage .radio-panel{top:18%;width:45%}
+body.portrait-stage .radio-jury{left:2%}body.portrait-stage .radio-submit{right:2%}
+body.portrait-stage #feedCutout{width:54%;height:42%;bottom:8%}
+body.portrait-stage #feedVideo{width:42%;height:34%;bottom:10%}
+body.portrait-stage #frameGuide{width:54%;height:42%;bottom:8%}
 </style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -1132,8 +1153,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
-<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>◆ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>◆ WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-19-radio-flagship" alt=""></div>
-<div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
+<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>◆ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>◆ WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-20-radio-reset-bigstage" alt=""></div>
+<div id="frameGuide" aria-hidden="true"><span>Sit back until your head &amp; shoulders fit here</span></div><div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
 <div id="feedShowcase"><div class="sc-kicker">🛍️ SHOWROOM SPOTLIGHT</div><img id="feedShowPhoto" alt="Product photo"><div class="sc-name" id="feedShowName"></div><div class="sc-price" id="feedShowPrice"></div><div class="sc-meta" id="feedShowMeta"></div><div class="sc-shelf" id="feedShelf"></div></div>
@@ -1143,9 +1164,9 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="hostPip" class="host-pip" aria-label="Host small screen — drag to move it, drag the gold corner to resize"><video id="hostPipVideo" autoplay muted playsinline></video><span class="pip-label">🎙️ HOST — YOU</span><span class="pip-resize" id="hostPipResize" title="Drag to resize your small screen"></span></div>
 <div id="feedPresence" aria-live="polite"></div><div id="feedFocusReply" aria-live="polite"></div><div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
-<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="vbgToggle" aria-pressed="true" title="Separate you from your room and put you inside the backdrop set">✨ Put Me In The Backdrop: ON</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
+<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="vbgToggle" aria-pressed="true" title="Separate you from your room and put you inside the backdrop set">✨ Put Me In The Backdrop: ON</button><button id="bigStageBtn" title="Expand the stage to fill your whole browser window">⛶ Big Stage</button><button id="portraitBtn" aria-pressed="false" title="Portrait 9:16 TikTok stage">📱 Portrait 9:16</button><button id="exitBigBtn" title="Exit Big Stage (Esc)">✕ Exit Big Stage</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok. <b>Your small Host Screen is included for every host — not a Pro extra.</b> While a song plays you stay showing in the corner: drag it to move it, drag its gold corner to resize it.</small></div>
-<div class="host-frame-controls" aria-label="Host size and position"><span>Your size:</span><button id="hostSmaller" title="Make yourself smaller in the set">− Smaller</button><button id="hostBigger" title="Make yourself bigger in the set">+ Bigger</button><span>Position:</span><button data-hostpos="left">Left</button><button data-hostpos="center">Center</button><button data-hostpos="right">Right</button></div>
+<div class="host-frame-controls" aria-label="Host size and position"><span>Your size:</span><button id="hostSmaller" title="Make yourself smaller in the set">− Smaller</button><button id="hostBigger" title="Make yourself bigger in the set">+ Bigger</button><button id="guideToggle" aria-pressed="true" title="Show or hide the framing guide outline">🎯 Framing Guide: ON</button><span>Position:</span><button data-hostpos="left">Left</button><button data-hostpos="center">Center</button><button data-hostpos="right">Right</button></div>
 <small id="pipMsg"></small>
 <small id="feedMsg"></small>
 <div id="firePassRow"><button id="bigFireBtn" aria-label="Fire effect — tap for flames">🔥 FIRE — TAP FOR FLAMES 🔥</button><button id="bigNotFireBtn" aria-label="Not fire — pass, next song up">❄️ NOT FIRE / PASS ⏭</button></div>
@@ -2131,7 +2152,7 @@ const THEMES=[
 ['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
 ['🎸 Indie Festival Stage',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
 ['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
-['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-19-radio-flagship) center/cover no-repeat','Radio Show'],
+['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-20-radio-reset-bigstage) center/cover no-repeat','Radio Show'],
 ['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
 ['🛍️ Seller Live Stage',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
 ['✨ Luxe Seller Stage',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
@@ -2843,7 +2864,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='backdrop-fix-19-radio-flagship';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-20-radio-reset-bigstage';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -3049,8 +3070,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-19-radio-flagship']
-  :['visuals.js?v=backdrop-fix-19-radio-flagship','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-19-radio-flagship'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-20-radio-reset-bigstage']
+  :['visuals.js?v=backdrop-fix-20-radio-reset-bigstage','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-20-radio-reset-bigstage'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -3954,11 +3975,11 @@ var maskWork=document.createElement('canvas'),maskSmooth=document.createElement(
 var maskWorkCtx=maskWork.getContext('2d',{willReadFrequently:true});
 var maskSmoothCtx=maskSmooth.getContext('2d');
 var cutCtx=canvas.getContext('2d');
-var prevMask=null,prevW=0,prevH=0;
+var prevMask=null,prevW=0,prevH=0,smoothBox=null; /* auto-fit person bounding box */
 function onResults(r){
  if(!on||!stage.classList.contains('cam-on'))return;
  var vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
- var scale=Math.min(1,640/vw),w=Math.max(2,Math.round(vw*scale)),h=Math.max(2,Math.round(vh*scale));
+ var w=480,h=560; /* portrait-ish host canvas, lower stage zone */
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;prevMask=null}
  var mw=320,mh=Math.max(2,Math.round(320*vh/vw));
  if(maskWork.width!==mw||maskWork.height!==mh){maskWork.width=mw;maskWork.height=mh;maskSmooth.width=mw;maskSmooth.height=mh;prevMask=null}
@@ -3977,13 +3998,30 @@ function onResults(r){
   d[i*4]=255;d[i*4+1]=255;d[i*4+2]=255;d[i*4+3]=Math.round(t*255);
  }
  maskSmoothCtx.putImageData(img,0,0);
+ /* Auto-fit: find person bounding box in the smoothed mask, smooth it
+    over time, then draw only that region fitted into the cutout canvas
+    (head/shoulders contained, never a big cropped head). Canvas is
+    portrait-ish so the host occupies the lower stage zone. */
+ var minX=mw,minY=mh,maxX=-1,maxY=-1;
+ for(var by=0;by<mh;by+=2)for(var bx=0;bx<mw;bx+=2){
+  if(prevMask[by*mw+bx]>0.5){if(bx<minX)minX=bx;if(bx>maxX)maxX=bx;if(by<minY)minY=by;if(by>maxY)maxY=by}}
+ var box=null;
+ if(maxX>minX&&maxY>minY){box={x:minX/mw,y:minY/mh,w:(maxX-minX)/mw,h:(maxY-minY)/mh};
+  if(!smoothBox)smoothBox=box;else{var k=0.18;
+   smoothBox={x:smoothBox.x+(box.x-smoothBox.x)*k,y:smoothBox.y+(box.y-smoothBox.y)*k,
+    w:smoothBox.w+(box.w-smoothBox.w)*k,h:smoothBox.h+(box.h-smoothBox.h)*k}}}
  cutCtx.save();cutCtx.clearRect(0,0,w,h);
  cutCtx.imageSmoothingEnabled=true;
+ var dw=w,dh=h,dx=0,dy=0,sx=0,sy=0,sw=mw,sh=mh,ix=0,iy=0,iw=vw,ih=vh;
+ if(smoothBox){
+  sx=smoothBox.x*mw;sy=smoothBox.y*mh;sw=Math.max(8,smoothBox.w*mw);sh=Math.max(8,smoothBox.h*mh);
+  ix=smoothBox.x*vw;iy=smoothBox.y*vh;iw=Math.max(8,smoothBox.w*vw);ih=Math.max(8,smoothBox.h*vh);
+  var fit=Math.min((w*0.94)/sw,(h*0.96)/sh);dw=sw*fit;dh=sh*fit;dx=(w-dw)/2;dy=h-dh;}
  try{cutCtx.filter='blur(1px)'}catch(e){}
- cutCtx.drawImage(maskSmooth,0,0,w,h);
+ cutCtx.drawImage(maskSmooth,sx,sy,sw,sh,dx,dy,dw,dh);
  try{cutCtx.filter='none'}catch(e){}
  cutCtx.globalCompositeOperation='source-in';
- cutCtx.drawImage(r.image,0,0,w,h);
+ cutCtx.drawImage(r.image,ix,iy,iw,ih,dx,dy,dw,dh);
  cutCtx.restore();
  if(!stage.classList.contains('cutout-on'))stage.classList.add('cutout-on');
 }
@@ -4006,13 +4044,15 @@ paintBtn();requestAnimationFrame(loop);
 (function(){
  var cut=document.getElementById('feedCutout'),vid=document.getElementById('feedVideo');
  if(!cut||!vid)return;
- var st={size:0,pos:'center'};
- try{var raw=JSON.parse(localStorage.getItem('hub2.hostFrame')||'null');if(raw&&typeof raw.size==='number')st=raw;if(!localStorage.getItem('hub2.radio18frame')){st={size:0,pos:'center'};localStorage.setItem('hub2.radio18frame','1')}}catch(e){}
+ var st={size:0,pos:'right'};
+ try{var raw=JSON.parse(localStorage.getItem('hub2.hostFrame')||'null');if(raw&&typeof raw.size==='number')st=raw;if(!localStorage.getItem('hub2.radio20frame')){st={size:0,pos:'right'};localStorage.setItem('hub2.radio20frame','1')}}catch(e){}
  function apply(){
   st.size=Math.max(-2,Math.min(2,st.size));
-  var left=st.pos==='left'?'36%':st.pos==='right'?'64%':'50%';
-  cut.style.width=(38+st.size*4)+'%';cut.style.height=(68+st.size*4)+'%';cut.style.left=left;
-  vid.style.width=(28+st.size*3)+'%';vid.style.height=(54+st.size*4)+'%';vid.style.left=left;
+  var left=st.pos==='left'?'38%':st.pos==='right'?'56%':'50%';
+  var portrait=document.body.classList.contains('portrait-stage');
+  cut.style.width=((portrait?54:31)+st.size*3)+'%';cut.style.height=((portrait?42:45)+st.size*3)+'%';cut.style.left=left;
+  vid.style.width=((portrait?42:24)+st.size*3)+'%';vid.style.height=((portrait?34:38)+st.size*3)+'%';vid.style.left=left;
+  var fg=document.getElementById('frameGuide');if(fg){fg.style.left=left;fg.style.width=cut.style.width;fg.style.height=cut.style.height}
   document.querySelectorAll('[data-hostpos]').forEach(function(b){b.classList.toggle('on',b.dataset.hostpos===st.pos)});
   try{localStorage.setItem('hub2.hostFrame',JSON.stringify(st))}catch(e){}
  }
@@ -4020,6 +4060,18 @@ paintBtn();requestAnimationFrame(loop);
  if(sm)sm.onclick=function(){st.size--;apply()};
  if(bg)bg.onclick=function(){st.size++;apply()};
  document.querySelectorAll('[data-hostpos]').forEach(function(b){b.onclick=function(){st.pos=b.dataset.hostpos;apply()}});
+ var stageEl=document.getElementById('feedStage');
+ if(stageEl)stageEl.classList.add('guide-on');
+ var gt=document.getElementById('guideToggle');
+ if(gt)gt.onclick=function(){var on2=stageEl.classList.toggle('guide-on');gt.textContent=on2?'🎯 Framing Guide: ON':'🎯 Framing Guide: OFF';gt.setAttribute('aria-pressed',on2?'true':'false')};
+ var big=document.getElementById('bigStageBtn'),exitB=document.getElementById('exitBigBtn'),port=document.getElementById('portraitBtn');
+ function setBig(v){document.body.classList.toggle('big-stage',v);if(big)big.textContent=v?'⛶ Big Stage: ON':'⛶ Big Stage'}
+ if(big)big.onclick=function(){setBig(!document.body.classList.contains('big-stage'))};
+ if(exitB)exitB.onclick=function(){setBig(false)};
+ if(port)port.onclick=function(){var pv=document.body.classList.toggle('portrait-stage');port.setAttribute('aria-pressed',pv?'true':'false');port.textContent=pv?'📱 Portrait 9:16: ON':'📱 Portrait 9:16';if(pv)setBig(true);apply()};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('big-stage'))setBig(false)});
+ if(/[?&]stage=big/.test(location.search))setBig(true);
+ if(/[?&]stage=portrait/.test(location.search)){document.body.classList.add('portrait-stage');setBig(true)}
  apply();
 })();
 </script>
