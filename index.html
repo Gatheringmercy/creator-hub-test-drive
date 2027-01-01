@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="focus-tarot-12"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -495,7 +495,7 @@ body.show-mode #cardChat{grid-column:3;grid-row:1}
 #feedStage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0B0F14;border:1px solid rgba(148,163,184,.22)}
 #feedBg{position:absolute;inset:0;background-size:cover;background-position:center}
 #feedScrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.18),transparent 38%,transparent 58%,rgba(5,8,12,.55));pointer-events:none}
-#feedVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}
+#feedVideo{display:none}
 #feedStage.cam-on #feedVideo{display:block}
 #feedPlaceholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:18px;color:#E8EDF3}
 #feedPlaceholder .feed-face{font-size:34px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
@@ -885,6 +885,28 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 #bdPipCamBtn{min-height:44px;font-size:15px;font-weight:800;border:2px solid #F5C451;background:linear-gradient(180deg,#3b2f14,#241c0c);color:#FBE9BE;border-radius:9px;padding:8px 14px;cursor:pointer}
 @media(max-width:640px){#hostPip{width:38%}#bdHostPip{width:44vw;min-width:140px}}
 </style>
+<style>
+/* Backdrop host integration (Mercy 2027-01-01): backdrop scenery behind and
+   around the sides, host up front center, foreground stage front covers the
+   real desk. Camera must NEVER full-bleed over the backdrop (that hid every
+   set behind a black/room camera picture). No furniture behind the host. */
+#feedBg{z-index:0}
+#feedVideo,#feedCutout{position:absolute;z-index:1;left:50%;bottom:0;width:64%;height:97%;object-fit:cover;transform:translateX(-50%) scaleX(-1);border-radius:20px 20px 0 0;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#feedCutout{display:none;box-shadow:none;border-radius:0}
+#feedStage.cam-on.cutout-on #feedCutout{display:block}
+#feedStage.cam-on.cutout-on #feedVideo{opacity:0}
+#feedScrim{z-index:2}
+#feedForeground{position:absolute;z-index:3;left:0;right:0;bottom:0;height:16%;pointer-events:none;display:none;background:linear-gradient(180deg,rgba(245,196,81,.9) 0 2px,rgba(20,14,8,.18) 3px,transparent 26%),linear-gradient(180deg,#2b1d10 0%,#17100a 55%,#0b0705 100%);box-shadow:0 -14px 30px rgba(0,0,0,.45)}
+#feedStage.cam-on #feedForeground{display:block}
+.feed-badge,.feed-show,#feedGuests{z-index:5}
+.feed-lower{z-index:6}
+#feedStage.cam-on.pip-showing #hostPip{display:none}
+#feedStage.np-on.cam-on.pip-showing #hostPip{display:block}
+#feedStage.np-on.cam-on.pip-showing #feedVideo,#feedStage.np-on.cam-on.pip-showing #feedCutout{opacity:.16}
+#feedStage.np-on.cam-on.cutout-on #feedVideo{opacity:0}
+#vbgToggle{border:2px solid #F5C451;font-weight:800}
+#vbgToggle.off{border-color:#64748B;color:#CBD5E1}
+</style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
 <div id="app">
@@ -1077,7 +1099,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
-<video id="feedVideo" autoplay muted playsinline></video>
+<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div>
 <div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
@@ -1088,7 +1110,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="hostPip" class="host-pip" aria-label="Host small screen — drag to move it, drag the gold corner to resize"><video id="hostPipVideo" autoplay muted playsinline></video><span class="pip-label">🎙️ HOST — YOU</span><span class="pip-resize" id="hostPipResize" title="Drag to resize your small screen"></span></div>
 <div id="feedPresence" aria-live="polite"></div><div id="feedFocusReply" aria-live="polite"></div><div class="feed-lower"><div class="fl-now" id="feedNow">Now Playing — —</div><div class="fl-next" id="feedNext">Up Next — —</div></div>
 </div>
-<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
+<div class="feed-controls"><button class="primary" id="feedCamBtn">Turn On Camera</button><button id="vbgToggle" aria-pressed="true" title="Separate you from your room and put you inside the backdrop set">✨ Put Me In The Backdrop: ON</button><button id="pipToggle" aria-pressed="true" title="Show or hide your small host screen in the corner while a song plays">🪟 Host Screen: ON</button>
 <small>Your browser will ask permission first — tap <b>Allow</b>. Camera only, no microphone. The preview stays on this device: the Hub does not record or send it. You still go live in TikTok. <b>Your small Host Screen is included for every host — not a Pro extra.</b> While a song plays you stay showing in the corner: drag it to move it, drag its gold corner to resize it.</small></div>
 <small id="pipMsg"></small>
 <small id="feedMsg"></small>
@@ -1387,7 +1409,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <li><b>Drops:</b> little gifts like roses and salutes show as a Hub alert on the Backdrop. They are separate from TikTok coins and gifts.</li>
 <li><b>Mute / Block / Report-Ban:</b> also under Mod on each person. Blocking closes their chat, removes them from the queue, and stops new submissions.</li></ul></details>
 <details open><summary>13) BACKDROPS &amp; GUEST BOXES — YOUR LIVE SET</summary><ol>
-<li><b>Pick your set:</b> tap <b>Backdrop</b> at the top (or Settings → Backdrop Vault). Tap a set preview — Music, Seller Merch, or Guest Speaker. That set is what your live crowd sees behind you.</li>
+<li><b>You inside the set:</b> tap <b>Turn On Camera</b> and <b>✨ Put Me In The Backdrop</b> separates you from your room, puts you up front inside the set with the scenery behind and around you, and the stage front at the bottom covers your real desk. No desk, chair or couch behind you. If separation cannot load on your device, you still show framed in front of the set — the backdrop always stays visible around you. The name at the top right of the preview is the set you picked.</li><li><b>Pick your set:</b> tap <b>Backdrop</b> at the top (or Settings → Backdrop Vault). Tap a set preview — Music, Seller Merch, or Guest Speaker. That set is what your live crowd sees behind you.</li>
 <li><b>You are the center:</b> your camera sits big in the middle of the set, framed like you are really there. Keep your face in the center box.</li>
 <li><b>Guests match you:</b> every set has a matching guest version. When a guest joins, their box shows your set behind them — never their apartment or messy room.</li>
 <li><b>Guest rows:</b> guests appear in neat boxes in rows around you, like Hollywood Squares, each with their name under their box. Add guests in the Co-Host / Guest queue; the first guest takes the chair, the rest fill the boxes.</li>
@@ -1990,7 +2012,7 @@ renderSongs();
 function syncFeedQueue(){const n=$('feedNow'),x=$('feedNext'),sh=$('feedShow');if(!n)return;
  n.textContent='Now Playing — '+($('nowPlaying').textContent||'—');
  x.textContent='Up Next — '+($('upNextSong').textContent||'—');
- if(sh)sh.textContent=settings.show||'Outlaw Gospels Live'}
+}
 let feedStream=null;
 function feedSet(on,msg){const st=$('feedStage'),b=$('feedCamBtn'),s=$('feedStatus'),m=$('feedMsg');
  if(st)st.classList.toggle('cam-on',on);
@@ -2163,6 +2185,9 @@ function applyBackdrop(save=true){
   document.documentElement.style.setProperty('--gold','#94A3B8');
   document.documentElement.style.setProperty('--accent','#475569');}
  paintHubMatch();paintBdTiles();if(window.__paintFavs)window.__paintFavs();
+ const setName=bdState.type==='theme'?THEMES[bdState.theme||0][0]:bdState.type==='upload'?'🖼️ Your Own Background':'🎨 Auto-Theme Set';
+ const fsh=$('feedShow');if(fsh)fsh.textContent=setName;
+ const fst=$('feedStage');if(fst){fst.dataset.backdrop=setName;fst.dataset.theme=bdState.type==='theme'?(bdState.theme||0):''}
  const ap=$('bdApplied');if(ap)ap.textContent=bdState.type==='theme'?'✓ '+(THEMES[bdState.theme||0][0])+' is on — host + guest boxes match.':bdState.type==='upload'?'✓ Your own background is on — guest boxes match.':'✓ Auto-theme is on — guest boxes match.';
  $('backdrop').style.setProperty('--bd-accent',accent);
  $('bdScrim').style.background='linear-gradient(180deg,rgba(18,13,10,'+(scrim*.75)+'),rgba(18,13,10,'+scrim+'))';
@@ -2783,7 +2808,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='focus-tarot-12';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-13';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -2989,8 +3014,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=focus-tarot-12']
-  :['visuals.js?v=focus-tarot-12','https://creator-hub-test-drive.vercel.app/visuals.js?v=focus-tarot-12'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-13']
+  :['visuals.js?v=backdrop-fix-13','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-13'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -3837,6 +3862,60 @@ apply();
    if(tarotLeft<=0){clearInterval(tarotInt);tarotInt=null;$('tarotTimerBtn').textContent='▶ Start Reading Timer';
     showAlert('🔮 Reading time is up — thank them kindly and call the next person.',false);try{playSfx('chime')}catch(e){}}},1000)};
  paintTarotTimer();paintFocus();
+})();
+</script>
+<script>
+/* Put Me In The Backdrop: on-device person separation (MediaPipe selfie
+   segmentation, loaded once from CDN, no signup, no video leaves the device).
+   Backdrop layer stays behind/around, host cutout up front, foreground stage
+   front covers the real desk. Honest fallback: framed host over the set. */
+(function(){
+function $(id){return document.getElementById(id)}
+var stage=$('feedStage'),video=$('feedVideo'),canvas=$('feedCutout'),btn=$('vbgToggle');
+if(!stage||!video||!canvas||!btn)return;
+var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false,running=false,lastSend=0;
+function paintBtn(){btn.textContent=on?'✨ Put Me In The Backdrop: ON':'✨ Put Me In The Backdrop: OFF';btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('off',!on)}
+function note(t){var m=$('feedMsg');if(m&&stage.classList.contains('cam-on'))m.textContent=t}
+btn.addEventListener('click',function(){on=!on;try{localStorage.setItem('hub.vbg',on?'1':'0')}catch(e){}paintBtn();
+ if(!on){stage.classList.remove('cutout-on');note('Backdrop separation OFF — you show framed in front of your set.')}
+ else{failed=false;note('Putting you inside the backdrop…');ensureSeg()}});
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function ensureSeg(){
+ if(seg||loading||failed||!on)return;loading=true;
+ try{
+  var base='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+  await Promise.race([loadScript(base+'selfie_segmentation.js'),new Promise(function(_,rej){setTimeout(rej,9000)})]);
+  seg=new window.SelfieSegmentation({locateFile:function(f){return base+f}});
+  seg.setOptions({modelSelection:1});
+  seg.onResults(onResults);
+  await seg.initialize();
+  note('You are inside your backdrop set. Preview only — you still go live in TikTok.');
+ }catch(e){failed=true;seg=null;stage.classList.remove('cutout-on');
+  note('Backdrop separation could not load on this device — you still show framed in front of your set, scenery around you.');}
+ loading=false;
+}
+function onResults(r){
+ if(!on||!stage.classList.contains('cam-on'))return;
+ var w=video.videoWidth,h=video.videoHeight;if(!w||!h)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ var x=canvas.getContext('2d');
+ x.save();x.clearRect(0,0,w,h);
+ x.drawImage(r.segmentationMask,0,0,w,h);
+ x.globalCompositeOperation='source-in';
+ x.drawImage(r.image,0,0,w,h);
+ x.restore();
+ stage.classList.add('cutout-on');
+}
+async function loop(ts){
+ requestAnimationFrame(loop);
+ if(!on||!stage.classList.contains('cam-on')||!video.srcObject){stage.classList.remove('cutout-on');return}
+ if(!seg){ensureSeg();return}
+ if(running||ts-lastSend<66||video.readyState<2)return;
+ running=true;lastSend=ts;
+ try{await seg.send({image:video})}catch(e){failed=true;seg=null;stage.classList.remove('cutout-on')}
+ running=false;
+}
+paintBtn();requestAnimationFrame(loop);
 })();
 </script>
 </body></html>
