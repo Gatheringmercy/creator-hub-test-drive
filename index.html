@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-17-radio-benchmark"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-18-radio-stable"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -891,8 +891,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
    real desk. Camera must NEVER full-bleed over the backdrop (that hid every
    set behind a black/room camera picture). No furniture behind the host. */
 #feedBg{z-index:0}
-#feedVideo{position:absolute;z-index:1;left:50%;bottom:13%;width:34%;height:66%;object-fit:cover;object-position:center 18%;transform:translateX(-50%) scaleX(-1);border-radius:18px;border:3px solid rgba(245,196,81,.85);box-shadow:0 18px 44px rgba(0,0,0,.55)}
-#feedCutout{position:absolute;z-index:1;left:50%;bottom:7%;width:46%;height:80%;object-fit:cover;transform:translateX(-50%) scaleX(-1)}
+#feedVideo{position:absolute;z-index:1;left:50%;bottom:10%;width:28%;height:54%;object-fit:cover;object-position:center 18%;transform:translateX(-50%) scaleX(-1);border-radius:18px;border:3px solid rgba(245,196,81,.85);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#feedCutout{position:absolute;z-index:1;left:50%;bottom:4%;width:38%;height:68%;object-fit:cover;transform:translateX(-50%) scaleX(-1) translateZ(0);backface-visibility:hidden}
 #feedCutout{display:none;box-shadow:none;border-radius:0}
 #feedStage.cam-on.cutout-on #feedCutout{display:block}
 #feedStage.cam-on.cutout-on #feedVideo{opacity:0}
@@ -910,20 +910,20 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 #vbgToggle.off{border-color:#64748B;color:#CBD5E1}
 /* Photoreal radio studio (Mercy: drawn set looked cheezy): generated plates,
    background -> host cutout -> foreground mic/console. */
-#radioSet{position:absolute;inset:0;z-index:4;pointer-events:none;display:none}
+#radioSet{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;contain:layout paint;isolation:isolate}
 #feedStage.radio-set #radioSet{display:block}
 #feedStage.radio-set #feedForeground{display:none}
-#radioSet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.radio-title{position:absolute;top:3%;left:50%;transform:translateX(-50%);text-align:center;color:#F5D98B;text-shadow:0 2px 14px #000;font-family:Georgia,serif;letter-spacing:.14em}
-.radio-title b{display:block;font-size:clamp(17px,3vw,34px);font-weight:800}
-.radio-title span{font-size:clamp(9px,1.3vw,15px);letter-spacing:.34em;color:#E8EEF9}
-.radio-panel{position:absolute;top:24%;width:21%;padding:10px 12px;border:1px solid rgba(245,201,102,.75);border-radius:10px;background:rgba(5,14,34,.78);color:#F3E9CF;box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(3px)}
-.radio-panel h3{margin:0 0 6px;font-size:clamp(11px,1.5vw,18px);letter-spacing:.12em;color:#F5D98B}
-.radio-panel p{margin:0;font-size:clamp(9px,1.15vw,14px);line-height:1.45}
-.radio-jury{left:2.5%}.radio-submit{right:2.5%}
+#radioSet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0);backface-visibility:hidden}
+.radio-title{position:absolute;top:2%;left:50%;width:48%;transform:translateX(-50%);contain:layout paint;text-align:center;color:#F5D98B;text-shadow:0 2px 14px #000;font-family:Georgia,serif;letter-spacing:.14em}
+.radio-title b{display:block;font-size:clamp(14px,2.3vw,27px);line-height:1.08;font-weight:800}
+.radio-title span{font-size:clamp(8px,1vw,12px);letter-spacing:.34em;color:#E8EEF9}
+.radio-panel{position:absolute;top:27%;width:17.5%;box-sizing:border-box;padding:8px 9px;border:1px solid rgba(245,201,102,.75);border-radius:10px;background:rgba(5,14,34,.9);color:#F3E9CF;box-shadow:0 6px 18px rgba(0,0,0,.45);contain:layout paint;transform:translateZ(0)}
+.radio-panel h3{margin:0 0 5px;font-size:clamp(10px,1.25vw,15px);line-height:1.25;letter-spacing:.12em;color:#F5D98B}
+.radio-panel p{margin:0;font-size:clamp(8px,1vw,12px);line-height:1.4;overflow-wrap:break-word}
+.radio-jury{left:1.5%}.radio-submit{right:1.5%}
 .jury-scale{display:flex;justify-content:space-between;margin:8px 0 4px;font-weight:900;color:#fff}
 .jury-scale i{font-style:normal;width:18%;text-align:center;padding:4px 0;border:1px solid rgba(245,201,102,.6);border-radius:6px;background:rgba(255,255,255,.06)}
-.radio-tag{position:absolute;bottom:19%;left:50%;transform:translateX(-50%);padding:5px 16px;border:1px solid rgba(245,201,102,.7);border-radius:99px;background:rgba(5,14,34,.72);color:#F5D98B;letter-spacing:.3em;font-size:clamp(9px,1.2vw,14px);font-weight:800;white-space:nowrap}
+.radio-tag{position:absolute;bottom:17.5%;contain:layout paint;left:50%;transform:translateX(-50%);padding:5px 16px;border:1px solid rgba(245,201,102,.7);border-radius:99px;background:rgba(5,14,34,.72);color:#F5D98B;letter-spacing:.3em;font-size:clamp(9px,1.2vw,14px);font-weight:800;white-space:nowrap}
 .host-frame-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
 .host-frame-controls span{font-size:12px;color:#CBD5E1;font-weight:700}
 .host-frame-controls button{min-height:36px;padding:6px 10px}
@@ -1121,7 +1121,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
-<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>⚖️ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote in the Jury with your exact screen name before the song plays.</p></div><div class="radio-panel radio-submit"><h3>🎵 WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-17-radio-benchmark" alt=""></div>
+<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>⚖️ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>🎵 WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-18-radio-stable" alt=""></div>
 <div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
@@ -2120,7 +2120,7 @@ const THEMES=[
 ['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
 ['🎸 Indie Festival Stage',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
 ['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
-['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-17-radio-benchmark) center/cover no-repeat','Radio Show'],
+['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-18-radio-stable) center/cover no-repeat','Radio Show'],
 ['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
 ['🛍️ Seller Live Stage',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
 ['✨ Luxe Seller Stage',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
@@ -2173,7 +2173,7 @@ function bdGradient(c1,c2,preset){
   default:return 'radial-gradient(circle at 20% 0%,'+c2+'55,transparent 42%),linear-gradient(150deg,'+c1+',#0d0a10 72%)';}}
 function bdLum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (.2126*r+.7152*g+.0722*b)/255}
 let bdState=LS.get('hub2.backdrop',{type:'theme',theme:+(localStorage.getItem('hub2.theme')||0),c1:'#9E2A2B',c2:'#D49A5A',preset:'Outlaw',scrim:.45});
-if(!localStorage.getItem('hub2.radio17')){bdState={...bdState,type:'theme',theme:5};localStorage.setItem('hub2.radio17','1');localStorage.setItem('hub2.theme','5')}
+if(!localStorage.getItem('hub2.radio18')){bdState={...bdState,type:'theme',theme:5};localStorage.setItem('hub2.radio18','1');localStorage.setItem('hub2.theme','5')}
 let hubMatch=localStorage.getItem('hub2.hubMatch')==='1'; // default: permanent neutral Hub Back Office for everybody; Match My Backdrop optional
 function paintHubMatch(){const b=$('hubMatchBtn');if(b)b.textContent=hubMatch?'🎨 Match My Backdrop':'🗂️ Hub Back Office';
  const on=$('hubMatchOn'),off=$('hubMatchOff'),note=$('hubMatchNote');
@@ -2832,7 +2832,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='backdrop-fix-17-radio-benchmark';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-18-radio-stable';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -3038,8 +3038,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-17-radio-benchmark']
-  :['visuals.js?v=backdrop-fix-17-radio-benchmark','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-17-radio-benchmark'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-18-radio-stable']
+  :['visuals.js?v=backdrop-fix-18-radio-stable','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-18-radio-stable'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -3898,7 +3898,7 @@ apply();
 function $(id){return document.getElementById(id)}
 var stage=$('feedStage'),video=$('feedVideo'),canvas=$('feedCutout'),btn=$('vbgToggle');
 if(!stage||!video||!canvas||!btn)return;
-var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false,running=false,lastSend=0,lastErr='';
+var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false,running=false,lastSend=0,lastErr='',lastVideoTime=-1;
 function paintBtn(){btn.textContent=!on?'✨ Put Me In The Backdrop: OFF':(failed?'✨ Put Me In The Backdrop: TAP TO RETRY':'✨ Put Me In The Backdrop: ON');btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('off',!on)}
 function note(t){var m=$('feedMsg');if(m&&stage.classList.contains('cam-on'))m.textContent=t}
 btn.addEventListener('click',function(){
@@ -3934,27 +3934,54 @@ async function ensureSeg(){
  note('Backdrop separation could not start ('+lastErr+') — you show framed smaller in front of your set, scenery around you. Tap ✨ Put Me In The Backdrop: TAP TO RETRY to try again.');
  loading=false;
 }
+/* Temporal mask stabilization (Mercy: whole thing glitched / unstable):
+   raw per-frame masks flicker at hair/bandana/glasses edges. Blend each
+   mask with the previous one (EMA with hysteresis: grow a little faster
+   than shrink), threshold through a soft band, process at capped
+   resolution on reused canvases, and never repaint the static panels. */
+var maskWork=document.createElement('canvas'),maskSmooth=document.createElement('canvas');
+var maskWorkCtx=maskWork.getContext('2d',{willReadFrequently:true});
+var maskSmoothCtx=maskSmooth.getContext('2d');
+var cutCtx=canvas.getContext('2d');
+var prevMask=null,prevW=0,prevH=0;
 function onResults(r){
  if(!on||!stage.classList.contains('cam-on'))return;
- var w=video.videoWidth,h=video.videoHeight;if(!w||!h)return;
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
- var x=canvas.getContext('2d');
- x.save();x.clearRect(0,0,w,h);
- /* soften mask edge a touch so hair/bandana/glasses do not look cut with scissors */
- try{x.filter='blur(2px)'}catch(e){}
- x.drawImage(r.segmentationMask,0,0,w,h);
- try{x.filter='none'}catch(e){}
- x.globalCompositeOperation='source-in';
- x.drawImage(r.image,0,0,w,h);
- x.restore();
- stage.classList.add('cutout-on');
+ var vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+ var scale=Math.min(1,640/vw),w=Math.max(2,Math.round(vw*scale)),h=Math.max(2,Math.round(vh*scale));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;prevMask=null}
+ var mw=320,mh=Math.max(2,Math.round(320*vh/vw));
+ if(maskWork.width!==mw||maskWork.height!==mh){maskWork.width=mw;maskWork.height=mh;maskSmooth.width=mw;maskSmooth.height=mh;prevMask=null}
+ maskWorkCtx.clearRect(0,0,mw,mh);
+ maskWorkCtx.drawImage(r.segmentationMask,0,0,mw,mh);
+ var img=maskWorkCtx.getImageData(0,0,mw,mh),d=img.data,n=mw*mh;
+ if(!prevMask||prevW!==mw||prevH!==mh){prevMask=new Float32Array(n);prevW=mw;prevH=mh;
+  for(var i0=0;i0<n;i0++)prevMask[i0]=d[i0*4+3]/255}
+ for(var i=0;i<n;i++){
+  var a=d[i*4+3]/255,p=prevMask[i];
+  /* hysteresis EMA: new person pixels join at .55, leaving pixels fade at .32 */
+  p+= (a-p)*(a>p?0.55:0.32);
+  prevMask[i]=p;
+  var t=(p-0.34)/0.32; if(t<0)t=0; else if(t>1)t=1;
+  t=t*t*(3-2*t); /* smoothstep soft edge, stable threshold band */
+  d[i*4]=255;d[i*4+1]=255;d[i*4+2]=255;d[i*4+3]=Math.round(t*255);
+ }
+ maskSmoothCtx.putImageData(img,0,0);
+ cutCtx.save();cutCtx.clearRect(0,0,w,h);
+ cutCtx.imageSmoothingEnabled=true;
+ try{cutCtx.filter='blur(1px)'}catch(e){}
+ cutCtx.drawImage(maskSmooth,0,0,w,h);
+ try{cutCtx.filter='none'}catch(e){}
+ cutCtx.globalCompositeOperation='source-in';
+ cutCtx.drawImage(r.image,0,0,w,h);
+ cutCtx.restore();
+ if(!stage.classList.contains('cutout-on'))stage.classList.add('cutout-on');
 }
 async function loop(ts){
  requestAnimationFrame(loop);
  if(!on||!stage.classList.contains('cam-on')||!video.srcObject){stage.classList.remove('cutout-on');return}
  if(!seg){ensureSeg();return}
- if(running||ts-lastSend<66||video.readyState<2)return;
- running=true;lastSend=ts;
+ if(running||ts-lastSend<50||video.readyState<2||video.currentTime===lastVideoTime)return;
+ running=true;lastSend=ts;lastVideoTime=video.currentTime;
  try{await seg.send({image:video})}catch(e){failed=true;seg=null;stage.classList.remove('cutout-on');paintBtn();
   note('Backdrop separation stopped ('+String((e&&e.message)||e).slice(0,60)+') — tap ✨ Put Me In The Backdrop: TAP TO RETRY.')}
  running=false;
@@ -3969,12 +3996,12 @@ paintBtn();requestAnimationFrame(loop);
  var cut=document.getElementById('feedCutout'),vid=document.getElementById('feedVideo');
  if(!cut||!vid)return;
  var st={size:0,pos:'center'};
- try{var raw=JSON.parse(localStorage.getItem('hub2.hostFrame')||'null');if(raw&&typeof raw.size==='number')st=raw}catch(e){}
+ try{var raw=JSON.parse(localStorage.getItem('hub2.hostFrame')||'null');if(raw&&typeof raw.size==='number')st=raw;if(!localStorage.getItem('hub2.radio18frame')){st={size:0,pos:'center'};localStorage.setItem('hub2.radio18frame','1')}}catch(e){}
  function apply(){
   st.size=Math.max(-2,Math.min(2,st.size));
   var left=st.pos==='left'?'36%':st.pos==='right'?'64%':'50%';
-  cut.style.width=(46+st.size*5)+'%';cut.style.height=(80+st.size*5)+'%';cut.style.left=left;
-  vid.style.width=(34+st.size*4)+'%';vid.style.height=(66+st.size*5)+'%';vid.style.left=left;
+  cut.style.width=(38+st.size*4)+'%';cut.style.height=(68+st.size*4)+'%';cut.style.left=left;
+  vid.style.width=(28+st.size*3)+'%';vid.style.height=(54+st.size*4)+'%';vid.style.left=left;
   document.querySelectorAll('[data-hostpos]').forEach(function(b){b.classList.toggle('on',b.dataset.hostpos===st.pos)});
   try{localStorage.setItem('hub2.hostFrame',JSON.stringify(st))}catch(e){}
  }
