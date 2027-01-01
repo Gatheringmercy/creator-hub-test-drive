@@ -30,6 +30,7 @@ http.createServer((req, res) => {
   for (const [prefix, base] of ROUTES)
     if (req.url.startsWith(prefix))
       return forward(req, res, base + (prefix === '/api/' ? req.url : req.url.slice(prefix.length - 1)));
+  if (req.url.startsWith('/assets/')) return forward(req, res, 'https://creator-hub-test-drive.vercel.app' + req.url);
   if (req.url.startsWith('/visuals.js')) return forward(req, res, 'https://creator-hub-test-drive.vercel.app' + req.url);
   if (req.url === '/' || req.url.startsWith('/?') || req.url.startsWith('/index.html'))
     return forward(req, res, (process.env.HUB_URL || 'https://creator-hub-test-drive.vercel.app') + '/');

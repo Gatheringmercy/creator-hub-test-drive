@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-14"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -891,7 +891,8 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
    real desk. Camera must NEVER full-bleed over the backdrop (that hid every
    set behind a black/room camera picture). No furniture behind the host. */
 #feedBg{z-index:0}
-#feedVideo,#feedCutout{position:absolute;z-index:1;left:50%;bottom:0;width:64%;height:97%;object-fit:cover;transform:translateX(-50%) scaleX(-1);border-radius:20px 20px 0 0;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#feedVideo{position:absolute;z-index:1;left:50%;bottom:9%;width:44%;height:80%;object-fit:cover;object-position:center 18%;transform:translateX(-50%) scaleX(-1);border-radius:18px;border:3px solid rgba(245,196,81,.85);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#feedCutout{position:absolute;z-index:1;left:50%;bottom:0;width:62%;height:97%;object-fit:cover;transform:translateX(-50%) scaleX(-1)}
 #feedCutout{display:none;box-shadow:none;border-radius:0}
 #feedStage.cam-on.cutout-on #feedCutout{display:block}
 #feedStage.cam-on.cutout-on #feedVideo{opacity:0}
@@ -2808,7 +2809,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='backdrop-fix-13';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-14';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -3014,8 +3015,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-13']
-  :['visuals.js?v=backdrop-fix-13','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-13'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-14']
+  :['visuals.js?v=backdrop-fix-14','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-14'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
@@ -3866,32 +3867,48 @@ apply();
 </script>
 <script>
 /* Put Me In The Backdrop: on-device person separation (MediaPipe selfie
-   segmentation, loaded once from CDN, no signup, no video leaves the device).
-   Backdrop layer stays behind/around, host cutout up front, foreground stage
-   front covers the real desk. Honest fallback: framed host over the set. */
+   segmentation, Apache-2.0, self-hosted with the Hub so no fragile CDN and
+   no signup; no video leaves the device). Backdrop scenery behind/around,
+   host cutout up front, foreground stage front covers the real desk.
+   Honest fallback: smaller framed host, backdrop dominates. */
 (function(){
 function $(id){return document.getElementById(id)}
 var stage=$('feedStage'),video=$('feedVideo'),canvas=$('feedCutout'),btn=$('vbgToggle');
 if(!stage||!video||!canvas||!btn)return;
-var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false,running=false,lastSend=0;
-function paintBtn(){btn.textContent=on?'✨ Put Me In The Backdrop: ON':'✨ Put Me In The Backdrop: OFF';btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('off',!on)}
+var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false,running=false,lastSend=0,lastErr='';
+function paintBtn(){btn.textContent=!on?'✨ Put Me In The Backdrop: OFF':(failed?'✨ Put Me In The Backdrop: TAP TO RETRY':'✨ Put Me In The Backdrop: ON');btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('off',!on)}
 function note(t){var m=$('feedMsg');if(m&&stage.classList.contains('cam-on'))m.textContent=t}
-btn.addEventListener('click',function(){on=!on;try{localStorage.setItem('hub.vbg',on?'1':'0')}catch(e){}paintBtn();
- if(!on){stage.classList.remove('cutout-on');note('Backdrop separation OFF — you show framed in front of your set.')}
- else{failed=false;note('Putting you inside the backdrop…');ensureSeg()}});
-function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+btn.addEventListener('click',function(){
+ if(on&&failed){failed=false;paintBtn();note('Trying again to put you inside the backdrop…');ensureSeg();return}
+ on=!on;try{localStorage.setItem('hub.vbg',on?'1':'0')}catch(e){}paintBtn();
+ if(!on){stage.classList.remove('cutout-on');note('Backdrop separation OFF — you show framed in front of your set, scenery around you.')}
+ else{failed=false;paintBtn();note('Putting you inside the backdrop…');ensureSeg()}});
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('script blocked'))};document.head.appendChild(s)})}
+function withTimeout(p,ms,what){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error(what+' timed out'))},ms)})])}
+var BASES=['https://creator-hub-test-drive.vercel.app/assets/seg-v14/',
+ 'assets/seg-v14/',
+ 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/',
+ 'https://unpkg.com/@mediapipe/selfie_segmentation@0.1.1675465747/'];
+async function tryBase(base){
+ if(!window.SelfieSegmentation)await withTimeout(loadScript(base+'selfie_segmentation.js'),15000,'separation script');
+ if(!window.SelfieSegmentation)throw new Error('separation script empty');
+ var s=new window.SelfieSegmentation({locateFile:function(f){return base+f}});
+ s.setOptions({modelSelection:1});
+ s.onResults(onResults);
+ await withTimeout(s.initialize(),30000,'separation start');
+ return s;
+}
 async function ensureSeg(){
- if(seg||loading||failed||!on)return;loading=true;
- try{
-  var base='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
-  await Promise.race([loadScript(base+'selfie_segmentation.js'),new Promise(function(_,rej){setTimeout(rej,9000)})]);
-  seg=new window.SelfieSegmentation({locateFile:function(f){return base+f}});
-  seg.setOptions({modelSelection:1});
-  seg.onResults(onResults);
-  await seg.initialize();
-  note('You are inside your backdrop set. Preview only — you still go live in TikTok.');
- }catch(e){failed=true;seg=null;stage.classList.remove('cutout-on');
-  note('Backdrop separation could not load on this device — you still show framed in front of your set, scenery around you.');}
+ if(seg||loading||failed||!on)return;loading=true;paintBtn();
+ var errs=[];
+ for(var i=0;i<BASES.length;i++){
+  try{seg=await tryBase(BASES[i]);failed=false;lastErr='';paintBtn();
+   note('You are inside your backdrop set. Preview only — you still go live in TikTok.');
+   loading=false;return;
+  }catch(e){errs.push(String((e&&e.message)||e).slice(0,60));seg=null}
+ }
+ failed=true;lastErr=errs[0]||'unknown';stage.classList.remove('cutout-on');paintBtn();
+ note('Backdrop separation could not start ('+lastErr+') — you show framed smaller in front of your set, scenery around you. Tap ✨ Put Me In The Backdrop: TAP TO RETRY to try again.');
  loading=false;
 }
 function onResults(r){
@@ -3900,7 +3917,10 @@ function onResults(r){
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  var x=canvas.getContext('2d');
  x.save();x.clearRect(0,0,w,h);
+ /* soften mask edge a touch so hair/bandana/glasses do not look cut with scissors */
+ try{x.filter='blur(2px)'}catch(e){}
  x.drawImage(r.segmentationMask,0,0,w,h);
+ try{x.filter='none'}catch(e){}
  x.globalCompositeOperation='source-in';
  x.drawImage(r.image,0,0,w,h);
  x.restore();
@@ -3912,7 +3932,8 @@ async function loop(ts){
  if(!seg){ensureSeg();return}
  if(running||ts-lastSend<66||video.readyState<2)return;
  running=true;lastSend=ts;
- try{await seg.send({image:video})}catch(e){failed=true;seg=null;stage.classList.remove('cutout-on')}
+ try{await seg.send({image:video})}catch(e){failed=true;seg=null;stage.classList.remove('cutout-on');paintBtn();
+  note('Backdrop separation stopped ('+String((e&&e.message)||e).slice(0,60)+') — tap ✨ Put Me In The Backdrop: TAP TO RETRY.')}
  running=false;
 }
 paintBtn();requestAnimationFrame(loop);

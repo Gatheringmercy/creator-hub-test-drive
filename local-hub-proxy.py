@@ -54,6 +54,7 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/ollama/"):   return self._proxy(OLLAMA + p[len("/ollama"):])
         if p.startswith("/lmstudio/"): return self._proxy(LMSTUDIO + p[len("/lmstudio"):])
         if p.startswith("/api/"):      return self._proxy(API + p)
+        if p.startswith("/assets/"):  return self._proxy(API + p)
         if p == "/visuals.js":         return self._proxy(API + p)
         if p in ("/", "/index.html") or p.startswith("/?") or p.startswith("/index.html?"):
             try:

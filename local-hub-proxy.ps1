@@ -21,6 +21,7 @@ while ($listener.IsListening) {
   if ($path.StartsWith("/ollama/"))   { $target = "http://localhost:11434" + $path.Substring(7) }
   elseif ($path.StartsWith("/lmstudio/")) { $target = "http://localhost:1234" + $path.Substring(9) }
   elseif ($path.StartsWith("/api/"))  { $target = "https://creator-hub-test-drive.vercel.app" + $path }
+  elseif ($path.StartsWith("/assets/")) { $target = "https://creator-hub-test-drive.vercel.app" + $path }
   elseif ($path -eq "/visuals.js") { $target = "https://creator-hub-test-drive.vercel.app/visuals.js" }
   elseif ($path -eq "/" -or $path -eq "/index.html") { $target = "https://creator-hub-test-drive.vercel.app/" }
   $res.Headers.Add("Access-Control-Allow-Origin", "*")
