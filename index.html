@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-18-radio-stable"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-19-radio-flagship"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -928,6 +928,17 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 .host-frame-controls span{font-size:12px;color:#CBD5E1;font-weight:700}
 .host-frame-controls button{min-height:36px;padding:6px 10px}
 .host-frame-controls button.on{border-color:#F5C451;color:#FBE9BE}
+/* Flagship finish (Mercy: top notch, so good it alone brings them in):
+   cinematic key light + vignette, gold-gradient title, elegant panels. */
+#feedStage.radio-set #feedBg{filter:brightness(1.07) saturate(1.06)}
+#radioSet::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 58% at 50% 42%,rgba(255,196,96,.14),transparent 68%)}
+#radioSet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 92% 88% at 50% 46%,transparent 62%,rgba(2,6,18,.52) 100%);box-shadow:inset 0 0 0 1px rgba(245,201,102,.32),inset 0 0 90px rgba(0,0,0,.45)}
+.radio-title b{background:linear-gradient(180deg,#FFF3C4 0%,#F5D98B 42%,#C9962E 72%,#F0CE7E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.75))}
+.radio-title::after{content:"";display:block;height:1px;margin:5px auto 0;width:72%;background:linear-gradient(90deg,transparent,rgba(245,201,102,.9),transparent)}
+.radio-panel{top:31%;background:linear-gradient(165deg,rgba(10,24,54,.92),rgba(4,10,28,.94));border-top:2px solid rgba(245,201,102,.95);border-radius:12px}
+.radio-panel h3{border-bottom:1px solid rgba(245,201,102,.35);padding-bottom:5px}
+.jury-scale i{border-radius:50%;padding:5px 0;color:#F5D98B;background:radial-gradient(circle at 50% 35%,rgba(245,201,102,.28),rgba(245,201,102,.05))}
+.radio-tag{top:16.5%;bottom:auto;background:rgba(4,10,28,.55);border-color:rgba(245,201,102,.45)}
 </style>
 <body data-skin="midnight">
 <div id="alert"><div class="burst" id="alertText"></div></div>
@@ -1121,7 +1132,7 @@ body.backdrop-mode.pip-showing #bdHostPip{display:block}
 <div id="bdFavBar" aria-label="Favorite backdrop quick switch"></div>
 <div id="feedStage">
 <div id="feedBg"></div><div id="feedScrim"></div>
-<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>⚖️ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>🎵 WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-18-radio-stable" alt=""></div>
+<video id="feedVideo" autoplay muted playsinline></video><canvas id="feedCutout" aria-hidden="true"></canvas><div id="feedForeground" aria-hidden="true"></div><div id="radioSet" aria-hidden="true"><div class="radio-title"><b>OUTLAW GOSPELS LIVE</b><span>LIVE MUSIC REVIEWS</span></div><div class="radio-panel radio-jury"><h3>◆ THE OUTLAW JURY</h3><p>How much is this your vibe?</p><div class="jury-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p>Vote with your exact screen name.</p></div><div class="radio-panel radio-submit"><h3>◆ WANT YOUR SONG HEARD?</h3><p>Ask the host how to submit. Heart Me first, then join the queue.</p></div><div class="radio-tag">LISTEN · DISCOVER · VOTE</div><img src="https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-fg.png?v=backdrop-fix-19-radio-flagship" alt=""></div>
 <div id="feedPlaceholder"><div class="feed-face">🎙️</div><b>Your camera will show here</b><small>Your backdrop set frames you, guest boxes sit beside you,<br>and the queue shows along the bottom — just like your live.</small></div>
 <div class="feed-badge">PREVIEW</div><div class="feed-show" id="feedShow">Midnight Outlaw Gospels</div>
 <div id="feedGuests"></div>
@@ -2120,7 +2131,7 @@ const THEMES=[
 ['🔥 Hip-Hop / R&B City Nights',[BDV,'radial-gradient(circle,rgba(255,214,120,.9) 1.8px,transparent 2.8px) 6px 62%/38px 26px repeat','linear-gradient(180deg,transparent 58%,rgba(5,4,16,.96) 58.4%)','repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,170,60,.20) 54px 56px,transparent 56px 118px)','radial-gradient(ellipse 60% 45% at 78% 18%,rgba(255,46,136,.35),transparent 65%)','radial-gradient(ellipse 55% 45% at 18% 24%,rgba(124,58,237,.45),transparent 65%)','linear-gradient(180deg,#160a33 0%,#2b1152 52%,#0a0618 100%)'].join(','),'Music Live'],
 ['🎸 Indie Festival Stage',[BDV,BDBULBS('rgba(255,196,110,.9)'),'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 26px)','repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 64px)','radial-gradient(ellipse 55% 50% at 82% 30%,rgba(45,212,191,.28),transparent 65%)',BDFLOOR('rgba(255,170,80,.22)'),'linear-gradient(160deg,#4a2c20 0%,#2e1a14 60%,#170d0a 100%)'].join(','),'Music Live'],
 ['🎧 Neon DJ Club',[BDV,BDBEAMS('rgba(255,0,168,.26)','rgba(0,229,255,.26)'),'repeating-linear-gradient(90deg,rgba(0,229,255,.20) 0 2px,transparent 2px 56px) 0 100%/100% 30% no-repeat','repeating-linear-gradient(0deg,rgba(255,0,168,.22) 0 2px,transparent 2px 18px) 0 100%/100% 30% no-repeat','radial-gradient(ellipse 65% 45% at 50% 22%,rgba(124,0,255,.5),transparent 70%)','linear-gradient(180deg,#0b0033 0%,#160038 58%,#050510 100%)'].join(','),'Music Live'],
-['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-18-radio-stable) center/cover no-repeat','Radio Show'],
+['📻 Radio Show Studio','url(https://creator-hub-test-drive.vercel.app/assets/radio-v16/radio-bg.webp?v=backdrop-fix-19-radio-flagship) center/cover no-repeat','Radio Show'],
 ['🌀 Psychedelic Soul Stage',[BDV,'repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.14) 46px 49px,transparent 49px 96px)','conic-gradient(from 210deg at 50% 42%,#ff00a8,#7c00ff,#00c2ff,#ff8c42,#ff00a8)'].join(','),'Music Live'],
 ['🛍️ Seller Live Stage',[BDV,BDBEAMS('rgba(255,220,150,.20)','rgba(255,220,150,.20)'),'repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 0 12%/22% 76% no-repeat','repeating-linear-gradient(0deg,transparent 0 64px,rgba(212,175,55,.45) 64px 67px,transparent 67px 132px) 100% 12%/22% 76% no-repeat','linear-gradient(90deg,rgba(10,10,14,.9) 0 20%,transparent 30%,transparent 70%,rgba(10,10,14,.9) 80% 100%)',BDFLOOR('rgba(212,175,55,.4)'),'radial-gradient(ellipse 70% 60% at 50% 28%,#2c2c34 0%,#101014 62%,#060608 100%)'].join(','),'Seller Merch'],
 ['✨ Luxe Seller Stage',[BDV,'radial-gradient(ellipse 46% 72% at 50% 46%,transparent 62%,rgba(212,175,55,.55) 63%,transparent 66%)','repeating-linear-gradient(115deg,transparent 0 90px,rgba(212,175,55,.13) 90px 92px,transparent 92px 190px)',BDFLOOR('rgba(212,175,55,.45)'),'linear-gradient(160deg,#17130c 0%,#050505 58%,#14100a 100%)'].join(','),'Seller Merch'],
@@ -2832,7 +2843,7 @@ body.show-mode.seller-live #cardSeller{display:block!important}
 </div></div>
 <script>
 (function(){
-var BUILD='backdrop-fix-18-radio-stable';function $(id){return document.getElementById(id)}
+var BUILD='backdrop-fix-19-radio-flagship';function $(id){return document.getElementById(id)}
 function row(ok,title,fix){return '<div class="sc-row '+(ok?'ok':'bad')+'"><span class="sc-dot">'+(ok?'✓':'!')+'</span><div><b>'+title+'</b>'+(fix?'<small>'+fix+'</small>':'')+'</div></div>'}
 function visible(el){if(!el)return false;var c=getComputedStyle(el);return c.display!=='none'&&c.visibility!=='hidden'}
 function clickable(id){var el=$(id);return !!el&&!el.disabled&&getComputedStyle(el).pointerEvents!=='none'}
@@ -3038,8 +3049,8 @@ function ensureGenreVisuals(){if(window.HUB_GENRE_VISUALS||genreVisualsLoading)r
  /* On localhost the old helper only serves / and /api/* — a relative
     visuals.js 404s there, so load the live copy; retry absolute on error. */
  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
- var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-18-radio-stable']
-  :['visuals.js?v=backdrop-fix-18-radio-stable','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-18-radio-stable'];
+ var urls=local?['https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-19-radio-flagship']
+  :['visuals.js?v=backdrop-fix-19-radio-flagship','https://creator-hub-test-drive.vercel.app/visuals.js?v=backdrop-fix-19-radio-flagship'];
  (function tryNext(i){if(window.HUB_GENRE_VISUALS||i>=urls.length){genreVisualsLoading=false;return}
   var sc=document.createElement('script');sc.src=urls[i];
   sc.onload=function(){if(window.HUB_GENRE_VISUALS)genreVisualsLoading=false;else tryNext(i+1)};
