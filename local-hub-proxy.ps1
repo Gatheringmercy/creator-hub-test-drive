@@ -24,6 +24,7 @@ while ($listener.IsListening) {
   elseif ($path -eq "/visuals.js") { $target = "https://creator-hub-test-drive.vercel.app/visuals.js" }
   elseif ($path -eq "/" -or $path -eq "/index.html") { $target = "https://creator-hub-test-drive.vercel.app/" }
   $res.Headers.Add("Access-Control-Allow-Origin", "*")
+  $res.Headers.Add("Cache-Control", "no-cache, no-store, must-revalidate")
   if ($req.HttpMethod -eq "OPTIONS") { $res.StatusCode = 204; $res.Close(); continue }
   if (-not $target) { $res.StatusCode = 404; $res.Close(); continue }
   if ($req.Url.Query) { $target += $req.Url.Query }
