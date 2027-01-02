@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-23-mercy-biker-default"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-24-clean-backdrops-no-boxes"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -4129,27 +4129,27 @@ body.big-stage #v22Bar{max-width:min(98vw,calc((100vh - 150px)*16/9));margin:8px
 <script>
 (function(){
 'use strict';
-var BUILD='backdrop-fix-23-mercy-biker-default';
+var BUILD='backdrop-fix-24-clean-backdrops-no-boxes';
 var BUYER=[
- ['city-penthouse','🏙️ City Penthouse','img','assets/backdrops-v22/city-penthouse.webp'],
- ['purple-hiphop-rooftop','💜 Purple Hip-Hop Rooftop','img','assets/backdrops-v22/purple-hiphop-rooftop.webp'],
- ['pink-boutique-seller','🛍️ Pink Boutique Seller','img','assets/backdrops-v22/pink-boutique-seller.webp'],
- ['blues-club','🎸 Blues Club','img','assets/backdrops-v22/blues-club.webp'],
- ['country-fair-barn','🤠 Country Fair Barn','img','assets/backdrops-v22/country-fair-barn.webp'],
- ['neon-tokyo-street','🌃 Neon Tokyo Street','img','assets/backdrops-v22/neon-tokyo-street.webp'],
- ['disco-dance-floor','🪩 Disco Dance Floor','img','assets/backdrops-v22/disco-dance-floor.webp'],
- ['rooftop-party','🎉 Rooftop Party','video','assets/backdrops-v22/rooftop-party.mp4'],
- ['winter-cabin','❄️ Winter Cabin','video','assets/backdrops-v22/winter-cabin.mp4'],
- ['red-rock-stage','🎸 Red Rock Stage','video','assets/backdrops-v22/red-rock-stage.mp4'],
- ['mountain-lake-campfire','🏔️ Mountain Lake Campfire','video','assets/backdrops-v22/mountain-lake-campfire.mp4'],
- ['pet-garden','🐾 Pet Garden','video','assets/backdrops-v22/pet-garden.mp4'],
- ['cosmic-aquarium','🐠 Cosmic Aquarium','video','assets/backdrops-v22/cosmic-aquarium.mp4'],
- ['backdrop-video-1','🎬 Backdrop Video 1','video','assets/backdrops-v22/backdrop-video-1.mp4'],
- ['backdrop-video-2','🎬 Backdrop Video 2','video','assets/backdrops-v22/backdrop-video-2.mp4']
+ ['city-penthouse','🏙️ City Penthouse','img','assets/backdrops-v24/city-penthouse.webp'],
+ ['purple-hiphop-rooftop','💜 Purple Hip-Hop Rooftop','img','assets/backdrops-v24/purple-hiphop-rooftop.webp'],
+ ['pink-boutique-seller','🛍️ Pink Boutique Seller','img','assets/backdrops-v24/pink-boutique-seller.webp'],
+ ['blues-club','🎸 Blues Club','img','assets/backdrops-v24/blues-club.webp'],
+ ['country-fair-barn','🤠 Country Fair Barn','img','assets/backdrops-v24/country-fair-barn.webp'],
+ ['neon-tokyo-street','🌃 Neon Tokyo Street','img','assets/backdrops-v24/neon-tokyo-street.webp'],
+ ['disco-dance-floor','🪩 Disco Dance Floor','img','assets/backdrops-v24/disco-dance-floor.webp'],
+ ['rooftop-party','🎉 Rooftop Party','video','assets/backdrops-v24/rooftop-party.mp4'],
+ ['winter-cabin','❄️ Winter Cabin','video','assets/backdrops-v24/winter-cabin.mp4'],
+ ['red-rock-stage','🎸 Red Rock Stage','video','assets/backdrops-v24/red-rock-stage.mp4'],
+ ['mountain-lake-campfire','🏔️ Mountain Lake Campfire','video','assets/backdrops-v24/mountain-lake-campfire.mp4'],
+ ['pet-garden','🐾 Pet Garden','video','assets/backdrops-v24/pet-garden.mp4'],
+ ['cosmic-aquarium','🐠 Cosmic Aquarium','video','assets/backdrops-v24/cosmic-aquarium.mp4'],
+ ['backdrop-video-1','🎬 Backdrop Video 1','video','assets/backdrops-v24/backdrop-video-1.mp4'],
+ ['backdrop-video-2','🎬 Backdrop Video 2','video','assets/backdrops-v24/backdrop-video-2.mp4']
 ];
 /* Mercy-only flagship. Never in BUYER list / buyer pack. Shown only after
    Mercy's own link flag (?mercy=1) sets this device flag. */
-var MERCY_PRIVATE=['mercy-biker','🏍️ My Biker Rally — Mercy Only','img','assets/mercy-private-v22/mercy-private-biker-rally.webp'];
+var MERCY_PRIVATE=['mercy-biker','🏍️ My Biker Rally — Mercy Only','img','assets/mercy-private-v24/mercy-private-biker-rally.webp'];
 var q=new URLSearchParams(location.search);
 if(q.get('mercy')==='1')localStorage.setItem('hub2.mercyPrivate','1');
 var mercyDevice=localStorage.getItem('hub2.mercyPrivate')==='1';
@@ -4209,8 +4209,8 @@ function setBackdrop(id,announce){
  layer.appendChild(el);
  /* Lazy packed asset: fetch base64 text, decode to blob. Keeps deploy
     text-only and loads one backdrop at a time. Direct file fallback. */
- var packed=b[3].replace('assets/backdrops-v22/','assets/backdrops-v22-b64/')
-   .replace('assets/mercy-private-v22/','assets/mercy-private-v22-b64/')+'.b64.txt';
+ var packed=b[3].replace('assets/backdrops-v24/','assets/backdrops-v24-b64/')
+   .replace('assets/mercy-private-v24/','assets/mercy-private-v24-b64/')+'.b64.txt';
  fetch(packed+'?v='+BUILD).then(function(r){if(!r.ok)throw 0;return r.text()})
  .then(function(t){var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
