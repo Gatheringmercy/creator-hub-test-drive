@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-24-clean-backdrops-no-boxes"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-25-stable-cutout-no-jitter"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -3953,7 +3953,7 @@ var on=localStorage.getItem('hub.vbg')!=='0',seg=null,loading=false,failed=false
 function paintBtn(){btn.textContent=!on?'✨ Put Me In The Backdrop: OFF':(failed?'✨ Put Me In The Backdrop: TAP TO RETRY':'✨ Put Me In The Backdrop: ON');btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('off',!on)}
 function note(t){var m=$('feedMsg');if(m&&stage.classList.contains('cam-on'))m.textContent=t}
 btn.addEventListener('click',function(){
- if(on&&failed){failed=false;paintBtn();note('Trying again to put you inside the backdrop…');ensureSeg();return}
+ if(on&&(failed||stage.classList.contains('framed-fallback'))){failed=false;stage.classList.remove('framed-fallback');window.__hubStable=null;paintBtn();note('Trying again to put you inside the backdrop…');ensureSeg();return}
  on=!on;try{localStorage.setItem('hub.vbg',on?'1':'0')}catch(e){}paintBtn();
  if(!on){stage.classList.remove('cutout-on');note('Backdrop separation OFF — you show framed in front of your set, scenery around you.')}
  else{failed=false;paintBtn();note('Putting you inside the backdrop…');ensureSeg()}});
@@ -3994,13 +3994,13 @@ var maskWork=document.createElement('canvas'),maskSmooth=document.createElement(
 var maskWorkCtx=maskWork.getContext('2d',{willReadFrequently:true});
 var maskSmoothCtx=maskSmooth.getContext('2d');
 var cutCtx=canvas.getContext('2d');
-var prevMask=null,prevW=0,prevH=0,smoothBox=null; /* auto-fit person bounding box */
+var prevMask=null,prevW=0,prevH=0; /* v25: no auto-fit box */
 function onResults(r){
  if(!on||!stage.classList.contains('cam-on'))return;
  var vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
- var w=480,h=560; /* portrait-ish host canvas, lower stage zone */
+ var w=384,h=448; /* v25 capped canvas: less GPU churn, steadier */
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;prevMask=null}
- var mw=320,mh=Math.max(2,Math.round(320*vh/vw));
+ var mw=256,mh=Math.max(2,Math.round(256*vh/vw)); /* v25 capped mask */
  if(maskWork.width!==mw||maskWork.height!==mh){maskWork.width=mw;maskWork.height=mh;maskSmooth.width=mw;maskSmooth.height=mh;prevMask=null}
  maskWorkCtx.clearRect(0,0,mw,mh);
  maskWorkCtx.drawImage(r.segmentationMask,0,0,mw,mh);
@@ -4009,33 +4009,27 @@ function onResults(r){
   for(var i0=0;i0<n;i0++)prevMask[i0]=d[i0*4+3]/255}
  for(var i=0;i<n;i++){
   var a=d[i*4+3]/255,p=prevMask[i];
-  /* hysteresis EMA: new person pixels join at .55, leaving pixels fade at .32 */
-  p+= (a-p)*(a>p?0.55:0.32);
+  /* v25 hysteresis + deadband: small flicker ignored; join .30, leave .16 */
+  var diff=a-p; if(diff>0.08||diff<-0.08)p+=diff*(diff>0?0.30:0.16);
   prevMask[i]=p;
-  var t=(p-0.34)/0.32; if(t<0)t=0; else if(t>1)t=1;
+  var t=(p-0.38)/0.24; if(t<0)t=0; else if(t>1)t=1;
   t=t*t*(3-2*t); /* smoothstep soft edge, stable threshold band */
   d[i*4]=255;d[i*4+1]=255;d[i*4+2]=255;d[i*4+3]=Math.round(t*255);
  }
  maskSmoothCtx.putImageData(img,0,0);
- /* Auto-fit: find person bounding box in the smoothed mask, smooth it
-    over time, then draw only that region fitted into the cutout canvas
-    (head/shoulders contained, never a big cropped head). Canvas is
-    portrait-ish so the host occupies the lower stage zone. */
- var minX=mw,minY=mh,maxX=-1,maxY=-1;
- for(var by=0;by<mh;by+=2)for(var bx=0;bx<mw;bx+=2){
-  if(prevMask[by*mw+bx]>0.5){if(bx<minX)minX=bx;if(bx>maxX)maxX=bx;if(by<minY)minY=by;if(by>maxY)maxY=by}}
- var box=null;
- if(maxX>minX&&maxY>minY){box={x:minX/mw,y:minY/mh,w:(maxX-minX)/mw,h:(maxY-minY)/mh};
-  if(!smoothBox)smoothBox=box;else{var k=0.18;
-   smoothBox={x:smoothBox.x+(box.x-smoothBox.x)*k,y:smoothBox.y+(box.y-smoothBox.y)*k,
-    w:smoothBox.w+(box.w-smoothBox.w)*k,h:smoothBox.h+(box.h-smoothBox.h)*k}}}
+ /* v25 NO auto-fit / NO bbox chasing: fixed full camera frame every time.
+    Host position comes only from the locked host frame, never mask size. */
+ var area=0,cx=0;for(var by=0;by<mh;by+=4)for(var bx=0;bx<mw;bx+=4){var mv=prevMask[by*mw+bx];if(mv>0.5){area++;cx+=bx}}
+ cx=area?cx/area/mw:0.5;
+ if(window.__hubStable){var st=window.__hubStable;
+  if(st.area&&Math.abs(area-st.area)/st.area>0.45&&Math.abs(cx-st.cx)>0.18)st.bad++;else st.bad=Math.max(0,st.bad-1);
+  st.area=area;st.cx=cx;
+  if(st.bad>=8&&!st.fellBack){st.fellBack=true;stage.classList.remove('cutout-on');stage.classList.add('framed-fallback');
+   note('Separation was unstable, so you are safely framed in your backdrop instead — no glitching. Tap Put Me In The Backdrop to retry.');return}
+ }else window.__hubStable={area:area,cx:cx,bad:0,fellBack:false};
  cutCtx.save();cutCtx.clearRect(0,0,w,h);
  cutCtx.imageSmoothingEnabled=true;
- var dw=w,dh=h,dx=0,dy=0,sx=0,sy=0,sw=mw,sh=mh,ix=0,iy=0,iw=vw,ih=vh;
- if(smoothBox){
-  sx=smoothBox.x*mw;sy=smoothBox.y*mh;sw=Math.max(8,smoothBox.w*mw);sh=Math.max(8,smoothBox.h*mh);
-  ix=smoothBox.x*vw;iy=smoothBox.y*vh;iw=Math.max(8,smoothBox.w*vw);ih=Math.max(8,smoothBox.h*vh);
-  var fit=Math.min((w*0.94)/sw,(h*0.96)/sh);dw=sw*fit;dh=sh*fit;dx=(w-dw)/2;dy=h-dh;}
+ var dw=w,dh=h,dx=0,dy=0,sx=0,sy=0,sw=mw,sh=mh,ix=0,iy=0,iw=vw,ih=vh; /* fixed crop, no jitter */
  try{cutCtx.filter='blur(1px)'}catch(e){}
  cutCtx.drawImage(maskSmooth,sx,sy,sw,sh,dx,dy,dw,dh);
  try{cutCtx.filter='none'}catch(e){}
@@ -4048,7 +4042,7 @@ async function loop(ts){
  requestAnimationFrame(loop);
  if(!on||!stage.classList.contains('cam-on')||!video.srcObject){stage.classList.remove('cutout-on');return}
  if(!seg){ensureSeg();return}
- if(running||ts-lastSend<50||video.readyState<2||video.currentTime===lastVideoTime)return;
+ if(running||ts-lastSend<84 /* v25 cap ~12fps segmentation */||video.readyState<2||video.currentTime===lastVideoTime)return;
  running=true;lastSend=ts;lastVideoTime=video.currentTime;
  try{await seg.send({image:video})}catch(e){failed=true;seg=null;stage.classList.remove('cutout-on');paintBtn();
   note('Backdrop separation stopped ('+String((e&&e.message)||e).slice(0,60)+') — tap ✨ Put Me In The Backdrop: TAP TO RETRY.')}
@@ -4125,11 +4119,16 @@ body.big-stage #v22Bar{max-width:min(98vw,calc((100vh - 150px)*16/9));margin:8px
 #getReadyBtn{min-height:44px;padding:10px 14px;font-size:15px}
 #backdropPickV22{min-height:44px;font-size:15px;font-weight:700}
 #hostLockBtn{min-height:44px}
+/* v25 stable show: guide/frame chrome only while adjusting */
+#hostFrameV22.locked{opacity:0;pointer-events:none;border-color:transparent;box-shadow:none}
+#hostFrameV22.locked .hf-label,#hostFrameV22.locked .hf-handle{display:none!important}
+#feedStage.host-locked #frameGuide,body.show-mode #frameGuide,body.show-mode #hostFrameV22{display:none!important}
+#feedStage.framed-fallback #feedVideo{opacity:1!important}
 </style>
 <script>
 (function(){
 'use strict';
-var BUILD='backdrop-fix-24-clean-backdrops-no-boxes';
+var BUILD='backdrop-fix-25-stable-cutout-no-jitter';
 var BUYER=[
  ['city-penthouse','🏙️ City Penthouse','img','assets/backdrops-v24/city-penthouse.webp'],
  ['purple-hiphop-rooftop','💜 Purple Hip-Hop Rooftop','img','assets/backdrops-v24/purple-hiphop-rooftop.webp'],
@@ -4189,7 +4188,7 @@ function applyPos(){
  [frame,$('feedVideo'),$('feedCutout')].forEach(function(el){if(!el)return;
   el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.width=p.w+'%';el.style.height=p.h+'%';
   el.style.bottom='auto';el.style.transform=el===frame?'none':'scaleX(-1)'});
- frame.classList.toggle('locked',!!p.locked);
+ frame.classList.toggle('locked',!!p.locked);stage.classList.toggle('host-locked',!!p.locked);
  var lb=$('hostLockBtn');lb.classList.toggle('on',!!p.locked);
  lb.textContent=p.locked?'🔒 Locked — Tap To Move':'🔓 Lock My Spot';
  lb.setAttribute('aria-pressed',p.locked?'true':'false');
