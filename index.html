@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hub-build" content="backdrop-fix-23-mercy-biker-default"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script>window.__hubErrors=[];addEventListener("error",function(e){window.__hubErrors.push(String(e.message||e.type||"error"))});addEventListener("unhandledrejection",function(e){window.__hubErrors.push(String((e.reason&&e.reason.message)||e.reason||"promise error"))});</script>
 <title>Outlaw Gospels Live — Founding Host Free Test-Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -4096,7 +4096,7 @@ paintBtn();requestAnimationFrame(loop);
 </script>
 <style>
 /* v22 Mercy backdrop + movable host + Get Ready. Compact front; detail in Settings. */
-#bdLayerV22{position:absolute;inset:0;z-index:0;overflow:hidden;display:none;background:#000}
+#bdLayerV22{position:absolute;inset:0;z-index:2;overflow:hidden;display:none;background:#000}
 #bdLayerV22.on{display:block}
 #bdLayerV22 img,#bdLayerV22 video{width:100%;height:100%;object-fit:cover;display:block}
 #hostFrameV22{position:absolute;z-index:6;border:2px dashed rgba(245,196,81,.95);border-radius:18px;cursor:grab;touch-action:none;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
@@ -4115,11 +4115,21 @@ paintBtn();requestAnimationFrame(loop);
 body.get-ready #feedVideo,body.get-ready #feedCutout,body.get-ready #hostPipVideo,body.get-ready #bdHostPipVideo{filter:var(--get-ready-filter,brightness(1.08) contrast(1.03) saturate(1.08) blur(.45px))}
 #getReadyGlow{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(ellipse 46% 58% at var(--gr-x,56%) var(--gr-y,58%),rgba(255,226,170,.20),transparent 68%)}
 body.get-ready #getReadyGlow{display:block}
+/* v23 fix: v22 backdrop was painted under the old neon set (#feedBg/#radioSet),
+   and the picker/Get Ready bar sat below the fold in Big Stage. */
+#feedStage.v23-on #feedBg,#feedStage.v23-on #feedScrim,#feedStage.v23-on #radioSet,#feedStage.v23-on #feedForeground{display:none!important}
+#feedStage.v23-on #feedVideo,#feedStage.v23-on #feedCutout{z-index:5}
+#feedStage.v23-on #feedPlaceholder{z-index:4;opacity:.92}
+#v22Bar{position:relative;z-index:95;background:rgba(7,11,20,.96);border:1px solid rgba(245,196,81,.55);border-radius:12px;padding:8px}
+body.big-stage #v22Bar{max-width:min(98vw,calc((100vh - 150px)*16/9));margin:8px auto}
+#getReadyBtn{min-height:44px;padding:10px 14px;font-size:15px}
+#backdropPickV22{min-height:44px;font-size:15px;font-weight:700}
+#hostLockBtn{min-height:44px}
 </style>
 <script>
 (function(){
 'use strict';
-var BUILD='backdrop-fix-22-mercy-biker-getready';
+var BUILD='backdrop-fix-23-mercy-biker-default';
 var BUYER=[
  ['city-penthouse','🏙️ City Penthouse','img','assets/backdrops-v22/city-penthouse.webp'],
  ['purple-hiphop-rooftop','💜 Purple Hip-Hop Rooftop','img','assets/backdrops-v22/purple-hiphop-rooftop.webp'],
@@ -4162,11 +4172,11 @@ bar.innerHTML='<button id="getReadyBtn" aria-pressed="false" title="Skin smoothi
  '<select id="backdropPickV22" aria-label="Pick your backdrop"></select>'+
  '<button id="hostLockBtn" aria-pressed="false" title="Lock your host screen where you put it">🔓 Lock My Spot</button>'+
  '<small id="v22Msg" aria-live="polite"></small>';
-var controls=document.querySelector('.host-frame-controls');
-if(controls&&controls.parentNode)controls.parentNode.insertBefore(bar,controls.nextSibling);
+/* Front and visible: bar goes directly above the stage, never below the fold. */
+stage.parentNode.insertBefore(bar,stage);
 var pick=$('backdropPickV22'),msg=$('v22Msg');
 ALL.forEach(function(b){var o=document.createElement('option');o.value=b[0];o.textContent=b[1];pick.appendChild(o)});
-var current=localStorage.getItem('hub2.backdropV22')||(mercyDevice?'mercy-biker':'blues-club');
+var current=(q.get('mercy')==='1')?'mercy-biker':(localStorage.getItem('hub2.backdropV22')||(mercyDevice?'mercy-biker':'blues-club'));
 if(!ALL.some(function(b){return b[0]===current}))current=ALL[0][0];
 pick.value=current;
 var positions=load('hub2.hostPosV22',{});
@@ -4189,7 +4199,9 @@ function applyPos(){
 function persist(){save('hub2.hostPosV22',positions)}
 function setBackdrop(id,announce){
  current=id;pick.value=id;localStorage.setItem('hub2.backdropV22',id);
+ stage.classList.add('v23-on');
  var b=ALL.filter(function(x){return x[0]===id})[0];if(!b)return;
+ var showLbl=$('feedShow');if(showLbl)showLbl.textContent=b[1];
  layer.innerHTML='';layer.classList.add('on');
  var el=document.createElement(b[2]==='video'?'video':'img');
  el.alt='';
@@ -4276,7 +4288,7 @@ setBackdrop(current,false);applyGetReady();
 msg.textContent=(mercyDevice?'Your Biker Rally is on — yours only, not in the buyer pack. ':'')+
  'Drag your gold frame where it looks best, resize with a corner, then Lock My Spot.';
 window.__hubV22={build:BUILD,buyerBackdrops:BUYER.map(function(b){return b[0]}),
- mercyPrivateIncluded:mercyDevice,current:function(){return current},pos:pos};
+ mercyPrivateIncluded:mercyDevice,current:function(){return current},pos:pos,pickerOptions:function(){return Array.prototype.map.call(pick.options,function(o){return o.value+'|'+o.textContent})}};
 })();
 </script>
 </body></html>

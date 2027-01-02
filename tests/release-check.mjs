@@ -80,7 +80,7 @@ has("localStorage.getItem('oglSelfCheckVersion')", 'self-check runs first open p
 
 // 8) Fresh version / cache: build marker, no-cache meta, Vercel headers,
 // and this gate wired as the Vercel build command so failure blocks deploy.
-has('<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">', 'build version marker');
+has('<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">', 'build version marker');
 has('Cache-Control" content="no-cache, no-store, must-revalidate"', 'no-cache meta');
 check(vercel.buildCommand === 'node tests/release-check.mjs',
   'Vercel build runs release gate (failure blocks deploy)');
@@ -166,7 +166,7 @@ check(html.indexOf('id="npDemoBtn"')>html.indexOf('id="npTestBtn"')&&html.indexO
 check((html.match(/id="npTestBtn"/g)||[]).length===1,'exactly one Test With A Song button');
 has('#npControls button{min-height:52px','Test With A Song buttons big (52px)');
 has('@media(max-width:640px){#npControls button{flex:1 1 100%}','Test With A Song stacks full-width on phone');
-has('backdrop-fix-22-mercy-biker-getready','test-song-permanent build marker');
+has('backdrop-fix-23-mercy-biker-default','test-song-permanent build marker');
 // Photoreal radio plates, drawn props gone
 for(const s of ['assets/neon-v21/neon-bg.webp','🌃 Neon Outlaw Stage','neon-synth','neon-desk'])has(s,'neon photo: '+s);
 check(!html.includes('radio-onair')&&!html.includes('micMetal')&&!html.includes('radio-console'),'drawn radio props absent');
@@ -227,7 +227,7 @@ for (const s of ['id="proUpgrades"','⭐ Pro Upgrades — Preview','🎚️ Prod
   'Product Showroom','Flash-sale countdowns','Customer reviews wall','Inventory counts','Quick Answers library',
   'Follow-up post maker','Sales recap','placeholder price','Not unlocked yet — preview only',
   'No payment link is live yet','data-pro-preview="Producer Pro"','data-pro-preview="Seller Pro"',
-  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','backdrop-fix-22-mercy-biker-getready'])
+  'data-pro-preview="Creator Pro"','id="proPreviewMsg"','23) PRO UPGRADES','24) HOST SMALL SCREEN','26) HONEST NOTES','backdrop-fix-23-mercy-biker-default'])
   has(s, `pro upgrades: ${s}`);
 check((html.match(/data-pro-preview=/g)||[]).length>=3,'3 Pro preview cards with buttons');
 check(/id="proUpgrades"[^>]*data-tabs="settings"|data-tabs="settings"[^>]*id="proUpgrades"/.test(html)||html.includes('<div class="card" data-tabs="settings" id="proUpgrades">'),'Pro Upgrades card is Settings-only');
@@ -248,7 +248,7 @@ for (const s of ['id="hostPip"','id="hostPipVideo"','id="hostPipResize"','id="pi
   '24) HOST SMALL SCREEN','Host small screen ready','body.backdrop-mode.pip-showing #bdHostPip',
   '#feedStage.cam-on.pip-showing #hostPip','#feedStage.np-on.cam-on.pip-showing #feedVideo',
   'makeDraggable','syncPipStream','Camera only — nothing is recorded or sent',
-  'browsers never share a camera between tabs','backdrop-fix-22-mercy-biker-getready'])
+  'browsers never share a camera between tabs','backdrop-fix-23-mercy-biker-default'])
   has(s, `host small screen: ${s}`);
 check((html.match(/id="pipToggle"/g)||[]).length===1,'exactly one Host Screen toggle');
 check((html.match(/id="hostPip"/g)||[]).length===1,'exactly one preview host small screen');
@@ -266,7 +266,7 @@ for (const s of ['🎸 Song Genre Visual:','data-stage-style="rock"','🎸 Rock 
   'data-stage-style="indie"','🌿 Indie','data-stage-style="dj"','🎧 DJ','id="npGenreAuto"','🤖 Auto-Detect Genre',
   'id="npGenreNow"','GENRE_STYLES','detectGenre','autoDetectGenre','vibeGenre','hub.genreAuto','genreManual',
   'You overrode Auto-Detect','Auto-Detect picked','photorealistic, premium real-looking stages',
-  'Genre + your own song visuals ready','backdrop-fix-22-mercy-biker-getready'])
+  'Genre + your own song visuals ready','backdrop-fix-23-mercy-biker-default'])
   has(s, `genre visuals: ${s}`);
 check((html.match(/data-stage-style=/g)||[]).length>=13,'13 stage/genre picker buttons');
 check(html.indexOf('data-stage-style="rock"')>html.indexOf('id="songVisualSettings"'),'genre picker in Settings, not front');
@@ -280,7 +280,7 @@ for (const s of ['data-stage-style="custom"','🖼️ My Own Visual','id="npOwnU
   'id="bdOwnImg"','id="bdOwnVideo"','hubOwnVisual','ownSave','ownLoad','showOwnVisual',
   'saved on this device only — nothing is uploaded anywhere',
   'Only use images, videos and GIFs you own or have permission to use',
-  'plays behind the song in the preview and on the Backdrop','backdrop-fix-22-mercy-biker-getready'])
+  'plays behind the song in the preview and on the Backdrop','backdrop-fix-23-mercy-biker-default'])
   has(s, `own visual: ${s}`);
 check(html.indexOf('id="npOwnUploadBtn"')>html.indexOf('id="songVisualSettings"'),'own visual upload in Settings, not front');
 check(!/square\.link|buy\.stripe\.com/i.test(html), 'own visual adds no payment link');
@@ -298,7 +298,7 @@ console.log('OWN VISUAL CHECKS PASSED.');
     check(front.includes(s),`front declutter: ${s} stays front`);
   check(html.includes('<div class="card" data-tabs="settings" id="songVisualSettings">'),'Song Visuals & Effects card is Settings-only');
   check(html.includes('🎸 Song Visuals &amp; Effects'),'Settings Song Visuals heading');
-  check(html.includes('backdrop-fix-22-mercy-biker-getready'),'test-song-permanent build marker');
+  check(html.includes('backdrop-fix-23-mercy-biker-default'),'test-song-permanent build marker');
   if(failures.length){console.error(`\nRELEASE BLOCKED (front declutter): ${failures.length}`);process.exit(1)}
   console.log('FRONT DECLUTTER CHECKS PASSED.');
 }
@@ -369,8 +369,8 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     '☐ <b>Song + stage:</b>','☐ <b>Host screen:</b>','☐ <b>Backdrop:</b>',
     '☐ <b>Effects:</b>','☐ <b>Sound:</b>','☐ <b>Queue:</b>',
     '☐ <b>Show Assistant:</b>','☐ <b>Self-check:</b>',
-    '26) HONEST NOTES','backdrop-fix-22-mercy-biker-getready',
-    '<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    '26) HONEST NOTES','backdrop-fix-23-mercy-biker-default',
+    '<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`permanent test song: ${s.slice(0,60)}`);
   check(html.indexOf('25) PRE-SHOW TEST CHECKLIST')<html.indexOf('26) HONEST NOTES'),'pre-show checklist before Honest Notes');
   check(!/square\.link|buy\.stripe\.com/i.test(html),'permanent test song adds no payment link');
@@ -386,7 +386,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'data-avenue="tarot"','🔮 Spiritual Reader / Tarot','Reading Queue','id="tarotPanel"','id="tarotKind"',
     'Free — 1-card pull','Paid reading — jumps free','Skip the Line — next','id="tarotCards"','id="tarotTimer"',
     'entertainment and spiritual reflection only','no medical, legal, death',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`focus/tarot: ${s.slice(0,60)}`);
   const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
   for(const s of ['id="presenceBox"','Presence — automatic, no host step','id="presenceStatus"',
@@ -414,7 +414,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'vote in The Outlaw Jury to participate before your song plays','Not Voted song does not play',
     'auto-held/skipped until they vote','turn the rule off in Settings','No extra host step',
     'Jury vote counted for','participation confirmed','voter_name:voterName',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`participation-voting: ${s.slice(0,60)}`);
   check((html.match(/status-badge/g)||[]).length>=4,'one clear status badge in both queue render paths + paint + CSS');
   check(!html.includes('presence-badge')&&!html.includes('vote-badge'),'one clear status per queue row — no competing badges');
@@ -439,7 +439,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'window.hubPreShowCheck','window.hubFixSound','setInterval(soundHealthCheck,4000)',
     'setInterval(saveShowSnapshot,5000)','beforeunload','visibilitychange',
     'No-pause sound protection ready','No-pause protection:','One tap: <b>🔧 Fix Sound</b>',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`no-pause: ${s.slice(0,60)}`);
   const front=html.slice(html.indexOf('<div class="card" id="cardFeedPreview"'),html.indexOf('<div class="card" id="cardChat"'));
   check(front.includes('id="fixSoundBtn"')&&front.includes('id="soundHealthStatus"'),'no-pause: Fix Sound + plain status on front, decluttered');
@@ -462,7 +462,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'Test With A Song = your pre-show opportunity','Pre-show checklist result: ',
     'Everything is working properly and set your way','your opportunity, before anybody is watching',
     'make sure the program is working properly and everything is set the right way you want it',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`reliability: ${s.slice(0,60)}`);
   check(!html.includes("crewOnline[w]!==false"),'reliability: no false-green AI badge from a merely saved key');
   check((html.match(/checkLocal\(true\)/g)||[]).length>=3,'reliability: silent auto-reconnect on load, interval, online/visible');
@@ -486,7 +486,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'body.lowfx #npStage .np-title{backdrop-filter:none}',
     'body.effects-off #npStage{opacity:0!important;visibility:hidden}',
     'id="hostPip"','thin synthesizer (equalizer bars and wave) along the bottom',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`signature-stage: ${s.slice(0,60)}`);
   check((html.match(/signatureStage\(/g)||[]).length>=3,'signature motion on genre + custom scenes');
   check(!html.includes('drawRock')&&!html.includes('cartoon guitar'),'signature adds no cartoon drawings');
@@ -507,7 +507,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     'real outdoor festival stage, string lights, crowd in front',
     '🎙️ Midnight Outlaw Stage','🎸 Indie Festival Stage','🛍️ Seller Live Stage',
     '✨ Luxe Seller Stage','🎙️ Late-Night Talk Show Stage','📸 Creator Live Stage','◐ Minimal Stage',
-    'stages and events, never rooms','backdrop-fix-22-mercy-biker-getready'])
+    'stages and events, never rooms','backdrop-fix-23-mercy-biker-default'])
     has(s,`stage-backdrops: ${s.slice(0,60)}`);
   for(const bad of ['Indie Artist Loft','Seller Merch Showroom','Luxe Boutique','Late-Night Talk Studio',
     'Creator Studio — Ring Light','Minimal Studio','real barn stage','real velvet lounge','real loft'])
@@ -529,7 +529,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
     "kind!=='fire'||fireSoundOn",
     'FIRE burst is visual only by default: no noise interrupting the song',
     'visual only with no noise interrupting the song',
-    'backdrop-fix-22-mercy-biker-getready','<meta name="hub-build" content="backdrop-fix-22-mercy-biker-getready">'])
+    'backdrop-fix-23-mercy-biker-default','<meta name="hub-build" content="backdrop-fix-23-mercy-biker-default">'])
     has(s,`fire-visual-only: ${s.slice(0,60)}`);
   check(!/id="fireSound" checked/.test(html),'fire-visual-only: FIRE sound unchecked by default');
   const settings=html.slice(html.indexOf('id="songVisualSettings"'),html.indexOf('id="cardFeedPreview"'));
@@ -546,7 +546,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
 // backdrop, host not duplicated, foreground covers the real desk.
 {
   for(const s of ['id="feedCutout"','id="feedForeground"','id="vbgToggle"',
-    'Put Me In The Backdrop','backdrop-fix-22-mercy-biker-getready',
+    'Put Me In The Backdrop','backdrop-fix-23-mercy-biker-default',
     '#feedStage.cam-on.cutout-on #feedCutout{display:block}',
     '#feedStage.cam-on.pip-showing #hostPip{display:none}',
     '#feedStage.np-on.cam-on.pip-showing #hostPip{display:block}',
@@ -680,7 +680,7 @@ console.log('STEADY VISUALS CHECKS PASSED.');
 
 // v22 MERCY BIKER + BUYER BACKDROPS + MOVABLE HOST + GET READY
 {
-  for(const s of ['backdrop-fix-22-mercy-biker-getready','id="getReadyBtn"','💄 Get Ready',
+  for(const s of ['backdrop-fix-23-mercy-biker-default','id="getReadyBtn"','💄 Get Ready',
     'id="backdropPickV22"','id="hostLockBtn"','Lock My Spot','hub2.hostPosV22',
     'hub2.getReadyV22','getReadySlider','assets/backdrops-v22/blues-club.webp',
     'assets/backdrops-v22/rooftop-party.mp4','My Biker Rally — Mercy Only',
@@ -696,3 +696,9 @@ console.log('STEADY VISUALS CHECKS PASSED.');
   if(failures.length){console.error(`\nRELEASE BLOCKED (v22): ${failures.length}`);process.exit(1)}
   console.log('V22 MERCY BIKER + GET READY CHECKS PASSED.');
 }
+
+// v23: Mercy biker default + visible picker/Get Ready (regression: neon painted over v22 layer).
+for(const s of ["q.get('mercy')==='1')?'mercy-biker'","stage.parentNode.insertBefore(bar,stage)",
+ '#feedStage.v23-on #radioSet','My Biker Rally — Mercy Only','pickerOptions']) has(s,`v23 mercy default: ${s}`);
+check(html.indexOf('mercy-private-v22/mercy-private-biker-rally.webp')>html.indexOf('var BUYER='),
+ 'biker asset outside BUYER list definition');
